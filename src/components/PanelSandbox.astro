@@ -5,7 +5,7 @@ import Icon from './Icon.astro';
 const {lang}=Astro.props as {lang:Lang};
 const t=<T,>(en:T,ru:T)=>pick(lang,en,ru);
 const title=t('MayPlane interactive demo','Интерактивное демо MayPlane');
-const demo=asset('panel-sandbox/')+'?lang='+lang;
+const demo=asset('panel-sandbox/')+'?lang='+lang+'&layout=2';
 ---
 <section class="panel-sandbox" id="sandbox" data-panel-sandbox data-url={demo} data-title={title}>
   <div class="sandbox-intro">
