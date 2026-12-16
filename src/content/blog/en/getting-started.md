@@ -9,19 +9,9 @@ tags: ["installation", "self-hosting"]
 cover: "server-overview.webp"
 ---
 
-## Start with the known release
+## Install the latest stable release
 
-Use **v0.2.0**, the recommended starting point for new users. The system installer targets Ubuntu and Debian with systemd on amd64 or arm64. Git and a sudo-capable account are needed for the commands below; the installer sets up Node.js 24 and a systemd service. This installation is for one workspace owner.
-
-```sh
-git clone --branch v0.2.0 --depth 1 https://github.com/develop-mdv/MayPlane.git
-cd MayPlane
-bash scripts/install.sh --help
-bash scripts/install.sh --mode local --plan
-sudo bash scripts/install.sh
-```
-
-The plan is a useful check before making changes. When the installer asks how to expose the panel, choose **Local only** for a first test. Save the generated owner credentials privately; do not paste them into an issue, a chat or a screenshot.
+On Ubuntu or Debian with systemd (amd64 or arm64), use the [one-command installer](../../docs/#install) with `curl` and `sudo`. For your first test, choose **Local only**. Save the generated owner credentials privately; do not paste them into an issue, a chat or a screenshot.
 
 ## Open the panel without exposing it
 
@@ -31,7 +21,7 @@ On the machine running the panel, visit [127.0.0.1:8788](http://127.0.0.1:8788).
 ssh -N -L 8788:127.0.0.1:8788 admin@panel.example.com
 ```
 
-Visit the same localhost address on the laptop. For everyday remote browser use, the [self-hosting guide](https://github.com/develop-mdv/MayPlane/blob/v0.2.0/docs/self-hosting.md) covers HTTPS by public IP or hostname and reverse proxies.
+Visit the same localhost address on the laptop. For everyday remote browser use, the [self-hosting guide](https://github.com/develop-mdv/MayPlane/blob/main/docs/self-hosting.md) covers HTTPS by public IP or hostname and reverse proxies.
 
 ## Reach one working project chat
 
@@ -39,4 +29,4 @@ Confirm the panel host appears in **Servers**. In **Projects**, add a folder you
 
 ## Know what changes on update
 
-The documented one-command installer and system update path track **upstream main**, not a pinned release. Check the release notes and back up the database and panel key before updating. For development or a pinned source run, follow the [tagged README](https://github.com/develop-mdv/MayPlane/blob/v0.2.0/README.md#run-on-your-computer).
+The new installer follows the saved release selection when updating. Older installs without a saved selection still follow `main`. Before changing channels or updating, back up the database and panel key and read the [current self-hosting guide](https://github.com/develop-mdv/MayPlane/blob/main/docs/self-hosting.md).

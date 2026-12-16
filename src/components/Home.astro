@@ -4,7 +4,7 @@ import Shell from '../layouts/Shell.astro';
 import Viewer from './Viewer.astro';
 import Shot from './Shot.astro';
 import Install from './Install.astro';
-import {asset,link,pick,product,main,discussion,stable,type Lang} from '../data/site';
+import {asset,link,pick,product,main,discussion,latestRelease,type Lang} from '../data/site';
 const {lang}=Astro.props as {lang:Lang};
 const t=<T,>(en:T,ru:T)=>pick(lang,en,ru);
 const href=(slug='')=>link(lang,slug);
@@ -35,7 +35,7 @@ const faq=[
  [t('Can I use it from my phone?','Можно пользоваться с телефона?'),t('Yes. Open your securely reachable panel in a mobile web browser. There is no separate native mobile app.','Да. Открой свою панель в браузере телефона через защищённое подключение. Отдельного мобильного приложения нет.')],
  [t('Does it support local models?','Поддерживаются локальные модели?'),t('Use a compatible local endpoint via the agent’s own configuration, where the agent supports it. MayPlane does not host models.','Можно настроить совместимый локальный адрес в самом агенте, если он это поддерживает. MayPlane не размещает модели.')],
  [t('Where is my data stored?','Где хранятся данные?'),t('The panel stores its state on your host; project files live on their machines. External AI providers may receive the context needed for requests.','Данные панели хранятся на твоём хосте, файлы проектов остаются на их машинах. Контекст запросов может передаваться внешнему AI-провайдеру.')],
- [t('How do I install and update it?','Как установить и обновить?'),t('On an Ubuntu or Debian VPS, start with the one-command installer. It installs main, as does the system update command. Choose the pinned release if you need a specific version.','На VPS с Ubuntu или Debian начни с установки одной командой. Она ставит ветку main, как и системная команда обновления. Если нужна конкретная версия, выбери фиксированный релиз.')],
+ [t('How do I install and update it?','Как установить и обновить?'),t('On an Ubuntu or Debian VPS, start with the one-command installer. It installs the latest stable release. The new updater follows your saved version selection; legacy installs without one still follow main.','На VPS с Ubuntu или Debian начни с установки одной командой. Она ставит последний стабильный релиз. Новый установщик при обновлении сохраняет ранее выбранный канал или тег. Старые установки без сохранённого выбора продолжают обновляться из main.')],
  [t('How can I contribute?','Как помочь проекту?'),t('Open an issue for a bug, share a workflow in Discussions, or read the contributing guide before sending a pull request.','Опиши ошибку в Issues, поделись своим сценарием в Discussions или прочитай правила участия перед отправкой pull request.')]
 ];
 ---
@@ -43,7 +43,7 @@ const faq=[
 <section class="hero">
   <div class="hero-grid" aria-hidden="true"></div>
   <div class="shell hero-body">
-    <a class="hero-pill" href={product+'/releases/tag/'+stable}><span class="live-dot"></span>{t('Open source · Self-hosted','Открытый код · На своём сервере')} <b>{stable}</b><span aria-hidden="true"><Icon /></span></a>
+    <a class="hero-pill" href={latestRelease?.url ?? product+'/releases/latest'}><span class="live-dot"></span>{t('Open source · Self-hosted','Открытый код · На своём сервере')} {latestRelease && <b>{latestRelease.tag}</b>}<span aria-hidden="true"><Icon /></span></a>
     <h1><span>{t('Your agents.','Твои агенты.')}</span>{' '}<span>{t('Your machines.','Твои машины.')}</span><br/><em>{t('One control plane.','Одна панель.')}</em></h1>
     <p>{t('Build with AI agents, monitor your servers, and investigate failing services from one workspace you host yourself.','Разрабатывай с AI-агентами, следи за серверами и разбирай сбои сервисов. Всё в одной панели на твоём сервере.')}</p>
     <div class="actions centered"><a class="button primary" href={href('docs')+'#install'} data-umami-event="get_started_click">{t('Get started','Начать')} <span aria-hidden="true"><Icon /></span></a><a class="button secondary" href={product} data-umami-event="github_click">GitHub <span aria-hidden="true"><Icon /></span></a><a class="quiet-action" href={href('demo')+'#sandbox'}>{t('Try the demo','Попробовать демо')} <span aria-hidden="true"><Icon name="play" /></span></a></div>

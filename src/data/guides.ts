@@ -219,7 +219,7 @@ export const guides: Guide[] = [
     sections: [
       s('Open the panel locally or through SSH', 'Open http://127.0.0.1:8788 in your browser. For local-only mode on a remote VPS, run the tunnel below on your workstation and replace the example SSH destination. For a public IP or domain, follow the upstream HTTPS requirements.', tunnel),
       s('Run the pinned checkout yourself', 'Install Node.js 24 LTS and Git first. Open http://127.0.0.1:8788 after setup and sign in with the generated owner credentials.', sourceInstall),
-      s('Understand what the update command installs', 'This system updater tracks upstream main and restarts MayPlane; it is not a pinned-release updater. Back up the database and configuration key and check release notes first. To update a source install, back up your data, check out a desired version and rebuild.', update),
+      s('Understand what the update command installs', 'The new installer reuses the saved selection: latest follows stable releases, an exact tag stays pinned, and main follows development. Older installs without a saved selection still follow main. To switch channels, use the current installer and specify --version. Back up the database and panel key and read the release notes first.', update),
       s('Storage and safe operation', 'The system install normally stores data in /var/lib/mayplane and configuration and encryption key in /etc/mayplane/mayplane.env. Source defaults are .runner-data/ and .env.runner. Keep backups private and retain the original key if you need to restore encrypted data. Provider requests can contain prompts and relevant context.'),
     ],
   }, {
@@ -228,7 +228,7 @@ export const guides: Guide[] = [
     sections: [
       s('Откройте панель локально или через SSH', 'Откройте http://127.0.0.1:8788. Если панель в локальном режиме стоит на VPS, выполните команду ниже на своём компьютере и подставьте имя SSH-пользователя и адрес. Для публичного IP или домена соблюдайте требования к HTTPS из руководства проекта.', tunnel),
       s('Запустите закреплённую версию из исходников', 'Установите Node.js 24 LTS и Git. После запуска откройте http://127.0.0.1:8788 и войдите по выданным данным владельца.', sourceInstall),
-      s('Проверьте, на какую версию обновляет команда', 'Системная команда обновляет до текущей ветки main и перезапускает MayPlane. Перед запуском сохраните базу и ключ из конфигурации, прочитайте заметки к выпуску. При запуске из исходников можно выбрать нужный тег и пересобрать проект.', update),
+      s('Проверьте, на какую версию обновляет команда', 'Новый установщик учитывает сохранённый выбор: latest получает стабильные релизы, точный тег остаётся закреплённым, а main следует за разработкой. Старые установки без сохранённого выбора продолжают обновляться из main. Для смены канала используйте актуальный установщик и укажите --version. Перед обновлением сохраните базу и ключ панели, прочитайте заметки к выпуску.', update),
       s('Данные и безопасная эксплуатация', 'При системной установке база обычно хранится в /var/lib/mayplane, а конфигурация и ключ в /etc/mayplane/mayplane.env. При запуске из исходников это .runner-data/ и .env.runner. Храните резервные копии закрыто: для восстановления зашифрованных данных нужен исходный ключ. Запросы к моделям могут передавать текст и контекст провайдеру.'),
     ],
   }),
@@ -238,7 +238,7 @@ export const guides: Guide[] = [
     sections: [
       s('v0.2.0 · 11 December 2026', 'The first public release includes a self-hosted, single-owner workspace, resource monitoring for SSH and connector machines, Docker/Compose/systemd status and logs, and project chats with Codex, OpenCode, and Claude Code.'),
       s('Project and browser experience', 'This release documents project file and Git diff views, approval prompts, English and Russian UI, a mobile browser layout, and example desktop and mobile walkthroughs.'),
-      s('Installation and upgrades', 'The pinned install uses the v0.2.0 Git tag. The upstream one-command installer and system updater track main. A tag or commit is not the same thing as a published GitHub Release. Use GitHub Releases to check actual publication and assets.'),
+      s('Installation and upgrades', 'Starting with v0.2.2, the one-command installer defaults to the latest stable release. Set --version main to opt into development, or specify an exact tag to pin a release. The new updater reuses that choice; legacy installs without a saved choice still follow main.'),
     ],
   }, {
     title: 'История выпусков MayPlane',
@@ -246,7 +246,7 @@ export const guides: Guide[] = [
     sections: [
       s('v0.2.0 · 11 декабря 2026', 'Первый публичный релиз: self-hosted панель для одного владельца, метрики SSH-машин и компьютеров с коннектором, состояние и логи Docker, Compose и systemd, чаты проектов с Codex, OpenCode и Claude Code.'),
       s('Работа в проекте и браузере', 'В релизе описаны просмотр файлов и изменений Git, запросы разрешений, английский и русский интерфейс, мобильная компоновка и демонстрации для компьютера и телефона.'),
-      s('Установка и обновление', 'Стабильная установка закреплена на теге v0.2.0. Установка одной командой и системное обновление следуют за main. Тег или коммит не равнозначен опубликованному релизу: факт публикации и файлы проверяйте в GitHub Releases.'),
+      s('Установка и обновление', 'С v0.2.2 установка одной командой по умолчанию ставит последний стабильный релиз. Для ветки разработки укажите --version main, для фиксированной версии — точный тег. Новый установщик учитывает этот выбор при обновлении. Старые установки без сохранённого выбора продолжают обновляться из main.'),
     ],
   }),
 ];
