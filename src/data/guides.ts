@@ -66,7 +66,7 @@ export const guides: Guide[] = [
     ],
   }),
   guide('integrations/codex', {
-    title: 'Codex web workspace, self-hosted',
+    title: 'Self-hosted Codex web interface',
     description: 'Use the Codex CLI app-server from a browser and keep the work in your chosen project folder.',
     sections: [
       s('Connect Codex on a machine', 'Open the machine in Servers, check the installed CLI, and select the account in Settings → Agent accounts. The v0.2.0 agent guide lists ChatGPT device sign-in, an OpenAI API key, and the machine’s Codex profile.'),
@@ -83,7 +83,7 @@ export const guides: Guide[] = [
     ],
   }),
   guide('integrations/claude-code', {
-    title: 'Claude Code in a browser workspace',
+    title: 'Claude Code web interface on your server',
     description: 'Use Claude Code on the machine that holds your checkout, through MayPlane’s ACP integration.',
     sections: [
       s('Choose the machine’s sign-in or an API key', 'Check Claude Code in the machine card. The v0.2.0 guide documents Anthropic API keys and native Claude Code sign-in. Native sign-in stays in that operating-system profile; another machine does not inherit it.'),
@@ -100,7 +100,7 @@ export const guides: Guide[] = [
     ],
   }),
   guide('integrations/opencode', {
-    title: 'OpenCode in a self-hosted workspace',
+    title: 'Self-hosted OpenCode web interface',
     description: 'Connect the OpenCode CLI via ACP and use the models your chosen profile actually exposes.',
     sections: [
       s('Start with a working OpenCode profile', 'Check the CLI on the machine owning the project. Use its existing profile or a provider sign-in available in the installed OpenCode version.'),
@@ -108,7 +108,7 @@ export const guides: Guide[] = [
       s('Keep a first task read-only', 'Ask for the project’s documented test command without running it. Review any ACP permission request and do not assume that the protocol itself isolates operating-system access.'),
     ],
   }, {
-    title: 'OpenCode в self-hosted пространстве',
+    title: 'Веб-интерфейс OpenCode на своём сервере',
     description: 'Подключите CLI через ACP и используйте модели, которые доступны вашему профилю.',
     sections: [
       s('Начните с рабочего профиля OpenCode', 'Проверьте CLI на машине проекта. Используйте существующий профиль или вход у провайдера, доступный в вашей версии OpenCode.'),

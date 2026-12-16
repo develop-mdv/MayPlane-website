@@ -9,10 +9,30 @@ const {lang,slug='',title,description,schema}=Astro.props;
 const t = <T,>(en:T,ru:T)=>pick(lang,en,ru);
 const href=(s='')=>link(lang,s);
 const other = t('ru','en') as Lang;
-const png=asset('social.jpg');
+const previewImage=asset('social.jpg');
+const pageTitle=slug ? title+' · MayPlane' : title;
 const canonical=new URL(href(slug),Astro.site);
 const alternate=(code:Lang)=>new URL(link(code,slug),Astro.site);
-const appSchema=slug ? { '@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'MayPlane',item:new URL(href(),Astro.site).href},{'@type':'ListItem',position:2,name:title,item:canonical.href}]} : {'@context':'https://schema.org','@type':'SoftwareApplication',name:'MayPlane',description,applicationCategory:'DeveloperApplication',operatingSystem:'Linux (Ubuntu, Debian)',softwareVersion:stable.slice(1),offers:{'@type':'Offer',price:0,priceCurrency:'USD'},url:canonical.href,license:main+'LICENSE',screenshot:new URL(asset('media/workspace-overview.webp'),Astro.site).href};
+const root=new URL(link('en'),Astro.site);
+const websiteId=new URL('#website',root).href;
+const website={
+  '@context':'https://schema.org','@type':'WebSite','@id':websiteId,
+  url:root.href,name:'MayPlane',inLanguage:['en','ru']
+};
+const pageSchema=slug ? {
+  '@context':'https://schema.org','@type':'BreadcrumbList',
+  itemListElement:[
+    {'@type':'ListItem',position:1,name:'MayPlane',item:new URL(href(),Astro.site).href},
+    {'@type':'ListItem',position:2,name:title,item:canonical.href}
+  ]
+} : {
+  '@context':'https://schema.org','@type':'SoftwareApplication','@id':new URL('#application',root).href,
+  name:'MayPlane',description,applicationCategory:'DeveloperApplication',operatingSystem:'Linux (Ubuntu, Debian)',
+  softwareVersion:stable.slice(1),offers:{'@type':'Offer',price:0,priceCurrency:'USD'},
+  url:root.href,sameAs:product,downloadUrl:product+'/releases/tag/'+stable,license:main+'LICENSE',
+  screenshot:new URL(asset('media/workspace-overview.webp'),Astro.site).href
+};
+const structured=[website,pageSchema,...(schema?[{...schema,isPartOf:{'@id':websiteId}}]:[])];
 const nav=[[t('Features','Возможности'),'features'],[t('Integrations','Интеграции'),'integrations'],[t('Demo','Демо'),'demo'],[t('Docs','Документация'),'docs'],[t('Blog','Блог'),'blog'],[t('Changelog','Обновления'),'changelog']];
 const groups = [
   [t('Product','Продукт'), nav.slice(0,3).concat([[t('Use cases','Сценарии'),'use-cases'],nav[5]]).map(([label,s])=>[label,href(s)])],
@@ -29,7 +49,7 @@ const analyticsId = import.meta.env.PUBLIC_UMAMI_WEBSITE_ID;
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="description" content={description} />
 <meta name="theme-color" content="#101412" />
-<title>{title}{slug ? ' · MayPlane' : ''}</title>
+<title>{pageTitle}</title>
 <link rel="icon" type="image/svg+xml" href={asset('brand.svg')} />
 <link rel="canonical" href={canonical} />
 <link rel="alternate" hreflang="en" href={alternate('en')} />
@@ -37,15 +57,15 @@ const analyticsId = import.meta.env.PUBLIC_UMAMI_WEBSITE_ID;
 <link rel="alternate" hreflang="x-default" href={alternate('en')} />
 <link rel="alternate" type="application/rss+xml" title={t('MayPlane blog','Блог MayPlane')} href={asset(lang==='en'?'rss.xml':'ru/rss.xml')} />
 <meta property="og:type" content={schema ? 'article' : 'website'} /><meta property="og:site_name" content="MayPlane" />
-<meta property="og:title" content={title} /><meta property="og:description" content={description} />
+<meta property="og:title" content={pageTitle} /><meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} /><meta property="og:locale" content={t('en_US','ru_RU')} />
 <meta property="og:locale:alternate" content={t('ru_RU','en_US')} />
-<meta property="og:image" content={new URL(png,Astro.site)} /><meta property="og:image:alt" content="MayPlane workspace" />
-<meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={title} /><meta name="twitter:description" content={description} /><meta name="twitter:image" content={new URL(png,Astro.site)} />
+<meta property="og:image" content={new URL(previewImage,Astro.site)} /><meta property="og:image:alt" content="MayPlane workspace" />
+<meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={pageTitle} /><meta name="twitter:description" content={description} /><meta name="twitter:image" content={new URL(previewImage,Astro.site)} />
 {import.meta.env.PUBLIC_GOOGLE_VERIFICATION && <meta name="google-site-verification" content={import.meta.env.PUBLIC_GOOGLE_VERIFICATION}/>}
 {import.meta.env.PUBLIC_BING_VERIFICATION && <meta name="msvalidate.01" content={import.meta.env.PUBLIC_BING_VERIFICATION}/>}
 {import.meta.env.PUBLIC_YANDEX_VERIFICATION && <meta name="yandex-verification" content={import.meta.env.PUBLIC_YANDEX_VERIFICATION}/>}
-<script type="application/ld+json" set:html={JSON.stringify(schema ? [appSchema,schema] : appSchema).replaceAll('<','\\u003c')} />
+<script type="application/ld+json" set:html={JSON.stringify(structured).replaceAll('<','\\u003c')} />
 {analytics?.startsWith('https://') && analyticsId && <script is:inline defer src={analytics} data-website-id={analyticsId}></script>}
 </head>
 <body>

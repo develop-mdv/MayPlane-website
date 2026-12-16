@@ -28,7 +28,7 @@ const demo=slug==='demo';
 const blog=slug==='blog';
 const docs=slug==='docs';
 const changelog=slug==='changelog';
-const title=article?.data.title??guide?.title??(demo?t('See MayPlane at work','MayPlane в действии'):t('The MayPlane field notes','Блог MayPlane'));
+const title=article?.data.title??guide?.title??(demo?t('Interactive demo: Docker logs and AI agents','Интерактивное демо: Docker-логи и AI-агенты'):t('The MayPlane field notes','Блог MayPlane'));
 const description=article?.data.description??guide?.description??(demo?t('Follow a real service investigation in the MayPlane panel, from an HTTP 503 to Docker logs and agent analysis.','Посмотри, как разбирать сбой в MayPlane: от HTTP 503 до логов Docker и анализа агентом.'):t('Practical guides to your self-hosted AI workspace, remote machines and running services.','Практические инструкции по AI-агентам, удалённым машинам и запущенным сервисам.'));
 const rendered=article?await render(article):null;
 const Article=rendered?.Content;

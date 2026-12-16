@@ -15,7 +15,8 @@
     "build": "astro build",
     "check:links": "node scripts/check-links.mjs",
     "preview": "astro preview",
-    "sandbox:build": "node scripts/build-panel-sandbox.mjs"
+    "sandbox:build": "node scripts/build-panel-sandbox.mjs",
+    "check:seo": "node scripts/check-seo.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",

@@ -75,3 +75,9 @@ Comparison guides can use the same bilingual route data and section renderer as 
 The EN/RU demo pages mount the authentic workspace UI inside a sandboxed iframe only after a visitor clicks the launch button. The build downloads and verifies the pinned MayPlane source archive, compiles the browser UI with the product's lockfile, and writes the generated files to `public/panel-sandbox/`. The iframe has no network connection to the panel API, machines, or AI providers. `sandbox/mock.ts` serves the sample checkout incident, models, and scripted chat responses in page memory. Terminal access, real connections, attachments and account management are not available. Closing or resetting the demo clears session data.
 
 To update the sample workflow, edit `sandbox/mock.ts`. If you change the upstream revision, update the source archive digest in `scripts/build-panel-sandbox.mjs`, rebuild, and re-check the real service, log, agent/model selection and chat interactions on desktop and mobile. The production static site does not need the upstream package installation or a backend at runtime.
+
+## Search and tracking
+
+The production sitemap is `/sitemap.xml`. `npm run check:seo` verifies that each indexable page has a canonical, reciprocal EN/RU alternatives and searchable metadata, and that the three embedded demo frames stay `noindex`. The IndexNow text file is a public ownership proof, not an account credential. Submit URLs only on substantive changes, not on every deploy.
+
+Use the verified website properties in Google Search Console and Yandex Webmaster for organic queries, impressions and clicks. Umami stays disabled unless both public configuration values are explicitly set. If you enable it, prefer aggregated campaign and funnel events; never include chat text, tokens, machine names or project details in analytics. An installer-copy or GitHub click is not an installation.

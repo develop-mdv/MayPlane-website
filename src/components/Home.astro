@@ -8,8 +8,8 @@ import {asset,link,pick,product,main,discussion,stable,type Lang} from '../data/
 const {lang}=Astro.props as {lang:Lang};
 const t=<T,>(en:T,ru:T)=>pick(lang,en,ru);
 const href=(slug='')=>link(lang,slug);
-const title=t('MayPlane · Self-hosted AI coding workspace','MayPlane · Self-hosted среда для разработки с AI');
-const description=t('Run Codex, Claude Code and OpenCode on your own machines. Work on projects, monitor services, and investigate issues in one open-source workspace.','Запускай Codex, Claude Code и OpenCode на своих машинах. Работай над проектами, следи за сервисами и разбирай сбои в одной панели.');
+const title=t('MayPlane: Self-hosted web UI for AI coding agents','MayPlane: веб-панель для Codex, Claude Code и OpenCode');
+const description=t('Run Codex, Claude Code and OpenCode on your own machines. Work on projects, monitor services, and investigate issues in one open-source workspace.','Запускай Codex, Claude Code и OpenCode в браузере на своих машинах. Следи за серверами, смотри Docker-логи и разбирай сбои. Открытый исходный код.');
 const tabs=[
  {label:t('Workspace','Пространство'),file:'workspace-overview',width:1600,height:846,text:t('Projects, agent sessions and your infrastructure in the MayPlane workspace.','Проекты, сессии агентов и инфраструктура в одном пространстве.')},
  {label:t('AI agents','AI-агенты'),file:'workspace-agent-chat',text:t('Talk to an agent with the project and files in view.','Общайся с агентом и держи файлы проекта под рукой.')},
