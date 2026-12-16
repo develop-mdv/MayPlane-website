@@ -52,28 +52,28 @@ const faq=[
   </div>
 </section>
 <section class="shell section problem">
- <div><p class="eyebrow"><span>01</span> {t('THE WORKSPACE','РАБОЧЕЕ ПРОСТРАНСТВО')}</p><h2>{t('Less switching. More context.','Меньше переключений. Больше контекста.')}</h2></div>
+ <div data-reveal><p class="eyebrow"><span>01</span> {t('THE WORKSPACE','РАБОЧЕЕ ПРОСТРАНСТВО')}</p><h2>{t('Less switching. More context.','Меньше переключений. Больше контекста.')}</h2></div>
  <p>{t('A chat on your laptop. An SSH session on a VPS. Service logs in another tab. MayPlane gives them a shared workspace without asking you to replace your editor or monitoring stack.','Чат на ноутбуке, SSH на VPS, логи в другой вкладке. MayPlane собирает их вместе, не заставляя тебя менять редактор или систему мониторинга.')}</p>
 </section>
 <div class="shell feature-stack">{features.map((f)=><section class="feature">
- <div class="feature-text"><p class="eyebrow"><span>{f.index}</span> {f.tag}</p><h2>{f.title}</h2><p>{f.body}</p><a class="text-link" href={href(f.href)}>{t('Explore workflow','Как это работает')} <Icon /></a></div>
- <figure><a href={asset('media/'+f.file+'.webp')} target="_blank" rel="noopener"><Shot file={f.file} alt={f.title} height={f.height}/></a></figure>
+ <div class="feature-text" data-reveal><p class="eyebrow"><span>{f.index}</span> {f.tag}</p><h2>{f.title}</h2><p>{f.body}</p><a class="text-link" href={href(f.href)}>{t('Explore workflow','Как это работает')} <Icon /></a></div>
+ <figure data-reveal="media"><a href={asset('media/'+f.file+'.webp')} target="_blank" rel="noopener"><Shot file={f.file} alt={f.title} height={f.height}/></a></figure>
 </section>)}</div>
 <section class="shell dashboards">
- <div><p class="eyebrow"><span>FIELD NOTES</span> {t('SERVICE DASHBOARDS','ПАНЕЛИ СЕРВИСОВ')}</p><h2>{t('Your services. Your metrics.','Твои сервисы. Твои метрики.')}</h2><p>{t('Give Checkout API its own dashboard: queue depth, a warning threshold, and the runbook in one place. Connect the sources first. An agent can draft the layout for you to review.','Добавь в панель Checkout API длину очереди, порог предупреждения и ссылку на инструкцию. Сначала подключи источники. Агент поможет собрать черновик, а ты проверишь его перед применением.')}</p><a class="text-link" href={href('blog/build-service-dashboards')}>{t('Build a service dashboard','Собрать панель сервиса')} <Icon /></a></div>
+ <div data-reveal><p class="eyebrow"><span>FIELD NOTES</span> {t('SERVICE DASHBOARDS','ПАНЕЛИ СЕРВИСОВ')}</p><h2>{t('Your services. Your metrics.','Твои сервисы. Твои метрики.')}</h2><p>{t('Give Checkout API its own dashboard: queue depth, a warning threshold, and the runbook in one place. Connect the sources first. An agent can draft the layout for you to review.','Добавь в панель Checkout API длину очереди, порог предупреждения и ссылку на инструкцию. Сначала подключи источники. Агент поможет собрать черновик, а ты проверишь его перед применением.')}</p><a class="text-link" href={href('blog/build-service-dashboards')}>{t('Build a service dashboard','Собрать панель сервиса')} <Icon /></a></div>
  <figure><Shot file="workspace-service-dashboard" alt={t('MayPlane service dashboard for Checkout API with sample queue and CPU data','Панель Checkout API в MayPlane с демонстрационными данными очереди и CPU')}/><figcaption>{t('Checkout API · real capture, sample data','Checkout API · реальный интерфейс, демоданные')}</figcaption></figure>
 </section>
 <section class="section workflow" id="workflow"><div class="shell">
-  <div class="section-heading"><p class="eyebrow"><span>02</span> {t('A REAL WORKFLOW','РЕАЛЬНЫЙ СЦЕНАРИЙ')}</p><h2>{t('An HTTP 503. Now what?','HTTP 503. Что дальше?')}</h2><p>{t('Follow the error from a service dashboard, through Docker logs, to an AI-assisted investigation.','Пройди путь от карточки сервиса до логов Docker и разбора проблемы с агентом.')}</p></div>
+  <div class="section-heading" data-reveal><p class="eyebrow"><span>02</span> {t('A REAL WORKFLOW','РЕАЛЬНЫЙ СЦЕНАРИЙ')}</p><h2>{t('An HTTP 503. Now what?','HTTP 503. Что дальше?')}</h2><p>{t('Follow the error from a service dashboard, through Docker logs, to an AI-assisted investigation.','Пройди путь от карточки сервиса до логов Docker и разбора проблемы с агентом.')}</p></div>
   <Viewer id="incident" frames={steps} label={t('Orbit Store · incident walkthrough','Orbit Store · разбор сбоя')} note={t('SAMPLE DATA','ДЕМОДАННЫЕ')}/>
   <div class="under-action"><a class="button secondary" href={href('demo')}>{t('Watch the full walkthrough','Смотреть полное демо')} <span aria-hidden="true"><Icon name="play" /></span></a></div>
 </div></section>
 <section class="shell section mobile-feature">
-  <div><p class="eyebrow"><span>03</span> {t('IN YOUR BROWSER','В БРАУЗЕРЕ')}</p><h2>{t('Keep your workspace close.','Рабочая панель всегда под рукой.')}</h2><p>{t('Check a service or follow an agent session from your phone’s browser. It’s the same self-hosted panel, not another app to install.','Проверяй сервис или следи за чатом агента прямо в браузере телефона. Это та же панель на твоём сервере, ничего дополнительно устанавливать не нужно.')}</p><a class="text-link" href={href('demo')+'#mobile'}>{t('See the mobile walkthrough','Смотреть мобильное демо')} <Icon /></a></div>
-  <figure><Shot file="mobile-service" alt={t('Real mobile MayPlane service details','Реальная карточка сервиса в мобильной версии MayPlane')} width={500} height={1044}/></figure>
+  <div data-reveal><p class="eyebrow"><span>03</span> {t('IN YOUR BROWSER','В БРАУЗЕРЕ')}</p><h2>{t('Keep your workspace close.','Рабочая панель всегда под рукой.')}</h2><p>{t('Check a service or follow an agent session from your phone’s browser. It’s the same self-hosted panel, not another app to install.','Проверяй сервис или следи за чатом агента прямо в браузере телефона. Это та же панель на твоём сервере, ничего дополнительно устанавливать не нужно.')}</p><a class="text-link" href={href('demo')+'#mobile'}>{t('See the mobile walkthrough','Смотреть мобильное демо')} <Icon /></a></div>
+  <figure data-reveal="media"><Shot file="mobile-service" alt={t('Real mobile MayPlane service details','Реальная карточка сервиса в мобильной версии MayPlane')} width={500} height={1044}/></figure>
 </section>
 <section class="section start-section"><div class="shell start-grid">
-  <div><p class="eyebrow"><span>04</span> {t('QUICK START','БЫСТРЫЙ СТАРТ')}</p><h2>{t('Your machines. Your rules.','Твои машины. Твои правила.')}</h2><p>{t('The panel is self-hosted and built for a single owner. Review approval requests and permission settings. Your chosen AI provider can receive the context required for a request.','Панель размещается у тебя и рассчитана на одного владельца. Проверяй запросы на подтверждение и настройки разрешений. Выбранный AI-провайдер может получать нужный для запроса контекст.')}</p><a class="text-link" href={main+'SECURITY.md'}>{t('Read the security policy','Политика безопасности')} <Icon /></a></div>
+  <div data-reveal><p class="eyebrow"><span>04</span> {t('QUICK START','БЫСТРЫЙ СТАРТ')}</p><h2>{t('Your machines. Your rules.','Твои машины. Твои правила.')}</h2><p>{t('The panel is self-hosted and built for a single owner. Review approval requests and permission settings. Your chosen AI provider can receive the context required for a request.','Панель размещается у тебя и рассчитана на одного владельца. Проверяй запросы на подтверждение и настройки разрешений. Выбранный AI-провайдер может получать нужный для запроса контекст.')}</p><a class="text-link" href={main+'SECURITY.md'}>{t('Read the security policy','Политика безопасности')} <Icon /></a></div>
   <Install {lang} compact/>
 </div></section>
 <section class="shell section community">
@@ -84,5 +84,19 @@ const faq=[
  <div><p class="eyebrow"><span>06</span> FAQ</p><h2>{t('Good to know.','Полезно знать.')}</h2></div>
  <div>{faq.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}</div>
 </section>
-<section class="final-cta"><div class="shell"><img src={asset('brand.svg')} alt="" width="44" height="44"/><h2>{t('Bring your entire AI workspace together.','Собери всю свою AI-разработку в одном месте.')}</h2><div class="actions centered"><a href={href('docs')+'#install'} class="button primary" data-umami-event="get_started_click">{t('Get started for free','Начать бесплатно')} <Icon /></a><a href={product} class="button secondary" data-umami-event="github_click">{t('Star on GitHub','Поставить звезду на GitHub')} <Icon name="star" /></a></div></div></section>
+<section class="final-cta"><div class="shell" data-reveal><img src={asset('brand.svg')} alt="" width="44" height="44"/><h2>{t('Bring your entire AI workspace together.','Собери всю свою AI-разработку в одном месте.')}</h2><div class="actions centered"><a href={href('docs')+'#install'} class="button primary" data-umami-event="get_started_click">{t('Get started for free','Начать бесплатно')} <Icon /></a><a href={product} class="button secondary" data-umami-event="github_click">{t('Star on GitHub','Поставить звезду на GitHub')} <Icon name="star" /></a></div></div></section>
 </Shell>
+
+<script>
+  // Content starts visible. Motion is a one-time enhancement, never a loading gate.
+  if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    const observer = new IntersectionObserver((entries) => {
+      for (const {target, isIntersecting} of entries) {
+        if (!isIntersecting) continue;
+        target.classList.add('reveal-entered');
+        observer.unobserve(target);
+      }
+    }, {rootMargin:'0px 0px -7% 0px',threshold:0});
+    document.querySelectorAll('[data-reveal]').forEach((el) => observer.observe(el));
+  }
+</script>

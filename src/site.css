@@ -176,3 +176,18 @@ summary{cursor:pointer;font-weight:780}
 @media(max-width:390px){.agents{gap:9px}.agents a{gap:4px;font-size:12px}.agents img{width:12px;height:12px}}
 /* Avoid laying out the long-form home sections before they approach the viewport. */
 @media screen{main:has(>.hero)>:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 750px}}
+
+/* Paint-only, one-shot motion. Nothing on the first screen is held back. */
+@media screen and (prefers-reduced-motion:no-preference) {
+  .reveal-entered { animation: mayplane-reveal 360ms cubic-bezier(.2,.72,.24,1) both }
+  [data-reveal="media"].reveal-entered { animation-duration: 400ms; animation-delay: 35ms }
+  .viewer figure.tab-entered { animation: mayplane-frame 190ms ease-out both }
+}
+@keyframes mayplane-reveal {
+  from { opacity:.76; transform:translateY(10px) }
+  to { opacity:1; transform:none }
+}
+@keyframes mayplane-frame {
+  from { opacity:.79 }
+  to { opacity:1 }
+}
