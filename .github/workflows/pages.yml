@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  pages: read
 
 concurrency:
   group: mayplane-website-${{ github.workflow }}-${{ github.ref }}
@@ -26,6 +27,18 @@ jobs:
       PUBLIC_YANDEX_VERIFICATION: ${{ vars.PUBLIC_YANDEX_VERIFICATION }}
     steps:
       - uses: actions/checkout@v6
+      - name: Read the configured Pages address
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        id: pages
+        uses: actions/configure-pages@v5
+      - name: Match the build to the Pages address
+        if: steps.pages.outputs.host != ''
+        env:
+          PAGES_HOST: ${{ steps.pages.outputs.host }}
+          PAGES_BASE: ${{ steps.pages.outputs.base_path }}
+        run: |
+          printf 'SITE_URL=%s\n' "${SITE_URL:-https://${PAGES_HOST}}" >> "$GITHUB_ENV"
+          printf 'SITE_BASE=%s\n' "${SITE_BASE:-${PAGES_BASE:-/}}" >> "$GITHUB_ENV"
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
