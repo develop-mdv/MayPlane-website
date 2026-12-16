@@ -1,1 +1,1 @@
-{ "extends": "astro/tsconfigs/strict", "exclude": ["dist", "sandbox"] }
+{ "extends": "astro/tsconfigs/strict", "exclude": ["dist", "sandbox", "public/panel-sandbox"] }
