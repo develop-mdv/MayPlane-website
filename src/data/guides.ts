@@ -10,13 +10,6 @@ const sourceInstall = [
   'npm run build',
   'npm start',
 ].join('\n');
-const systemInstall = [
-  'git clone --branch v0.2.0 --depth 1 https://github.com/develop-mdv/MayPlane.git',
-  'cd MayPlane',
-  'bash scripts/install.sh --help',
-  'bash scripts/install.sh --mode local --plan',
-  'sudo bash scripts/install.sh',
-].join('\n');
 const update = 'sudo bash /opt/mayplane/panel/current/scripts/install.sh --update';
 const tunnel = 'ssh -N -L 8788:127.0.0.1:8788 admin@panel.example.com';
 
@@ -222,9 +215,8 @@ export const guides: Guide[] = [
   }),
   guide('docs', {
     title: 'Install and run MayPlane',
-    description: 'Recommended stable install, source checkout, first sign-in and update guidance.',
+    description: 'Recommended one-command VPS setup, pinned release, first sign-in and updates.',
     sections: [
-      s('Install the recommended stable release', 'Start with v0.2.0 on Ubuntu or Debian with systemd (amd64 or arm64). Git and sudo are required for these steps. Review the local-only plan before launching the installer, then choose your actual access mode. Keep the printed owner credentials private.', systemInstall),
       s('Open the panel locally or through SSH', 'Open http://127.0.0.1:8788 in your browser. For local-only mode on a remote VPS, run the tunnel below on your workstation and replace the example SSH destination. For a public IP or domain, follow the upstream HTTPS requirements.', tunnel),
       s('Run the pinned checkout yourself', 'Install Node.js 24 LTS and Git first. Open http://127.0.0.1:8788 after setup and sign in with the generated owner credentials.', sourceInstall),
       s('Understand what the update command installs', 'This system updater tracks upstream main and restarts MayPlane; it is not a pinned-release updater. Back up the database and configuration key and check release notes first. To update a source install, back up your data, check out a desired version and rebuild.', update),
@@ -232,9 +224,8 @@ export const guides: Guide[] = [
     ],
   }, {
     title: 'Установка и запуск MayPlane',
-    description: 'Закреплённая стабильная версия, запуск из исходников, первый вход и обновление.',
+    description: 'Рекомендуемая установка на VPS одной командой, фиксированный релиз, первый вход и обновление.',
     sections: [
-      s('Установите рекомендуемую стабильную версию', 'Начните с v0.2.0 на Ubuntu или Debian с systemd (amd64/arm64). Нужны Git и sudo. Сначала посмотрите план локальной установки, затем в установщике выберите способ доступа. Сохраните выданный пароль владельца в безопасном месте.', systemInstall),
       s('Откройте панель локально или через SSH', 'Откройте http://127.0.0.1:8788. Если панель в локальном режиме стоит на VPS, выполните команду ниже на своём компьютере и подставьте имя SSH-пользователя и адрес. Для публичного IP или домена соблюдайте требования к HTTPS из руководства проекта.', tunnel),
       s('Запустите закреплённую версию из исходников', 'Установите Node.js 24 LTS и Git. После запуска откройте http://127.0.0.1:8788 и войдите по выданным данным владельца.', sourceInstall),
       s('Проверьте, на какую версию обновляет команда', 'Системная команда обновляет до текущей ветки main и перезапускает MayPlane. Перед запуском сохраните базу и ключ из конфигурации, прочитайте заметки к выпуску. При запуске из исходников можно выбрать нужный тег и пересобрать проект.', update),
@@ -247,7 +238,7 @@ export const guides: Guide[] = [
     sections: [
       s('v0.2.0 · 11 December 2026', 'The first public release includes a self-hosted, single-owner workspace, resource monitoring for SSH and connector machines, Docker/Compose/systemd status and logs, and project chats with Codex, OpenCode, and Claude Code.'),
       s('Project and browser experience', 'This release documents project file and Git diff views, approval prompts, English and Russian UI, a mobile browser layout, and example desktop and mobile walkthroughs.'),
-      s('Installation and upgrades', 'The stable install is pinned to the v0.2.0 Git tag. The upstream one-command installer and system updater track main. A tag or commit is not the same thing as a published GitHub Release. Use GitHub Releases to check actual publication and assets.'),
+      s('Installation and upgrades', 'The pinned install uses the v0.2.0 Git tag. The upstream one-command installer and system updater track main. A tag or commit is not the same thing as a published GitHub Release. Use GitHub Releases to check actual publication and assets.'),
     ],
   }, {
     title: 'История выпусков MayPlane',

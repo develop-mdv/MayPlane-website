@@ -20,7 +20,7 @@ export const install = `git clone --branch ${stable} --depth 1 ${product}.git
 cd MayPlane
 bash scripts/install.sh --mode local --plan
 sudo bash scripts/install.sh`;
-export const mainInstall = `curl -fsSL https://raw.githubusercontent.com/develop-mdv/MayPlane/main/scripts/install.sh | sudo bash`;
+export const mainInstall = `( installer=$(mktemp) && trap 'rm -f -- "$installer"' EXIT && curl -fsSL https://raw.githubusercontent.com/develop-mdv/MayPlane/main/scripts/install.sh -o "$installer" && sudo bash "$installer" )`;
 const api = 'https://api.github.com/repos/develop-mdv/MayPlane';
 async function githubData(path = ''): Promise<Record<string, unknown> | null> {
   try {

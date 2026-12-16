@@ -1,16 +1,17 @@
 ---
 import Icon from './Icon.astro';
 import Code from './Code.astro';
-import {install,source,mainInstall,pick,ref,stable,type Lang} from '../data/site';
+import {install,source,mainInstall,pick,main,stable,type Lang} from '../data/site';
 const {lang, compact=false}=Astro.props as {lang:Lang;compact?:boolean};
 const t=<T,>(en:T,ru:T)=>pick(lang,en,ru);
 ---
 <div id="install" class="install-block">
-  <div class="install-version"><span class="live-dot"></span> {t('Recommended stable','Рекомендуемая стабильная')} <strong>{stable}</strong></div>
-  <h2>{t('Start on a machine you own.','Установи на своей машине.')}</h2>
-  <p>{t('Install the panel on Ubuntu or Debian with systemd (amd64 or arm64). Preview the changes before running the installer. Your other machines connect to this panel.','Установи панель на Ubuntu или Debian с systemd (amd64 или arm64). Перед установкой посмотри план изменений. Остальные машины подключатся к этой панели.')}</p>
-  <Code code={install} ru={lang==='ru'} />
-  <details><summary>{t('Run the stable release from source','Запустить стабильную версию из исходников')}</summary><p>{t('Requires Node.js 24 LTS and Git. Follow the upstream setup for your runner.','Нужны Node.js 24 LTS и Git. Настрой раннер по инструкции проекта.')}</p><Code code={source} ru={lang==='ru'}/></details>
-  {!compact && <details><summary>{t('One-line Linux installer · tracks main','Установка одной командой · ветка main')}</summary><p>{t('This installs the current main branch, not the recommended stable release. Review the script before using it.','Эта команда устанавливает текущую ветку main, а не рекомендуемый стабильный релиз. Сначала изучи скрипт.')}</p><Code code={mainInstall} ru={lang==='ru'}/></details>}
-  <a class="text-link" href={ref+(lang==='ru'?'docs/self-hosting.ru.md':'docs/self-hosting.md')} data-umami-event="docs_click">{t('Full installation guide','Полная инструкция')} <Icon /></a>
+  <div class="install-version"><span class="live-dot"></span> {t('Recommended for VPS','Рекомендуем для VPS')}</div>
+  <h2>{t('Install MayPlane with one command.','Установи MayPlane одной командой.')}</h2>
+  <p>{t('Run this on your VPS with Ubuntu or Debian and systemd (amd64 or arm64). You need curl and sudo. The installer sets up MayPlane as a system service and asks how you want to access the panel.','Выполни команду на VPS с Ubuntu или Debian и systemd (amd64 или arm64). Нужны curl и sudo. Установщик настроит MayPlane как системную службу и предложит выбрать способ доступа к панели.')}</p>
+  <Code code={mainInstall} ru={lang==='ru'} />
+  <p>{t('This installs the current main branch, not a pinned release.','Команда ставит текущую ветку main, а не фиксированный релиз.')} <a class="text-link" href={main+'scripts/install.sh'}>{t('Review the installer','Посмотреть скрипт установки')}</a>.</p>
+  <details><summary>{t(`Install the pinned release ${stable}`,`Установить фиксированный релиз ${stable}`)}</summary><p>{t('Use this if you want to install a specific release. You need Git and sudo. Review the local-only plan, then choose your actual access mode in the installer.','Выбери этот способ, если нужна конкретная версия. Нужны Git и sudo. Посмотри план локальной установки, а затем выбери нужный режим в установщике.')}</p><Code code={install} ru={lang==='ru'}/></details>
+  {!compact && <details><summary>{t('Run the pinned release from source','Запустить фиксированный релиз из исходников')}</summary><p>{t('Requires Node.js 24 LTS and Git. Follow the upstream setup for your runner.','Нужны Node.js 24 LTS и Git. Настрой раннер по инструкции проекта.')}</p><Code code={source} ru={lang==='ru'}/></details>}
+  <a class="text-link" href={main+(lang==='ru'?'docs/self-hosting.ru.md':'docs/self-hosting.md')} data-umami-event="docs_click">{t('Full installation guide','Полная инструкция')} <Icon /></a>
 </div>
