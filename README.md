@@ -20,8 +20,8 @@ With the default project URL, open the URL printed by Astro, including `/MayPlan
 ## Publish through GitHub Pages
 
 1. In **Settings → Pages**, choose **GitHub Actions** as the source.
-2. Push/review the source on `main`. Push and pull request events only validate and save a production artifact; they do not publish.
-3. When you want to publish, open **Actions → Build and verify MayPlane website → Run workflow**, select `main`, and run it. The deployment job uploads the checked `dist/` build to Pages. The job reports the actual public URL.
+2. Push/review the source on `main`. After a successful check and build, pushes to `main` publish the static site. Pull requests validate and save a production artifact, but do not publish.
+3. To rebuild and deploy manually, open **Actions → Build and verify MayPlane website → Run workflow**, select `main`, and run it. The deployment job uploads the checked `dist/` build to Pages. The job reports the actual public URL.
 4. Open the public URL and check both languages, the demo, installation commands and mobile navigation.
 
 The default public URL is `https://develop-mdv.github.io/MayPlane-website/`. Keep the case of the repository slug. See [Astro's GitHub Pages guide](https://docs.astro.build/en/guides/deploy/github/) and [GitHub's Pages documentation](https://docs.github.com/en/pages).

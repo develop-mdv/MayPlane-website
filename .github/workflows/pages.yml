@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: mayplane-website-${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
+  group: mayplane-website-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -41,13 +41,13 @@ jobs:
           path: dist/
           if-no-files-found: error
       - name: Prepare Pages artifact
-        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
         uses: actions/upload-pages-artifact@v4
         with:
           path: dist/
 
   deploy:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     needs: build
     runs-on: ubuntu-latest
     permissions:
