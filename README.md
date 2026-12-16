@@ -53,3 +53,19 @@ Prioritize people who reach a first agent session or a first service log over ra
 For HTML-tag site ownership verification, set the relevant token in `PUBLIC_GOOGLE_VERIFICATION`, `PUBLIC_BING_VERIFICATION`, or `PUBLIC_YANDEX_VERIFICATION` under Actions variables, then rebuild and publish. DNS verification does not need these values.
 
 For an optional external dead-link pass, run `CHECK_EXTERNAL=1 npm run check:links`. The online pass flags explicit 404/410 responses and lists blocked or rate-limited destinations separately for manual confirmation. CI always validates local links and asset paths without depending on external websites.
+
+## Media provenance and reproducibility
+
+`scripts/media.json` pins the desktop and mobile WebP captures to MayPlane commit `afe479d0147aec2c4deb452f8ccfd29f86a38f40`, and the two MP4s and English subtitle tracks to release `v0.2.0`. The build downloads missing originals and checks every SHA-256; it reuses valid local copies. The browser does not need to fetch product media from GitHub after publication. The hero thumbnail and social preview are resized or framed versions of the authentic product capture. The logo and agent marks come from the same commit, with the original [icon notices](public/agents/NOTICE.txt). The product screens show sample data. The site's prose distinguishes current UI imagery from the stable installation instructions. No competitor imagery is included.
+
+## Published routes and planned comparisons
+
+Each page below has an English version and a `/ru/` counterpart. The release instructions are on `/docs/#install`.
+
+- Home, `/features/`, `/integrations/`, `/integrations/{codex,claude-code,opencode}/`
+- `/use-cases/` and remote development, self-hosted AI, homelab, server monitoring and Docker management guides
+- `/demo/`, `/docs/`, `/changelog/`
+- `/blog/` and five articles: getting started, one workspace for coding agents, connecting a home computer, investigating Docker issues, and building a service dashboard
+- `/rss.xml`, `/ru/rss.xml`, `/sitemap.xml` and `/robots.txt`
+
+Comparison guides can use the same bilingual route data and section renderer as `src/data/guides.ts`. Add entries under `comparisons/<product>` only after verifying dated sources and making both translations useful. Unwritten comparisons are not exposed as links or included in the sitemap.

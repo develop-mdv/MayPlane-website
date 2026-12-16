@@ -1,0 +1,16 @@
+---
+import Icon from './Icon.astro';
+import Code from './Code.astro';
+import {install,source,mainInstall,pick,ref,stable,type Lang} from '../data/site';
+const {lang, compact=false}=Astro.props as {lang:Lang;compact?:boolean};
+const t=<T,>(en:T,ru:T)=>pick(lang,en,ru);
+---
+<div id="install" class="install-block">
+  <div class="install-version"><span class="live-dot"></span> {t('Recommended stable','Рекомендуемая стабильная')} <strong>{stable}</strong></div>
+  <h2>{t('Start on a machine you own.','Установи на своей машине.')}</h2>
+  <p>{t('Install the panel on Ubuntu or Debian with systemd (amd64 or arm64). Preview the changes before running the installer. Your other machines connect to this panel.','Установи панель на Ubuntu или Debian с systemd (amd64 или arm64). Перед установкой посмотри план изменений. Остальные машины подключатся к этой панели.')}</p>
+  <Code code={install} ru={lang==='ru'} />
+  <details><summary>{t('Run the stable release from source','Запустить стабильную версию из исходников')}</summary><p>{t('Requires Node.js 24 LTS and Git. Follow the upstream setup for your runner.','Нужны Node.js 24 LTS и Git. Настрой раннер по инструкции проекта.')}</p><Code code={source} ru={lang==='ru'}/></details>
+  {!compact && <details><summary>{t('One-line Linux installer · tracks main','Установка одной командой · ветка main')}</summary><p>{t('This installs the current main branch, not the recommended stable release. Review the script before using it.','Эта команда устанавливает текущую ветку main, а не рекомендуемый стабильный релиз. Сначала изучи скрипт.')}</p><Code code={mainInstall} ru={lang==='ru'}/></details>}
+  <a class="text-link" href={ref+(lang==='ru'?'docs/self-hosting.ru.md':'docs/self-hosting.md')} data-umami-event="docs_click">{t('Full installation guide','Полная инструкция')} <Icon /></a>
+</div>

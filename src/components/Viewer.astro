@@ -1,0 +1,32 @@
+---
+import Icon from './Icon.astro';
+import Shot from './Shot.astro';
+interface Frame {label:string; file:string; text:string; alt?:string; width?:number; height?:number}
+interface Props {id:string; frames:Frame[]; hero?:boolean; label:string; note:string}
+const {id,frames,hero=false,label,note}=Astro.props;
+---
+<div class:list={['viewer',hero&&'hero-viewer']} data-viewer id={id}>
+<div class="viewer-label"><span class="live-dot" aria-hidden="true"></span>{label}<span class="viewer-note">{note}</span></div>
+<div class="view-tabs" role="tablist" aria-label={label}>{frames.map((x,i)=><button type="button" role="tab" id={id+'-tab-'+i} aria-controls={id+'-panel-'+i} aria-selected={i===0} tabindex={i===0?0:-1}>{x.label}</button>)}</div>
+{frames.map((x,i)=><figure role="tabpanel" aria-labelledby={id+'-tab-'+i} id={id+'-panel-'+i} hidden={i!==0}>
+  <a class="full-shot" href={import.meta.env.BASE_URL.replace(/\/$/,'')+'/media/'+x.file+'.webp'} target="_blank" rel="noopener" aria-label={x.alt??x.text}><Shot file={x.file} alt={x.alt??x.text} width={x.width} height={x.height} eager={hero&&i===0} responsive={hero&&i===0}/></a>
+  <figcaption>{x.text}<span aria-hidden="true"><Icon /></span></figcaption>
+</figure>)}
+</div>
+<script>
+for(const wrap of document.querySelectorAll<HTMLElement>('[data-viewer]')){
+ const tabs=Array.from(wrap.querySelectorAll<HTMLButtonElement>('[role=tab]'));
+ const panels=Array.from(wrap.querySelectorAll<HTMLElement>('[role=tabpanel]'));
+ const show=(index:number, focus=false)=>{
+   tabs.forEach((tab,i)=>{tab.setAttribute('aria-selected',String(index===i));tab.tabIndex=i===index?0:-1; panels[i].hidden=i!==index;});
+   if(focus) tabs[index].focus();
+ };
+ tabs.forEach((tab,i)=>{
+   tab.addEventListener('click',()=>show(i));
+   tab.addEventListener('keydown',e=>{
+    const j=e.key==='Home'?0:e.key==='End'?tabs.length-1:e.key==='ArrowRight'?(i+1)%tabs.length:e.key==='ArrowLeft'?(i+tabs.length-1)%tabs.length:null;
+    if(j!==null){e.preventDefault();show(j,true)}
+   });
+ });
+}
+</script>

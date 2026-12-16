@@ -1,0 +1,109 @@
+---
+import Icon from '../components/Icon.astro';
+import {getCollection,render,type CollectionEntry} from 'astro:content';
+import Shell from '../layouts/Shell.astro';
+import Code from '../components/Code.astro';
+import Video from '../components/Video.astro';
+import Install from '../components/Install.astro';
+import Viewer from '../components/Viewer.astro';
+import Shot from '../components/Shot.astro';
+import {guides} from '../data/guides';
+import {asset,link,pick,product,demoDoc,latestRelease,languages,type Lang} from '../data/site';
+export async function getStaticPaths(){
+ const blog=await getCollection('blog');
+ return languages.flatMap(lang=>{
+   const articles=blog.filter(e=>e.id.startsWith(lang+'/'));
+   const slugs=[...guides.map(g=>g.slug),'demo','blog',...articles.map(a=>'blog/'+a.id.slice(3))];
+   return slugs.map(slug=>({params:{path:(lang==='ru'?'ru/':'')+slug},props:{lang,slug,article:articles.find(a=>'blog/'+a.id.slice(3)===slug),articles}}));
+ });
+}
+type Props={lang:Lang;slug:string;article?:CollectionEntry<'blog'>;articles:CollectionEntry<'blog'>[]};
+const {lang,slug,article,articles}=Astro.props;
+const t=<T,>(en:T,ru:T)=>pick(lang,en,ru);
+const href=(route='')=>link(lang,route);
+const guide=guides.find(g=>g.slug===slug)?.[lang];
+const sorted=articles.toSorted((a,b)=>b.data.date.getTime()-a.data.date.getTime()||a.id.localeCompare(b.id));
+const demo=slug==='demo';
+const blog=slug==='blog';
+const docs=slug==='docs';
+const changelog=slug==='changelog';
+const title=article?.data.title??guide?.title??(demo?t('See MayPlane at work','MayPlane в действии'):t('The MayPlane field notes','Блог MayPlane'));
+const description=article?.data.description??guide?.description??(demo?t('Follow a real service investigation in the MayPlane panel, from an HTTP 503 to Docker logs and agent analysis.','Посмотри, как разбирать сбой в MayPlane: от HTTP 503 до логов Docker и анализа агентом.'):t('Practical guides to your self-hosted AI workspace, remote machines and running services.','Практические инструкции по AI-агентам, удалённым машинам и запущенным сервисам.'));
+const rendered=article?await render(article):null;
+const Article=rendered?.Content;
+const headings=rendered?.headings.filter(x=>x.depth===2)??[];
+const longDate=(d:Date)=>new Intl.DateTimeFormat(t('en','ru'),{dateStyle:'long',timeZone:'UTC'}).format(d);
+const guideLinks=guides.filter(g=>g.slug.startsWith(slug+'/'));
+const guideMedia:Record<string,[string,number,string,string]>={
+ 'features':['workspace-overview',846,'MayPlane workspace and project sidebar','Пространство MayPlane и список проектов'],
+ 'integrations':['workspace-agent-chat',900,'Agent chat and files','Чат агента и файлы'],
+ 'integrations/codex':['agent-diagnosis',810,'Codex diagnosis in a MayPlane chat','Разбор Codex в чате MayPlane'],
+ 'use-cases/homelab':['machines',810,'Connected machines in MayPlane','Подключённые машины в MayPlane'],
+ 'use-cases/server-monitoring':['server-overview',590,'MayPlane host metrics','Метрики хоста в MayPlane'],
+ 'use-cases/docker-management':['docker-logs',810,'Docker service logs in MayPlane','Логи сервиса Docker в MayPlane']
+};
+const media=guideMedia[slug];
+const related=article?sorted.filter(a=>a.id!==article.id).slice(0,2):[];
+const slugOf=(entry:CollectionEntry<'blog'>)=>'blog/'+entry.id.slice(3);
+const schema=article?{'@context':'https://schema.org','@type':'Article',headline:title,description,image:new URL(asset('media/'+article.data.cover),Astro.site).href,datePublished:article.data.date.toISOString(),dateModified:article.data.updated.toISOString(),inLanguage:lang,author:{'@type':'Organization',name:article.data.author,url:product}}:undefined;
+---
+<Shell {lang} {slug} {title} {description} {schema}>
+<div class="shell inner">
+ <nav class="crumbs" aria-label={t('Breadcrumb','Навигационная цепочка')}><a href={href()}>{t('Home','Главная')}</a> / {article&&<><a href={href('blog')}>{t('Blog','Блог')}</a> / </>}<span>{title}</span></nav>
+ <h1>{title}</h1><p class="lede">{description}</p>
+ {docs&&<Install {lang}/>}
+ {changelog&&<p class="actions"><a class="button primary" href={latestRelease?.url??product+'/releases'}>{latestRelease ? t('Latest published: ','Последний релиз: ')+latestRelease.tag : t('GitHub Releases','Релизы на GitHub')} <Icon /></a>{latestRelease && <span class="meta">{longDate(new Date(latestRelease.date))}</span>}</p>}
+ {demo&&<>
+  <div class="prose"><h2>{t('Desktop · Orbit Store','Компьютер · Orbit Store')}</h2><p>{t('This is a recording of the real panel using a fictional service. The investigation ends with a proposed read-only follow-up, not a repair.','Это запись настоящей панели с вымышленным сервисом. В конце агент предлагает проверку без изменений, а не исправляет сбой.')}</p></div>
+  <Video {lang}/>
+  <Viewer id="demo-steps" label={t('Key moments','Ключевые моменты')} note={t('Sample data','Демоданные')} frames={[
+   {label:t('Service','Сервис'),file:'custom-service',height:810,text:t('Identify the service with a failing HTTP check.','Найди сервис, который не проходит HTTP-проверку.')},
+   {label:t('Logs','Логи'),file:'docker-logs',height:810,text:t('Review the Docker Compose logs.','Посмотри логи Docker Compose.')},
+   {label:t('Analysis','Анализ'),file:'agent-diagnosis',height:810,text:t('Read the linked agent diagnosis.','Открой разбор в связанном чате агента.')}
+  ]}/>
+  <div class="prose" id="mobile"><h2>{t('Mobile browser','Мобильный браузер')}</h2><p>{t('Open the same panel in your mobile browser. This clip shows the actual service view.','Открой ту же панель в браузере телефона. На видео реальная карточка сервиса.')}</p></div>
+  <Video {lang} mobile/>
+  <div class="actions"><a class="button primary" href={href('docs')+'#install'} data-umami-event="get_started_click">{t('Try it yourself','Попробовать самому')} <Icon /></a><a class="button secondary" href={demoDoc}>{t('Source recording and notes','Исходная запись и описание')} <Icon /></a></div>
+ </>}
+ {media && <figure class="prose"><Shot file={media[0]} width={slug==='features'?1600:1440} height={media[1]} alt={t(media[2],media[3])}/><figcaption class="meta">{t('Real MayPlane interface · sample data','Реальный интерфейс MayPlane · демоданные')}</figcaption></figure>}
+ {guide&&<>
+  <div class="prose">
+   {guide.sections.map(x=><section><h2>{x.title}</h2><p>{x.body}</p>{x.code&&<Code code={x.code} ru={lang==='ru'}/>}</section>)}
+  </div>
+  {guideLinks.length>0&&<div class="card-list">{guideLinks.map(g=><a href={href(g.slug)}><h3>{g[lang].title}</h3><p>{g[lang].description}</p></a>)}</div>}
+  <p class="actions" style="margin-top:24px"><a class="button primary" href={href('docs')+'#install'} data-umami-event="get_started_click">{t('Get started','Начать')} <Icon /></a><a class="text-link" href={changelog?product+'/releases':product+(docs?'/tree/v0.2.0/docs':'/tree/main/docs')} data-umami-event="docs_click">{changelog?t('All releases','Все релизы'):t('Upstream documentation','Документация проекта')} <Icon /></a></p>
+ </>}
+ {blog&&<div class="card-list">{sorted.map(a=><a href={href(slugOf(a))}><div class="meta">{a.data.category} · {longDate(a.data.date)}</div><h3>{a.data.title}</h3><p>{a.data.description}</p></a>)}</div>}
+ {article && Article && <article>
+  <p class="meta">{article.data.author} · {longDate(article.data.date)} · {t('Updated','Обновлено')} {longDate(article.data.updated)} · {article.data.category} · {article.data.tags.join(', ')}</p>
+  <img class="article-cover" src={asset('media/'+article.data.cover)} alt={t('Real MayPlane interface illustrating this guide','Реальный интерфейс MayPlane из этого руководства')} decoding="async" />
+  <div class="prose">
+   {headings.length>0&&<nav class="toc" aria-label={t('On this page','На этой странице')}><strong>{t('On this page','На этой странице')}</strong><ul>{headings.map(h=><li><a href={'#'+h.slug}>{h.text}</a></li>)}</ul></nav>}
+   <div data-article data-copy-label={t('Copy','Копировать')} data-copied-label={t('Copied','Скопировано')}><Article/></div>
+   <h2>{t('Keep reading','Читать дальше')}</h2>
+  </div>
+  <div class="card-list">{related.map(a=><a href={href(slugOf(a))}><h3>{a.data.title}</h3><p>{a.data.description}</p></a>)}</div>
+ </article>}
+</div>
+<script>
+for(const wrap of document.querySelectorAll<HTMLElement>('[data-article]')){
+ for(const pre of wrap.querySelectorAll('pre')){
+   const button=document.createElement('button');
+   button.type='button';button.className='copy';button.textContent=wrap.dataset.copyLabel ?? 'Copy';
+   pre.tabIndex=0;
+   pre.before(button);
+   button.addEventListener('click',async()=>{
+    try {
+      await navigator.clipboard.writeText(pre.querySelector('code')?.textContent ?? pre.textContent);
+      button.textContent=wrap.dataset.copiedLabel ?? 'Copied';
+      setTimeout(()=>button.textContent=wrap.dataset.copyLabel ?? 'Copy',1400);
+      (window as Window & {umami?:{track:(e:string)=>void}}).umami?.track('install_command_copy');
+    }catch{
+      const range=new Range();range.selectNodeContents(pre);
+      const selection=window.getSelection();selection?.removeAllRanges();selection?.addRange(range);
+    }
+   });
+ }
+}
+</script>
+</Shell>

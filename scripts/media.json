@@ -1,0 +1,92 @@
+[
+  {
+    "file": "agent-diagnosis.webp",
+    "url": "https://raw.githubusercontent.com/develop-mdv/MayPlane/afe479d0147aec2c4deb452f8ccfd29f86a38f40/docs/media/agent-diagnosis.webp",
+    "sha256": "c89f783d49da9233d887c89a247c58a7a8a4a0ed4af7c5bdb0fb6646b51cd859"
+  },
+  {
+    "file": "agent-model.webp",
+    "url": "https://raw.githubusercontent.com/develop-mdv/MayPlane/afe479d0147aec2c4deb452f8ccfd29f86a38f40/docs/media/agent-model.webp",
+    "sha256": "fb598f016b771a19f5ca585798546ec5b8c99b4cb611692fb87c68bddd003653"
+  },
+  {
+    "file": "custom-service.webp",
+    "url": "https://raw.githubusercontent.com/develop-mdv/MayPlane/afe479d0147aec2c4deb452f8ccfd29f86a38f40/docs/media/custom-service.webp",
+    "sha256": "5615838e939c7aeb522dfd727b04f693d3295bf5e58776233a4285e875bbdee9"
+  },
+  {
+    "file": "docker-logs.webp",
+    "url": "https://raw.githubusercontent.com/develop-mdv/MayPlane/afe479d0147aec2c4deb452f8ccfd29f86a38f40/docs/media/docker-logs.webp",
+    "sha256": "b3be2b6a195bd713f860c01556955d23ec665601775c89af87b5e40f89bc3097"
+  },
+  {
+    "file": "machines.webp",
+    "url": "https://raw.githubusercontent.com/develop-mdv/MayPlane/afe479d0147aec2c4deb452f8ccfd29f86a38f40/docs/media/machines.webp",
+    "sha256": "b678f2675f46f6a622e3ad3625ab2c7b9b8f7d70e9d005363e83c5c618888af3"
+  },
+  {
+    "file": "mobile-custom-service.webp",
+    "url": "https://raw.githubusercontent.com/develop-mdv/MayPlane/afe479d0147aec2c4deb452f8ccfd29f86a38f40/docs/media/mobile-custom-service.webp",
+    "sha256": "ab604642855fbec82e4e6391bb8d6246ce42b643e122d143f5371c67ae842299"
+  },
+  {
+    "file": "mobile-service.webp",
+    "url": "https://raw.githubusercontent.com/develop-mdv/MayPlane/afe479d0147aec2c4deb452f8ccfd29f86a38f40/docs/media/mobile-service.webp",
+    "sha256": "1d6f5ab0bb2df63f4b3423fd4c8e07080dbd86511234702e15419780a661d8e6"
+  },
+  {
+    "file": "mobile.mp4",
+    "url": "https://github.com/develop-mdv/MayPlane/releases/download/v0.2.0/mayplane-mobile-voiced-en.mp4",
+    "sha256": "2c9184a3676b3bf0989748e7415c0b1f79386c61e2dabcd9f50fc11cbd09ebcc"
+  },
+  {
+    "file": "mobile.vtt",
+    "url": "https://github.com/develop-mdv/MayPlane/releases/download/v0.2.0/mayplane-mobile-voiced-en.vtt",
+    "sha256": "3cd9b92d3df5e73ba0676d43dc0832598e715dbf4557cb4c896b892d12a580f4"
+  },
+  {
+    "file": "server-overview.webp",
+    "url": "https://raw.githubusercontent.com/develop-mdv/MayPlane/afe479d0147aec2c4deb452f8ccfd29f86a38f40/docs/media/server-overview.webp",
+    "sha256": "d21a4667d07e99d9025c212c898f931747e80f3ed356bf395a788f96c391edc7"
+  },
+  {
+    "file": "services.webp",
+    "url": "https://raw.githubusercontent.com/develop-mdv/MayPlane/afe479d0147aec2c4deb452f8ccfd29f86a38f40/docs/media/services.webp",
+    "sha256": "bf3f8a92f9ee3b314c98efa3adf731c3329b3d1f306ef34fe0d8b2672b76378c"
+  },
+  {
+    "file": "walkthrough.mp4",
+    "url": "https://github.com/develop-mdv/MayPlane/releases/download/v0.2.0/mayplane-walkthrough-voiced-en.mp4",
+    "sha256": "336bdd85e066afdbfc8ffbb818086be2eed64139ab407140a630a42cdbc8610f"
+  },
+  {
+    "file": "walkthrough.vtt",
+    "url": "https://github.com/develop-mdv/MayPlane/releases/download/v0.2.0/mayplane-walkthrough-voiced-en.vtt",
+    "sha256": "bddf5fa405dff33aa4cf571b5dd7441c904811185b5a5ab1ff0ac6560314aaaf"
+  },
+  {
+    "file": "workspace-agent-approval.webp",
+    "url": "https://raw.githubusercontent.com/develop-mdv/MayPlane/afe479d0147aec2c4deb452f8ccfd29f86a38f40/docs/media/workspace-agent-approval.webp",
+    "sha256": "ea68b39b8f91dbb39825290d66dbc9824713599927ef15a7a4bcf60dbe6c28fa"
+  },
+  {
+    "file": "workspace-agent-chat.webp",
+    "url": "https://raw.githubusercontent.com/develop-mdv/MayPlane/afe479d0147aec2c4deb452f8ccfd29f86a38f40/docs/media/workspace-agent-chat.webp",
+    "sha256": "cbc294c0faced679e08a5fc3c2b6eede5e6d9c4ea0897ae21ae58ee91d6ecd75"
+  },
+  {
+    "file": "workspace-overview.webp",
+    "url": "https://raw.githubusercontent.com/develop-mdv/MayPlane/afe479d0147aec2c4deb452f8ccfd29f86a38f40/docs/media/workspace-overview.webp",
+    "sha256": "f1b6c9af64bf5cc500c290e57f8d01265d008020facd4e2d206740d195ec6e5b"
+  },
+  {
+    "file": "workspace-server-monitoring.webp",
+    "url": "https://raw.githubusercontent.com/develop-mdv/MayPlane/afe479d0147aec2c4deb452f8ccfd29f86a38f40/docs/media/workspace-server-monitoring.webp",
+    "sha256": "40ad723234c86d5e43dc263e59d3430f085569b96bdb8c60ecc93b3eeb7e222d"
+  },
+  {
+    "file": "workspace-service-dashboard.webp",
+    "url": "https://raw.githubusercontent.com/develop-mdv/MayPlane/afe479d0147aec2c4deb452f8ccfd29f86a38f40/docs/media/workspace-service-dashboard.webp",
+    "sha256": "bd681b91fc118a18929a966fc38a7fde095e96226951691773984e7b220646c7"
+  }
+]

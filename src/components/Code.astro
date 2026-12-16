@@ -1,0 +1,27 @@
+---
+import Icon from './Icon.astro';
+interface Props {code:string;ru?:boolean}
+const {code,ru=false}=Astro.props;
+---
+<div class="codebox"><span class="codehead"><span aria-hidden="true"><Icon name="terminal" /></span> Bash<button type="button" class="copy" data-copy data-label={ru?'Скопировано':'Copied'} data-error={ru?'Выделите команду вручную':'Select the command manually'}>{ru?'Копировать':'Copy'}</button></span><pre tabindex="0"><code>{code}</code></pre><output class="sr-only"></output></div>
+<script>
+document.addEventListener('click',async(event)=>{
+ const b=(event.target as Element)?.closest<HTMLButtonElement>('[data-copy]');
+ if(!b) return;
+ const code=b.closest('.codebox')?.querySelector('code');
+ if(!code) return;
+ const out=b.closest('.codebox')?.querySelector('output');
+ const initial=b.textContent;
+ try{
+  await navigator.clipboard.writeText(code.textContent ?? '');
+  b.textContent=b.dataset.label ?? 'Copied';
+  if(out) out.textContent=b.textContent;
+  (window as Window & {umami?:{track:(e:string)=>void}}).umami?.track('install_command_copy');
+  setTimeout(()=>b.textContent=initial,1400);
+ }catch{
+  const range=new Range(); range.selectNodeContents(code);
+  const sel=window.getSelection(); sel?.removeAllRanges(); sel?.addRange(range);
+  if(out)out.textContent=b.dataset.error ?? '';
+ }
+});
+</script>

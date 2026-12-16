@@ -1,0 +1,30 @@
+{
+  "name": "mayplane-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "media": "node scripts/fetch-media.mjs",
+    "predev": "npm run media",
+    "prebuild": "npm run media",
+    "dev": "astro dev",
+    "check": "astro check",
+    "build": "astro build",
+    "check:links": "node scripts/check-links.mjs",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.20",
+    "@fontsource-variable/manrope": "^5.2.0",
+    "@fontsource/ibm-plex-mono": "^5.2.0",
+    "astro": "7.5.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^24.19.5",
+    "typescript": "~5.9.3"
+  }
+}

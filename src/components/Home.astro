@@ -1,0 +1,88 @@
+---
+import Icon from './Icon.astro';
+import Shell from '../layouts/Shell.astro';
+import Viewer from './Viewer.astro';
+import Shot from './Shot.astro';
+import Install from './Install.astro';
+import {asset,link,pick,product,main,discussion,stable,type Lang} from '../data/site';
+const {lang}=Astro.props as {lang:Lang};
+const t=<T,>(en:T,ru:T)=>pick(lang,en,ru);
+const href=(slug='')=>link(lang,slug);
+const title=t('MayPlane · Self-hosted AI coding workspace','MayPlane · Self-hosted среда для разработки с AI');
+const description=t('Run Codex, Claude Code and OpenCode on your own machines. Work on projects, monitor services, and investigate issues in one open-source workspace.','Запускай Codex, Claude Code и OpenCode на своих машинах. Работай над проектами, следи за сервисами и разбирай сбои в одной панели.');
+const tabs=[
+ {label:t('Workspace','Пространство'),file:'workspace-overview',width:1600,height:846,text:t('Projects, agent sessions and your infrastructure in the MayPlane workspace.','Проекты, сессии агентов и инфраструктура в одном пространстве.')},
+ {label:t('AI agents','AI-агенты'),file:'workspace-agent-chat',text:t('Talk to an agent with the project and files in view.','Общайся с агентом и держи файлы проекта под рукой.')},
+ {label:t('Machines','Машины'),file:'workspace-server-monitoring',text:t('Check machine status, CPU, memory, disk and network.','Проверь состояние машины, CPU, память, диск и сеть.')},
+ {label:t('Services','Сервисы'),file:'workspace-service-dashboard',text:t('Inspect a running service and the metrics you configured for it.','Открой запущенный сервис и метрики, которые для него настроил.')}
+];
+const steps=[
+ {label:t('01 · Spot it','01 · Заметь'),file:'custom-service',height:810,text:t('Orbit Store is a sample project. Checkout API returns HTTP 503; open its service card to see what changed.','Orbit Store — демонстрационный проект. Checkout API возвращает HTTP 503. В карточке видно состояние сервиса.')},
+ {label:t('02 · Read logs','02 · Открой логи'),file:'docker-logs',height:810,text:t('Read the Docker Compose logs and correlate the errors with the service status.','Открой логи Docker Compose и сопоставь ошибки с состоянием сервиса.')},
+ {label:t('03 · Ask an agent','03 · Спроси агента'),file:'agent-diagnosis',height:810,text:t('The linked Codex chat points to connection pool timeouts and suggests a read-only check. No fix is applied.','В связанном чате Codex указывает на тайм-ауты пула соединений и предлагает проверку без изменений. Исправление не применяется.')}
+];
+const features=[
+ {index:'01',tag:t('BUILD','РАЗРАБОТКА'),title:t('Pick an agent. Stay in the project.','Выбери агента и не выходи из проекта.'),body:t('Use Codex, Claude Code or OpenCode in the working directory on the connected machine. Review files, changes and approval requests in context.','Запускай Codex, Claude Code или OpenCode в рабочей папке на подключённой машине. Смотри файлы, изменения и запросы на подтверждение рядом с чатом.'),file:'workspace-agent-approval',height:900,href:'integrations'},
+ {index:'02',tag:t('CONNECT','ПОДКЛЮЧЕНИЕ'),title:t('Put your machines on one map.','Собери свои машины на одной панели.'),body:t('Connect a VPS, home computer or remote development machine. Use SSH or an outbound connector; see machine health and usage in one view.','Подключи VPS, домашний компьютер или удалённую машину для разработки. Используй SSH или исходящий коннектор и наблюдай за состоянием машин в одном месте.'),file:'workspace-server-monitoring',height:900,href:'use-cases/server-monitoring'},
+ {index:'03',tag:t('OPERATE','ЭКСПЛУАТАЦИЯ'),title:t('Work with what’s already running.','Разбирайся в том, что уже работает.'),body:t('Check HTTP health and read Docker Compose or systemd logs. Add custom fields, thresholds and links from sources you configure, or ask your agent to draft a service dashboard.','Проверяй HTTP-отклик и читай логи Docker Compose или systemd. Добавляй поля, пороги и ссылки из настроенных источников. Агент может помочь собрать черновик панели сервиса.'),file:'services',height:810,href:'use-cases/docker-management'}
+];
+const faq=[
+ [t('What is MayPlane?','Что такое MayPlane?'),t('An open-source workspace for operating your own AI agents, projects, machines and running services from one web interface.','Открытая веб-панель для работы со своими AI-агентами, проектами, машинами и запущенными сервисами.')],
+ [t('Is it free?','Это бесплатно?'),t('Yes. MayPlane is MIT-licensed. Hosting and any third-party model usage are separate.','Да. MayPlane распространяется под MIT. Хостинг и обращение к сторонним моделям оплачиваются отдельно, если их поставщики взимают плату.')],
+ [t('Which agents can I use?','Какие агенты поддерживаются?'),t('Codex, Claude Code and OpenCode. Configure the relevant agent and its account or API credentials on the machine where it runs.','Codex, Claude Code и OpenCode. Настрой агента и его аккаунт или ключ на той машине, где он запускается.')],
+ [t('Do I need a subscription or API key?','Нужна подписка или API-ключ?'),t('Not for MayPlane. It uses the subscriptions, API keys or model endpoints configured in your chosen agent.','Для MayPlane нет. Подписка, API-ключ или адрес модели зависят от настроек выбранного агента.')],
+ [t('Can I connect a VPS or home computer?','Можно подключить VPS или домашний компьютер?'),t('Yes. The panel installer targets Ubuntu/Debian with systemd. Connect remote machines via SSH or the outbound connector for Windows, macOS or Linux.','Да. Установщик самой панели предназначен для Ubuntu/Debian с systemd. Другие машины подключаются через SSH или исходящий коннектор для Windows, macOS или Linux.')],
+ [t('Can I use it from my phone?','Можно пользоваться с телефона?'),t('Yes. Open your securely reachable panel in a mobile web browser. There is no separate native mobile app.','Да. Открой свою панель в браузере телефона через защищённое подключение. Отдельного мобильного приложения нет.')],
+ [t('Does it support local models?','Поддерживаются локальные модели?'),t('Use a compatible local endpoint via the agent’s own configuration, where the agent supports it. MayPlane does not host models.','Можно настроить совместимый локальный адрес в самом агенте, если он это поддерживает. MayPlane не размещает модели.')],
+ [t('Where is my data stored?','Где хранятся данные?'),t('The panel stores its state on your host; project files live on their machines. External AI providers may receive the context needed for requests.','Данные панели хранятся на твоём хосте, файлы проектов остаются на их машинах. Контекст запросов может передаваться внешнему AI-провайдеру.')],
+ [t('How do I install and update it?','Как установить и обновить?'),t('Start with the recommended stable release and read the full install guide. The documented one-line update tracks main; it is not a stable-release updater.','Начни с рекомендуемого стабильного релиза и полной инструкции. Команда обновления в одну строку следует за main, а не за стабильными релизами.')],
+ [t('How can I contribute?','Как помочь проекту?'),t('Open an issue for a bug, share a workflow in Discussions, or read the contributing guide before sending a pull request.','Опиши ошибку в Issues, поделись своим сценарием в Discussions или прочитай правила участия перед отправкой pull request.')]
+];
+---
+<Shell {lang} {title} {description}>
+<section class="hero">
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="shell hero-body">
+    <a class="hero-pill" href={product+'/releases/tag/'+stable}><span class="live-dot"></span>{t('Open source · Self-hosted','Открытый код · На своём сервере')} <b>{stable}</b><span aria-hidden="true"><Icon /></span></a>
+    <h1><span>{t('Your agents.','Твои агенты.')}</span>{' '}<span>{t('Your machines.','Твои машины.')}</span><br/><em>{t('One control plane.','Одна панель.')}</em></h1>
+    <p>{t('Build with AI agents, monitor your servers, and investigate failing services from one workspace you host yourself.','Разрабатывай с AI-агентами, следи за серверами и разбирай сбои сервисов. Всё в одной панели на твоём сервере.')}</p>
+    <div class="actions centered"><a class="button primary" href={href('docs')+'#install'} data-umami-event="get_started_click">{t('Get started','Начать')} <span aria-hidden="true"><Icon /></span></a><a class="button secondary" href={product} data-umami-event="github_click">GitHub <span aria-hidden="true"><Icon /></span></a><a class="quiet-action" href={href('demo')}>{t('Watch demo','Смотреть демо')} <span aria-hidden="true"><Icon name="play" /></span></a></div>
+    <div class="agents"><span>{t('WORKS WITH','ПОДДЕРЖКА')}</span><a href={href('integrations/codex')}><img src={asset('agents/codex.svg')} alt="" width="14" height="14" />Codex</a><a href={href('integrations/claude-code')}><img src={asset('agents/claude.svg')} alt="" width="14" height="14" />Claude Code</a><a href={href('integrations/opencode')}><img src={asset('agents/opencode.svg')} alt="" width="14" height="14" />OpenCode</a></div>
+    <Viewer id="workspace" frames={tabs} hero label={t('MayPlane workspace','Рабочее пространство MayPlane')} note={t('CURRENT UI · SAMPLE DATA','ТЕКУЩИЙ ИНТЕРФЕЙС · ДЕМОДАННЫЕ')}/>
+  </div>
+</section>
+<section class="shell section problem">
+ <div><p class="eyebrow"><span>01</span> {t('THE WORKSPACE','РАБОЧЕЕ ПРОСТРАНСТВО')}</p><h2>{t('Less switching. More context.','Меньше переключений. Больше контекста.')}</h2></div>
+ <p>{t('A chat on your laptop. An SSH session on a VPS. Service logs in another tab. MayPlane gives them a shared workspace without asking you to replace your editor or monitoring stack.','Чат на ноутбуке, SSH на VPS, логи в другой вкладке. MayPlane собирает их вместе, не заставляя тебя менять редактор или систему мониторинга.')}</p>
+</section>
+<div class="shell feature-stack">{features.map((f)=><section class="feature">
+ <div class="feature-text"><p class="eyebrow"><span>{f.index}</span> {f.tag}</p><h2>{f.title}</h2><p>{f.body}</p><a class="text-link" href={href(f.href)}>{t('Explore workflow','Как это работает')} <Icon /></a></div>
+ <figure><a href={asset('media/'+f.file+'.webp')} target="_blank" rel="noopener"><Shot file={f.file} alt={f.title} height={f.height}/></a></figure>
+</section>)}</div>
+<section class="shell dashboards">
+ <div><p class="eyebrow"><span>FIELD NOTES</span> {t('SERVICE DASHBOARDS','ПАНЕЛИ СЕРВИСОВ')}</p><h2>{t('Your services. Your metrics.','Твои сервисы. Твои метрики.')}</h2><p>{t('Give Checkout API its own dashboard: queue depth, a warning threshold, and the runbook in one place. Connect the sources first. An agent can draft the layout for you to review.','Добавь в панель Checkout API длину очереди, порог предупреждения и ссылку на инструкцию. Сначала подключи источники. Агент поможет собрать черновик, а ты проверишь его перед применением.')}</p><a class="text-link" href={href('blog/build-service-dashboards')}>{t('Build a service dashboard','Собрать панель сервиса')} <Icon /></a></div>
+ <figure><Shot file="workspace-service-dashboard" alt={t('MayPlane service dashboard for Checkout API with sample queue and CPU data','Панель Checkout API в MayPlane с демонстрационными данными очереди и CPU')}/><figcaption>{t('Checkout API · real capture, sample data','Checkout API · реальный интерфейс, демоданные')}</figcaption></figure>
+</section>
+<section class="section workflow" id="workflow"><div class="shell">
+  <div class="section-heading"><p class="eyebrow"><span>02</span> {t('A REAL WORKFLOW','РЕАЛЬНЫЙ СЦЕНАРИЙ')}</p><h2>{t('An HTTP 503. Now what?','HTTP 503. Что дальше?')}</h2><p>{t('Follow the error from a service dashboard, through Docker logs, to an AI-assisted investigation.','Пройди путь от карточки сервиса до логов Docker и разбора проблемы с агентом.')}</p></div>
+  <Viewer id="incident" frames={steps} label={t('Orbit Store · incident walkthrough','Orbit Store · разбор сбоя')} note={t('SAMPLE DATA','ДЕМОДАННЫЕ')}/>
+  <div class="under-action"><a class="button secondary" href={href('demo')}>{t('Watch the full walkthrough','Смотреть полное демо')} <span aria-hidden="true"><Icon name="play" /></span></a></div>
+</div></section>
+<section class="shell section mobile-feature">
+  <div><p class="eyebrow"><span>03</span> {t('IN YOUR BROWSER','В БРАУЗЕРЕ')}</p><h2>{t('Keep your workspace close.','Рабочая панель всегда под рукой.')}</h2><p>{t('Check a service or follow an agent session from your phone’s browser. It’s the same self-hosted panel, not another app to install.','Проверяй сервис или следи за чатом агента прямо в браузере телефона. Это та же панель на твоём сервере, ничего дополнительно устанавливать не нужно.')}</p><a class="text-link" href={href('demo')+'#mobile'}>{t('See the mobile walkthrough','Смотреть мобильное демо')} <Icon /></a></div>
+  <figure><Shot file="mobile-service" alt={t('Real mobile MayPlane service details','Реальная карточка сервиса в мобильной версии MayPlane')} width={500} height={1044}/></figure>
+</section>
+<section class="section start-section"><div class="shell start-grid">
+  <div><p class="eyebrow"><span>04</span> {t('QUICK START','БЫСТРЫЙ СТАРТ')}</p><h2>{t('Your machines. Your rules.','Твои машины. Твои правила.')}</h2><p>{t('The panel is self-hosted and built for a single owner. Review approval requests and permission settings. Your chosen AI provider can receive the context required for a request.','Панель размещается у тебя и рассчитана на одного владельца. Проверяй запросы на подтверждение и настройки разрешений. Выбранный AI-провайдер может получать нужный для запроса контекст.')}</p><a class="text-link" href={main+'SECURITY.md'}>{t('Read the security policy','Политика безопасности')} <Icon /></a></div>
+  <Install {lang} compact/>
+</div></section>
+<section class="shell section community">
+  <p class="eyebrow"><span>05</span> {t('OPEN SOURCE · MIT','ОТКРЫТЫЙ КОД · MIT')}</p><h2>{t('Build it with us.','Развивай MayPlane вместе с нами.')}</h2><p>{t('Try it on your own setup. Tell us where it saves a step and where it gets in the way. Or help shape what ships next.','Попробуй на своих машинах. Расскажи, где MayPlane экономит шаг, а где мешает. Или помоги решить, что появится дальше.')}</p>
+  <div class="actions centered"><a class="button secondary" href={discussion} data-umami-event="discussions_click">GitHub Discussions <Icon /></a><a class="button secondary" href={product+'/issues'}>{t('Report an issue','Сообщить об ошибке')} <Icon /></a><a class="quiet-action" href={main+'CONTRIBUTING.md'}>{t('Contribute','Внести вклад')} <Icon /></a></div>
+</section>
+<section class="shell section faq">
+ <div><p class="eyebrow"><span>06</span> FAQ</p><h2>{t('Good to know.','Полезно знать.')}</h2></div>
+ <div>{faq.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}</div>
+</section>
+<section class="final-cta"><div class="shell"><img src={asset('brand.svg')} alt="" width="44" height="44"/><h2>{t('Bring your entire AI workspace together.','Собери всю свою AI-разработку в одном месте.')}</h2><div class="actions centered"><a href={href('docs')+'#install'} class="button primary" data-umami-event="get_started_click">{t('Get started for free','Начать бесплатно')} <Icon /></a><a href={product} class="button secondary" data-umami-event="github_click">{t('Star on GitHub','Поставить звезду на GitHub')} <Icon name="star" /></a></div></div></section>
+</Shell>

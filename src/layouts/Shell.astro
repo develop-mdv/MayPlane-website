@@ -1,0 +1,82 @@
+---
+import Icon from '../components/Icon.astro';
+import '@fontsource-variable/manrope';
+import '@fontsource/ibm-plex-mono/400.css';
+import '../site.css';
+import {asset,link,pick,product,main,discussion,stars,stable,type Lang} from '../data/site';
+interface Props { lang:Lang; slug?:string; title:string; description:string; schema?:Record<string,unknown> }
+const {lang,slug='',title,description,schema}=Astro.props;
+const t = <T,>(en:T,ru:T)=>pick(lang,en,ru);
+const href=(s='')=>link(lang,s);
+const other = t('ru','en') as Lang;
+const png=asset('social.jpg');
+const canonical=new URL(href(slug),Astro.site);
+const alternate=(code:Lang)=>new URL(link(code,slug),Astro.site);
+const appSchema=slug ? { '@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'MayPlane',item:new URL(href(),Astro.site).href},{'@type':'ListItem',position:2,name:title,item:canonical.href}]} : {'@context':'https://schema.org','@type':'SoftwareApplication',name:'MayPlane',description,applicationCategory:'DeveloperApplication',operatingSystem:'Linux (Ubuntu, Debian)',softwareVersion:stable.slice(1),offers:{'@type':'Offer',price:0,priceCurrency:'USD'},url:canonical.href,license:main+'LICENSE',screenshot:new URL(asset('media/workspace-overview.webp'),Astro.site).href};
+const nav=[[t('Features','Возможности'),'features'],[t('Integrations','Интеграции'),'integrations'],[t('Demo','Демо'),'demo'],[t('Docs','Документация'),'docs'],[t('Blog','Блог'),'blog'],[t('Changelog','Обновления'),'changelog']];
+const groups = [
+  [t('Product','Продукт'), nav.slice(0,3).concat([[t('Use cases','Сценарии'),'use-cases'],nav[5]]).map(([label,s])=>[label,href(s)])],
+  [t('Resources','Ресурсы'), [[t('Documentation','Документация'),href('docs')],[t('Installation','Установка'),href('docs')+'#install'],[nav[4][0],href('blog')],[t('Security','Безопасность'),main+'SECURITY.md']]],
+  [t('Community','Сообщество'),[['GitHub',product],['Discussions',discussion],['Issues',product+'/issues'],[t('Contributing','Как помочь'),main+'CONTRIBUTING.md']]]
+] as [string,[string,string][]][];
+const analytics = import.meta.env.PUBLIC_UMAMI_SCRIPT;
+const analyticsId = import.meta.env.PUBLIC_UMAMI_WEBSITE_ID;
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content={description} />
+<meta name="theme-color" content="#101412" />
+<title>{title}{slug ? ' · MayPlane' : ''}</title>
+<link rel="icon" type="image/svg+xml" href={asset('brand.svg')} />
+<link rel="canonical" href={canonical} />
+<link rel="alternate" hreflang="en" href={alternate('en')} />
+<link rel="alternate" hreflang="ru" href={alternate('ru')} />
+<link rel="alternate" hreflang="x-default" href={alternate('en')} />
+<link rel="alternate" type="application/rss+xml" title={t('MayPlane blog','Блог MayPlane')} href={asset(lang==='en'?'rss.xml':'ru/rss.xml')} />
+<meta property="og:type" content={schema ? 'article' : 'website'} /><meta property="og:site_name" content="MayPlane" />
+<meta property="og:title" content={title} /><meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} /><meta property="og:locale" content={t('en_US','ru_RU')} />
+<meta property="og:locale:alternate" content={t('ru_RU','en_US')} />
+<meta property="og:image" content={new URL(png,Astro.site)} /><meta property="og:image:alt" content="MayPlane workspace" />
+<meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={title} /><meta name="twitter:description" content={description} /><meta name="twitter:image" content={new URL(png,Astro.site)} />
+{import.meta.env.PUBLIC_GOOGLE_VERIFICATION && <meta name="google-site-verification" content={import.meta.env.PUBLIC_GOOGLE_VERIFICATION}/>}
+{import.meta.env.PUBLIC_BING_VERIFICATION && <meta name="msvalidate.01" content={import.meta.env.PUBLIC_BING_VERIFICATION}/>}
+{import.meta.env.PUBLIC_YANDEX_VERIFICATION && <meta name="yandex-verification" content={import.meta.env.PUBLIC_YANDEX_VERIFICATION}/>}
+<script type="application/ld+json" set:html={JSON.stringify(schema ? [appSchema,schema] : appSchema).replaceAll('<','\\u003c')} />
+{analytics?.startsWith('https://') && analyticsId && <script is:inline defer src={analytics} data-website-id={analyticsId}></script>}
+</head>
+<body>
+<a class="skip" href="#main">{t('Skip to content','К содержанию')}</a>
+<header class="header">
+<div class="shell header-row">
+<a class="brand" href={href()}><img src={asset('brand.svg')} alt="" width="29" height="29" />MayPlane</a>
+<nav class="desktop-nav" aria-label={t('Main navigation','Главная навигация')}>{nav.map(([title,path])=><a href={href(path)} aria-current={path===slug?'page':undefined} data-umami-event={path==='docs'?'docs_click':undefined}>{title}</a>)}</nav>
+<div class="header-actions">
+<a class="language" href={link(other,slug)} hreflang={other} lang={other} aria-label={t('Русская версия','English version')}>{other.toUpperCase()}</a>
+<a class="github-mini" href={product} data-umami-event="github_click" aria-label={stars===null?'GitHub':t(`GitHub, ${stars} ${stars===1?'star':'stars'}`,`GitHub, звёзд: ${stars}`)}><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54l-.02-2.14c-3.12.68-3.78-1.33-3.78-1.33-.51-1.3-1.24-1.65-1.24-1.65-1.02-.7.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 1.71 2.62 1.22 3.26.93.1-.73.39-1.22.71-1.5-2.49-.29-5.1-1.25-5.1-5.54 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.61 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.3-2.62 5.25-5.12 5.53.4.35.76 1.03.76 2.08l-.01 3.14c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/></svg>{stars!==null && <span>{stars}</span>}</a>
+<a href={href('docs')+'#install'} class="button mini primary header-start" data-umami-event="get_started_click">{t('Get started','Начать')}</a>
+<details class="mobile-nav"><summary aria-label={t('Menu','Меню')}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav aria-label={t('Mobile navigation','Мобильная навигация')}>{nav.map(([name,path])=><a href={href(path)}>{name}</a>)}<a class="button primary" href={href('docs')+'#install'} data-umami-event="get_started_click">{t('Get started','Начать')} <Icon /></a></nav></details>
+</div>
+</div>
+</header>
+<main id="main"><slot /></main>
+<footer class="footer">
+<div class="shell footer-row">
+<div class="footer-brand"><a class="brand" href={href()}><img src={asset('brand.svg')} alt="" width="29" height="29" />MayPlane</a><p>{t('Your agents and infrastructure, together.','Твои агенты и инфраструктура в одном месте.')}</p></div>
+{groups.map(([group,items])=><div><h2>{group}</h2>{items.map(([name,url])=><a href={url}>{name}</a>)}</div>)}
+</div>
+<div class="shell footnote"><span>© {new Date().getUTCFullYear()} <a href="https://github.com/develop-mdv">develop-mdv</a> · <a href={main+'LICENSE'}>MIT</a></span><a href={link(other,slug)} hreflang={other} lang={other}>{t('Русский','English')} <Icon /></a></div>
+</footer>
+<script>
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') {
+    const menu=document.querySelector<HTMLDetailsElement>('.mobile-nav[open]');
+    if(menu){ menu.open=false; menu.querySelector('summary')?.focus(); }
+  }
+});
+</script>
+</body>
+</html>
