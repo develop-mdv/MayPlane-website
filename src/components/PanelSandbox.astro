@@ -5,7 +5,7 @@ import Icon from './Icon.astro';
 const {lang}=Astro.props as {lang:Lang};
 const t=<T,>(en:T,ru:T)=>pick(lang,en,ru);
 const title=t('MayPlane interactive demo','Интерактивное демо MayPlane');
-const demo=asset('panel-sandbox/')+'?lang='+lang+'&layout=2';
+const demo=asset('panel-sandbox/')+'?lang='+lang+'&layout=3';
 ---
 <section class="panel-sandbox" id="sandbox" data-panel-sandbox data-url={demo} data-title={title}>
   <div class="sandbox-intro">
@@ -23,7 +23,7 @@ const demo=asset('panel-sandbox/')+'?lang='+lang+'&layout=2';
     <div data-sandbox-container hidden></div>
   </div>
   <div data-sandbox-tools class="sandbox-tools" hidden>
-    <span>{t('Start with Services → Checkout API → Logs.','Начни с «Сервисы → Checkout API → Логи».')}</span>
+    <span>{t('Start with Services → Checkout API → Overview to see the custom card.','Кастомная карточка: «Сервисы → Checkout API → Обзор».')}</span>
     <button class="button mini secondary" type="button" data-close-sandbox>{t('Close demo','Закрыть демо')}</button>
   </div>
   <noscript><p>{t('The interactive demo needs JavaScript. You can still watch the recording below.','Для интерактивной панели нужен JavaScript. Запись демо доступна ниже.')}</p></noscript>

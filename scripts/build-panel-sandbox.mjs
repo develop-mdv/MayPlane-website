@@ -1,5 +1,5 @@
 import {createHash} from 'node:crypto';
-import {cp,mkdtemp,mkdir,rm,writeFile,access} from 'node:fs/promises';
+import {cp,mkdtemp,mkdir,readFile,rm,writeFile,access} from 'node:fs/promises';
 import {createRequire} from 'node:module';
 import {tmpdir} from 'node:os';
 import {join,resolve} from 'node:path';
@@ -61,6 +61,9 @@ try {
       },
       transform(code,id){
         if(id===join(source,'components','workspace-main.tsx')) return code.replace(/^\s*navigator\.serviceWorker\?\.(?:add|remove)EventListener\('message', onMessage\);/gm,'').replace('[...sections, settings].map','sections.map').replace("navigate('settings'", "navigate('chat'");
+        if(id===join(source,'components','service-design.tsx')) return code
+          .replace('/service-card-design?lang=${locale}','./service-card-${locale}.html')
+          .replace('allow-scripts allow-popups allow-popups-to-escape-sandbox','allow-scripts');
         if(id===panelSrc) return code.replace('/agent-icons/','./agent-icons/');
         if(id===join(source,'app','globals.css')) return code.replace("@import 'tailwindcss';","@import 'tailwindcss' source('../');");
         if(id===join(source,'app','workspace.css')) return code.replace("url('/favicon.svg')","url('../public/favicon.svg')");
@@ -74,6 +77,22 @@ try {
   });
   await mkdir(dest,{recursive:true});
   await Promise.all([cp(join(input,'index.html'),join(dest,'index.html')),cp(join(source,'LICENSE'),join(dest,'LICENSE')),cp(join(source,'public','agent-icons'),join(dest,'agent-icons'),{recursive:true})]);
+  // The actual MayPlane design route normally serves its CSP as HTTP headers.
+  // GitHub Pages serves static files, so retain the hash and resource policy in a meta tag.
+  // The nested iframe already disallows same-origin, popups and top navigation.
+  const nativeRoute=join(input,'native-card-route.ts');
+  const nativeRouteSource=await readFile(join(source,'app','service-card-design','route.ts'),'utf8');
+  await writeFile(nativeRoute,nativeRouteSource.replace('@/lib/service-design-frame.mjs','../lib/service-design-frame.mjs'));
+  const {GET}=await import(pathToFileURL(nativeRoute).href);
+  for(const lang of ['en','ru']){
+    const response=GET(new Request('https://mayplane.invalid/service-card-design?lang='+lang));
+    const header=response.headers.get('Content-Security-Policy');
+    if(!header?.includes("script-src 'sha256-")) throw new Error('Missing MayPlane design script hash');
+    const policy=header.split('; ').filter(directive=>!/^frame-ancestors |^sandbox /.test(directive)).join('; ');
+    const html=(await response.text()).replace('<meta charset="utf-8">',
+      '<meta charset="utf-8">\n<meta name="robots" content="noindex">\n<meta http-equiv="Content-Security-Policy" content="'+policy+'">');
+    await writeFile(join(dest,'service-card-'+lang+'.html'),html);
+  }
   await Promise.all(['panel.js','panel.css'].map(name=>access(join(dest,name))));
   console.log('Built the pinned MayPlane workspace for the website sandbox.');
 } finally {

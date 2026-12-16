@@ -1,3 +1,5 @@
+import {checkoutCard} from './checkout-card';
+
 /** Browser-only demo transport; never forwards a request or writes to storage. */
 export function installDemoTransport(lang: 'en' | 'ru') {
   const t = (en: string, ru: string) => lang === 'ru' ? ru : en;
@@ -30,10 +32,8 @@ export function installDemoTransport(lang: 'en' | 'ru') {
       description: t('Checkout backend for the fictional Orbit Store.', 'Сервис оформления заказов вымышленного Orbit Store.'),
       directory: path + '/checkout', source: { type: 'compose', stack: 'orbit-store', component: 'checkout' },
       health: 'unhealthy', http: { status: 'failed', code: 503 }, cpuCores: 0.42, memoryBytes: 370 * 1024 ** 2,
-      customization: {
-        fields: [{ label: t('Runtime', 'Среда'), value: 'Docker Compose', type: 'badge' }],
-        metrics: [{ label: t('Container CPU', 'CPU контейнера'), source: 'runtime', path: 'runtime:cpuCores', unit: 'vCPU' }], metricsUrl: '',
-      },
+      customMetricValues: {'http.readiness': 503, 'queue.waiting': 17, 'runtime:cpuCores': 0.42},
+      customization: checkoutCard(lang, machine.id),
     },
     { ...base, id: 'storefront', name: 'Storefront', description: t('Sample storefront frontend.', 'Витрина демонстрационного магазина.'),
       directory: path + '/storefront', source: { type: 'compose', stack: 'orbit-store', component: 'storefront' },
