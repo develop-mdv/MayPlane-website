@@ -8,13 +8,14 @@
   },
   "scripts": {
     "media": "node scripts/fetch-media.mjs",
-    "predev": "npm run media",
-    "prebuild": "npm run media",
+    "predev": "npm run media && npm run sandbox:build",
+    "prebuild": "npm run media && npm run sandbox:build",
     "dev": "astro dev",
     "check": "astro check",
     "build": "astro build",
     "check:links": "node scripts/check-links.mjs",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "sandbox:build": "node scripts/build-panel-sandbox.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",

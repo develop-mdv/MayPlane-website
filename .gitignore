@@ -15,3 +15,6 @@ public/media/*.vtt
 public/media/*.webp
 !public/media/workspace-overview-760.webp
 public/media/*.part
+
+# Built from the pinned product source; do not commit generated bundles.
+public/panel-sandbox/

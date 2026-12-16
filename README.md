@@ -69,3 +69,9 @@ Each page below has an English version and a `/ru/` counterpart. The release ins
 - `/rss.xml`, `/ru/rss.xml`, `/sitemap.xml` and `/robots.txt`
 
 Comparison guides can use the same bilingual route data and section renderer as `src/data/guides.ts`. Add entries under `comparisons/<product>` only after verifying dated sources and making both translations useful. Unwritten comparisons are not exposed as links or included in the sitemap.
+
+## Interactive MayPlane sandbox
+
+The EN/RU demo pages mount the authentic workspace UI inside a sandboxed iframe only after a visitor clicks the launch button. The build downloads and verifies the pinned MayPlane source archive, compiles the browser UI with the product's lockfile, and writes the generated files to `public/panel-sandbox/`. The iframe has no network connection to the panel API, machines, or AI providers. `sandbox/mock.ts` serves the sample checkout incident, models, and scripted chat responses in page memory. Terminal access, real connections, attachments and account management are not available. Closing or resetting the demo clears session data.
+
+To update the sample workflow, edit `sandbox/mock.ts`. If you change the upstream revision, update the source archive digest in `scripts/build-panel-sandbox.mjs`, rebuild, and re-check the real service, log, agent/model selection and chat interactions on desktop and mobile. The production static site does not need the upstream package installation or a backend at runtime.

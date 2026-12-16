@@ -1,0 +1,61 @@
+---
+import {asset,pick, type Lang} from '../data/site';
+import Shot from './Shot.astro';
+import Icon from './Icon.astro';
+const {lang}=Astro.props as {lang:Lang};
+const t=<T,>(en:T,ru:T)=>pick(lang,en,ru);
+const title=t('MayPlane interactive demo','Интерактивное демо MayPlane');
+const demo=asset('panel-sandbox/')+'?lang='+lang;
+---
+<section class="panel-sandbox" id="sandbox" data-panel-sandbox data-url={demo} data-title={title}>
+  <div class="sandbox-intro">
+    <p class="eyebrow"><span aria-hidden="true">01</span> {t('TRY THE REAL PANEL','ПОПРОБУЙ ПАНЕЛЬ')}</p>
+    <h2>{t('Take the controls.','Попробуй сам.')}</h2>
+    <p>{t('Open Checkout API, inspect its logs, then start a chat and switch the agent or model. The real MayPlane interface runs on sample data. Replies are scripted; nothing connects to your machines or AI accounts.','Открой Checkout API, посмотри логи, начни чат и переключи агента или модель. Это настоящий интерфейс MayPlane на тестовых данных. Ответы идут по сценарию; подключений к твоим машинам и AI-аккаунтам нет.')}</p>
+  </div>
+  <div class="sandbox-stage">
+    <div data-sandbox-preview class="sandbox-preview">
+      <Shot file="workspace-overview" width={1600} height={846} responsive alt={t('Actual MayPlane workspace with sample services and chat','Панель MayPlane с демонстрационными сервисами и чатом')}/>
+      <div class="sandbox-preview-controls">
+        <button type="button" class="button primary" data-launch-sandbox data-umami-event="sandbox_open">{t('Open interactive demo','Открыть интерактивное демо')} <Icon name="play"/></button>
+      </div>
+    </div>
+    <div data-sandbox-container hidden></div>
+  </div>
+  <div data-sandbox-tools class="sandbox-tools" hidden>
+    <span>{t('Start with Services → Checkout API → Logs.','Начни с «Сервисы → Checkout API → Логи».')}</span>
+    <button class="button mini secondary" type="button" data-close-sandbox>{t('Close demo','Закрыть демо')}</button>
+  </div>
+  <noscript><p>{t('The interactive demo needs JavaScript. You can still watch the recording below.','Для интерактивной панели нужен JavaScript. Запись демо доступна ниже.')}</p></noscript>
+</section>
+<script>
+for(const wrap of document.querySelectorAll<HTMLElement>('[data-panel-sandbox]')){
+  const launch=wrap.querySelector<HTMLButtonElement>('[data-launch-sandbox]')!;
+  const close=wrap.querySelector<HTMLButtonElement>('[data-close-sandbox]')!;
+  const preview=wrap.querySelector<HTMLElement>('[data-sandbox-preview]')!;
+  const container=wrap.querySelector<HTMLElement>('[data-sandbox-container]')!;
+  const tools=wrap.querySelector<HTMLElement>('[data-sandbox-tools]')!;
+  launch.addEventListener('click',()=>{
+    if(!wrap.dataset.url || container.children.length) return;
+    const frame=document.createElement('iframe');
+    frame.title=wrap.dataset.title ?? 'MayPlane demo';
+    frame.setAttribute('sandbox','allow-scripts allow-forms');
+    frame.referrerPolicy='no-referrer';
+    frame.setAttribute('allow',"microphone 'none'; camera 'none'; geolocation 'none'");
+    frame.src=wrap.dataset.url;
+    preview.hidden=true;
+    container.hidden=false;
+    tools.hidden=false;
+    container.append(frame);
+    frame.focus({preventScroll:true});
+    requestAnimationFrame(()=>frame.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'}));
+  });
+  close.addEventListener('click',()=>{
+    container.replaceChildren();
+    container.hidden=true;
+    tools.hidden=true;
+    preview.hidden=false;
+    launch.focus();
+  });
+}
+</script>

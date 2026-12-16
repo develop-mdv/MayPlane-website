@@ -4,6 +4,7 @@ import {getCollection,render,type CollectionEntry} from 'astro:content';
 import Shell from '../layouts/Shell.astro';
 import Code from '../components/Code.astro';
 import Video from '../components/Video.astro';
+import PanelSandbox from '../components/PanelSandbox.astro';
 import Install from '../components/Install.astro';
 import Viewer from '../components/Viewer.astro';
 import Shot from '../components/Shot.astro';
@@ -54,6 +55,7 @@ const schema=article?{'@context':'https://schema.org','@type':'Article',headline
  {docs&&<Install {lang}/>}
  {changelog&&<p class="actions"><a class="button primary" href={latestRelease?.url??product+'/releases'}>{latestRelease ? t('Latest published: ','Последний релиз: ')+latestRelease.tag : t('GitHub Releases','Релизы на GitHub')} <Icon /></a>{latestRelease && <span class="meta">{longDate(new Date(latestRelease.date))}</span>}</p>}
  {demo&&<>
+  <PanelSandbox {lang}/>
   <div class="prose"><h2>{t('Desktop · Orbit Store','Компьютер · Orbit Store')}</h2><p>{t('This is a recording of the real panel using a fictional service. The investigation ends with a proposed read-only follow-up, not a repair.','Это запись настоящей панели с вымышленным сервисом. В конце агент предлагает проверку без изменений, а не исправляет сбой.')}</p></div>
   <Video {lang}/>
   <Viewer id="demo-steps" label={t('Key moments','Ключевые моменты')} note={t('Sample data','Демоданные')} frames={[
