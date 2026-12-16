@@ -12,6 +12,8 @@ const other = t('ru','en') as Lang;
 const previewImage=asset('social.jpg');
 const pageTitle=slug ? title+' · MayPlane' : title;
 const canonical=new URL(href(slug),Astro.site);
+// Google Search Console verifies the public HTTPS home page.
+const googleVerification=canonical.origin === 'https://mayplane.com' ? "L-4kcmzP9el3YqV0Hm9VUyppcYeN2Fb28lJ-wTuXZ_w" : import.meta.env.PUBLIC_GOOGLE_VERIFICATION;
 const alternate=(code:Lang)=>new URL(link(code,slug),Astro.site);
 const root=new URL(link('en'),Astro.site);
 const websiteId=new URL('#website',root).href;
@@ -62,7 +64,7 @@ const analyticsId = import.meta.env.PUBLIC_UMAMI_WEBSITE_ID;
 <meta property="og:locale:alternate" content={t('ru_RU','en_US')} />
 <meta property="og:image" content={new URL(previewImage,Astro.site)} /><meta property="og:image:alt" content="MayPlane workspace" />
 <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={pageTitle} /><meta name="twitter:description" content={description} /><meta name="twitter:image" content={new URL(previewImage,Astro.site)} />
-{import.meta.env.PUBLIC_GOOGLE_VERIFICATION && <meta name="google-site-verification" content={import.meta.env.PUBLIC_GOOGLE_VERIFICATION}/>}
+{googleVerification && !slug && lang === "en" && <meta name="google-site-verification" content={googleVerification}/>}
 {import.meta.env.PUBLIC_BING_VERIFICATION && <meta name="msvalidate.01" content={import.meta.env.PUBLIC_BING_VERIFICATION}/>}
 {import.meta.env.PUBLIC_YANDEX_VERIFICATION && <meta name="yandex-verification" content={import.meta.env.PUBLIC_YANDEX_VERIFICATION}/>}
 <script type="application/ld+json" set:html={JSON.stringify(structured).replaceAll('<','\\u003c')} />
