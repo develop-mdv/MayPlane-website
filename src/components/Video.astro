@@ -8,7 +8,7 @@ const label=mobile?t('Vertical short','Короткий ролик'):t('Full wal
 const caption=mobile?t('Why a healthy server can still return a 503.','Почему исправный сервер всё равно отдаёт 503.'):t('From the failing checkout and Docker logs to what Codex suggests checking next.','От ошибки Checkout и логов Docker до следующей проверки, которую предлагает Codex.');
 const poster=asset('demo-posters/'+(mobile?'short':'walkthrough')+'.webp');
 ---
-<article class:list={['recording',mobile&&'recording-short']} id={mobile?'mobile':undefined} data-recording>
+<article class:list={['recording',mobile&&'recording-short']} data-recording>
  <div class="recording-stage">
   <video controls playsinline preload="none" poster={poster} aria-label={label} data-demo-video>
    <source src={asset('media/'+name+'.mp4')} type="video/mp4"/>
@@ -26,7 +26,8 @@ const poster=asset('demo-posters/'+(mobile?'short':'walkthrough')+'.webp');
 <style>
  .recording{min-width:0;border:1px solid var(--line,#263632);border-radius:16px;overflow:hidden;background:var(--surface,#121b1b);scroll-margin-top:100px}
  .recording-stage{position:relative;display:grid;place-items:center;aspect-ratio:16/9;background:#101c25;overflow:hidden}
- .recording-short .recording-stage{aspect-ratio:16/27}
+ .recording-short{display:none}
+ .recording-short .recording-stage{aspect-ratio:9/16}
  video{display:block;width:100%;height:100%;min-width:0;object-fit:contain;position:absolute;inset:0}
  .recording-launch:not([hidden]){position:absolute;inset:0;z-index:1;display:grid;place-items:center;cursor:pointer;background:#101c25;border:0;padding:0;width:100%;height:100%;color:#eafff3}
  .recording-launch img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:.92}
@@ -39,19 +40,19 @@ const poster=asset('demo-posters/'+(mobile?'short':'walkthrough')+'.webp');
  .recording-copy{padding:16px 18px 19px}
  .recording-copy h3{font-size:clamp(16px,2vw,20px);line-height:1.2;letter-spacing:-.02em;margin:0 0 7px}
  .recording-copy p{font-size:14px;line-height:1.55;color:var(--muted,#a9b5b3);margin:0}
- @media(max-width:680px){
-  .recording:not(.recording-short) .recording-play{justify-self:center;margin:0 0 11px;width:44px;height:44px}
-  .recording-short{display:grid;grid-template-columns:minmax(0,39%) minmax(0,1fr);align-items:center}
-  .recording-short .recording-stage{aspect-ratio:9/16}
-  .recording-short .recording-copy{padding:10px 14px}
-  .recording-short .recording-time{margin:0 0 8px 8px}
-  .recording-short .recording-play{width:36px;height:36px;margin:0 8px 8px 0}
-  .recording-short .recording-play :global(svg){width:17px;height:17px}
+ @media(width < 768px){
+  .recording:not(.recording-short){display:none}
+  .recording-short{display:block;width:min(100%,43.875svh);margin-inline:auto}
  }
 </style>
 
 <script>
 const records=Array.from(document.querySelectorAll<HTMLElement>('[data-recording]'));
+matchMedia('(width < 768px)').addEventListener('change',()=>{
+ for(const record of records){
+  if(!record.getClientRects().length)record.querySelector('video')?.pause();
+ }
+});
 for(const record of records){
  const video=record.querySelector<HTMLVideoElement>('video');
  const launch=record.querySelector<HTMLButtonElement>('[data-recording-launch]');
