@@ -44,6 +44,27 @@ const guideMedia:Record<string,[string,number,string,string]>={
  'use-cases/docker-management':['docker-logs',810,'Docker service logs in MayPlane','Логи сервиса Docker в MayPlane']
 };
 const media=guideMedia[slug];
+// Keep the next step specific to the reader’s search intent and locale.
+const nextRoutes: Record<string,string[]> = {
+ 'integrations': ['use-cases/self-hosted-ai','use-cases/remote-development'],
+ 'integrations/codex': ['use-cases/remote-development','use-cases/self-hosted-ai'],
+ 'integrations/claude-code': ['use-cases/remote-development','use-cases/self-hosted-ai'],
+ 'integrations/opencode': ['use-cases/remote-development','use-cases/self-hosted-ai'],
+ 'use-cases/self-hosted-ai': ['integrations','use-cases/remote-development'],
+ 'use-cases/remote-development': ['integrations/codex','use-cases/homelab','blog/deploy-ai-built-app-to-vps'],
+ 'use-cases/homelab': ['use-cases/remote-development','use-cases/server-monitoring'],
+ 'use-cases/server-monitoring': ['use-cases/docker-management','blog/investigate-docker-service-failures'],
+ 'use-cases/docker-management': ['blog/investigate-docker-service-failures','use-cases/server-monitoring','blog/deploy-ai-built-app-to-vps'],
+ 'blog/investigate-docker-service-failures': ['use-cases/docker-management','use-cases/server-monitoring'],
+ 'blog/deploy-ai-built-app-to-vps': ['use-cases/docker-management','blog/investigate-docker-service-failures'],
+};
+const nextReading=(nextRoutes[slug]??[]).flatMap(route=>{
+ const localGuide=guides.find(g=>g.slug===route)?.[lang];
+ const localArticle=articles.find(a=>'blog/'+a.id.slice(3)===route)?.data;
+ const content=localGuide??localArticle;
+ return content?[{route,title:content.title,description:content.description}]:[];
+});
+const incident=slug==='blog/investigate-docker-service-failures';
 const related=article?sorted.filter(a=>a.id!==article.id).slice(0,2):[];
 const slugOf=(entry:CollectionEntry<'blog'>)=>'blog/'+entry.id.slice(3);
 const schema=article?{'@context':'https://schema.org','@type':'Article',headline:title,description,image:new URL(asset('media/'+article.data.cover),Astro.site).href,datePublished:article.data.date.toISOString(),dateModified:article.data.updated.toISOString(),inLanguage:lang,author:{'@type':'Organization',name:article.data.author,url:product}}:undefined;
@@ -76,7 +97,7 @@ const schema=article?{'@context':'https://schema.org','@type':'Article',headline
    {guide.sections.map(x=><section><h2>{x.title}</h2><p>{x.body}</p>{x.code&&<Code code={x.code} ru={lang==='ru'}/>}</section>)}
   </div>
   {guideLinks.length>0&&<div class="card-list">{guideLinks.map(g=><a href={href(g.slug)}><h3>{g[lang].title}</h3><p>{g[lang].description}</p></a>)}</div>}
-  <p class="actions" style="margin-top:24px"><a class="button primary" href={href('docs')+'#install'} data-umami-event="get_started_click">{t('Get started','Начать')} <Icon /></a><a class="text-link" href={changelog?product+'/releases':product+(docs?'/tree/v0.2.0/docs':'/tree/main/docs')} data-umami-event="docs_click">{changelog?t('All releases','Все релизы'):t('Upstream documentation','Документация проекта')} <Icon /></a></p>
+  <p class="actions" style="margin-top:24px">{slug==='use-cases/docker-management'&&<a class="button secondary" href={href('demo')+'#sandbox'}>{t('Try the 503 demo','Попробовать демо с HTTP 503')} <Icon /></a>}<a class="button primary" href={href('docs')+'#install'} data-umami-event="get_started_click">{t('Get started','Начать')} <Icon /></a><a class="text-link" href={changelog?product+'/releases':product+(docs?'/tree/v0.2.0/docs':'/tree/main/docs')} data-umami-event="docs_click">{changelog?t('All releases','Все релизы'):t('Upstream documentation','Документация проекта')} <Icon /></a></p>
  </>}
  {blog&&<div class="card-list">{sorted.map(a=><a href={href(slugOf(a))}><div class="meta">{a.data.category} · {longDate(a.data.date)}</div><h3>{a.data.title}</h3><p>{a.data.description}</p></a>)}</div>}
  {article && Article && <article>
@@ -89,6 +110,11 @@ const schema=article?{'@context':'https://schema.org','@type':'Article',headline
   </div>
   <div class="card-list">{related.map(a=><a href={href(slugOf(a))}><h3>{a.data.title}</h3><p>{a.data.description}</p></a>)}</div>
  </article>}
+ {nextReading.length>0&&<section aria-labelledby="related-workflows" class="prose related-workflows">
+  <h2 id="related-workflows">{t('Related workflows','Что попробовать дальше')}</h2>
+  {incident&&<p><a class="text-link" href={href('demo')+'#sandbox'}>{t('Try the Docker 503 investigation in the interactive demo','Разобрать HTTP 503 в интерактивном демо')} <Icon /></a></p>}
+  <div class="card-list">{nextReading.map(x=><a href={href(x.route)}><h3>{x.title}</h3><p>{x.description}</p></a>)}</div>
+ </section>}
 </div>
 <script>
 for(const wrap of document.querySelectorAll<HTMLElement>('[data-article]')){
@@ -114,6 +140,7 @@ for(const wrap of document.querySelectorAll<HTMLElement>('[data-article]')){
 </Shell>
 
 <style>
+ .related-workflows{margin-top:42px}
  .demo-watch,.demo-frames{margin-block:clamp(36px,6vw,76px)}
  .demo-media-heading{display:flex;align-items:end;justify-content:space-between;gap:14px 28px;margin-bottom:20px}
  .demo-media-heading h2{margin:0;max-width:22ch;line-height:1.12;font-size:clamp(25px,4vw,47px);letter-spacing:-.045em}
