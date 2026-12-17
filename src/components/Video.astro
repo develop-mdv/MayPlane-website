@@ -1,17 +1,72 @@
 ---
+import Icon from './Icon.astro';
 import {asset,pick,type Lang} from '../data/site';
 const {lang, mobile=false}=Astro.props as {lang:Lang;mobile?:boolean};
+const t=<T,>(en:T,ru:T)=>pick(lang,en,ru);
 const name=mobile?'mobile':'walkthrough';
-const label=mobile?pick(lang,'Vertical short','Короткое вертикальное видео'):pick(lang,'Desktop walkthrough','Демо на компьютере');
+const label=mobile?t('Vertical short','Короткий ролик'):t('Full walkthrough','Полный разбор');
+const caption=mobile?t('Why a healthy server can still return a 503.','Почему исправный сервер всё равно отдаёт 503.'):t('From the failing checkout and Docker logs to what Codex suggests checking next.','От ошибки Checkout и логов Docker до следующей проверки, которую предлагает Codex.');
+const poster=asset('demo-posters/'+(mobile?'short':'walkthrough')+'.webp');
 ---
-<div class:list={['video-frame',mobile&&'vertical-video']}>
-<video controls playsinline preload="none" poster={asset('media/'+(mobile?'mobile-service':'workspace-overview')+'.webp')} aria-label={label} data-demo-video>
- <source src={asset('media/'+name+'.mp4')} type="video/mp4"/>
- <a href={asset('media/'+name+'.mp4')}>{label}</a>
-</video>
-</div>
+<article class:list={['recording',mobile&&'recording-short']} id={mobile?'mobile':undefined} data-recording>
+ <div class="recording-stage">
+  <video controls playsinline preload="none" poster={poster} aria-label={label} data-demo-video>
+   <source src={asset('media/'+name+'.mp4')} type="video/mp4"/>
+   <a href={asset('media/'+name+'.mp4')}>{label}</a>
+  </video>
+  <button class="recording-launch" type="button" aria-label={t('Play: ','Смотреть: ')+label} data-recording-launch hidden>
+   <img src={poster} alt="" loading="lazy" decoding="async" width={mobile?540:1280} height={mobile?960:720}/>
+   <span class="recording-play" aria-hidden="true"><Icon name="play"/></span>
+   <span class="recording-time" aria-hidden="true">{mobile?'0:16':'0:40'}</span>
+  </button>
+ </div>
+ <div class="recording-copy"><h3>{label}</h3><p>{caption}</p></div>
+</article>
+
+<style>
+ .recording{min-width:0;border:1px solid var(--line,#263632);border-radius:16px;overflow:hidden;background:var(--surface,#121b1b);scroll-margin-top:100px}
+ .recording-stage{position:relative;display:grid;place-items:center;aspect-ratio:16/9;background:#101c25;overflow:hidden}
+ .recording-short .recording-stage{aspect-ratio:16/27}
+ video{display:block;width:100%;height:100%;min-width:0;object-fit:contain;position:absolute;inset:0}
+ .recording-launch:not([hidden]){position:absolute;inset:0;z-index:1;display:grid;place-items:center;cursor:pointer;background:#101c25;border:0;padding:0;width:100%;height:100%;color:#eafff3}
+ .recording-launch img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:.92}
+ .recording-launch:hover img{opacity:1}
+ .recording-launch:focus-visible{outline:2px solid #8eebbe;outline-offset:-5px}
+ .recording-play,.recording-time{z-index:1;justify-self:end;align-self:end;grid-area:1/1}
+ .recording-play{display:grid;place-items:center;margin:0 16px 16px 0;width:48px;height:48px;background:#a0f1c5;color:#14251e;border-radius:50%;box-shadow:0 4px 18px #0006}
+ .recording-play :global(svg){width:21px;height:21px}
+ .recording-time{justify-self:start;margin:0 0 16px 16px;border:1px solid #c5f9dc38;border-radius:7px;background:#101c25ed;padding:4px 7px;font:600 12px/1.2 var(--mono,monospace)}
+ .recording-copy{padding:16px 18px 19px}
+ .recording-copy h3{font-size:clamp(16px,2vw,20px);line-height:1.2;letter-spacing:-.02em;margin:0 0 7px}
+ .recording-copy p{font-size:14px;line-height:1.55;color:var(--muted,#a9b5b3);margin:0}
+ @media(max-width:680px){
+  .recording:not(.recording-short) .recording-play{justify-self:center;margin:0 0 11px;width:44px;height:44px}
+  .recording-short{display:grid;grid-template-columns:minmax(0,39%) minmax(0,1fr);align-items:center}
+  .recording-short .recording-stage{aspect-ratio:9/16}
+  .recording-short .recording-copy{padding:10px 14px}
+  .recording-short .recording-time{margin:0 0 8px 8px}
+  .recording-short .recording-play{width:36px;height:36px;margin:0 8px 8px 0}
+  .recording-short .recording-play :global(svg){width:17px;height:17px}
+ }
+</style>
+
 <script>
-for(const video of document.querySelectorAll('[data-demo-video]')){
+const records=Array.from(document.querySelectorAll<HTMLElement>('[data-recording]'));
+for(const record of records){
+ const video=record.querySelector<HTMLVideoElement>('video');
+ const launch=record.querySelector<HTMLButtonElement>('[data-recording-launch]');
+ if(!video||!launch)continue;
+ video.style.visibility='hidden';
+ launch.hidden=false;
+ launch.addEventListener('click',()=>{
+   video.style.visibility='';
+   launch.hidden=true;
+   video.focus({preventScroll:true});
+   void video.play().catch(()=>{});
+ });
+ video.addEventListener('play',()=>{
+  records.forEach(other=>{if(other!==record)other.querySelector<HTMLVideoElement>('video')?.pause()});
+ });
  video.addEventListener('play',()=>{
   (window as Window & {umami?:{track:(e:string)=>void}}).umami?.track('demo_play');
  },{once:true});

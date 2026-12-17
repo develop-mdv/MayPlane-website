@@ -56,15 +56,18 @@ const schema=article?{'@context':'https://schema.org','@type':'Article',headline
  {changelog&&<p class="actions"><a class="button primary" href={latestRelease?.url??product+'/releases'}>{latestRelease ? t('Latest published: ','Последний релиз: ')+latestRelease.tag : t('GitHub Releases','Релизы на GitHub')} <Icon /></a>{latestRelease && <span class="meta">{longDate(new Date(latestRelease.date))}</span>}</p>}
  {demo&&<>
   <PanelSandbox {lang}/>
-  <div class="prose"><h2>{t('Full demo · 40 seconds','Полное демо · 40 секунд')}</h2><p>{t('This is a recording of the real panel using a fictional service. The investigation ends with a proposed read-only follow-up, not a repair.','Это запись настоящей панели с вымышленным сервисом. В конце агент предлагает проверку без изменений, а не исправляет сбой.')}</p></div>
-  <Video {lang}/>
+  <section class="demo-watch" aria-labelledby="demo-watch-title">
+   <div class="demo-media-heading"><div><p class="eyebrow"><span>02</span> {t('WATCH THE DEMO','ПОСМОТРИ ДЕМО')}</p><h2 id="demo-watch-title">{t('The server is online. Checkout is down.','Сервер работает. Checkout не отвечает.')}</h2></div><p>{t('One sample incident, two ways to watch. English captions are on screen.','Один учебный сбой в двух форматах. Английские субтитры в кадре.')}</p></div>
+   <div class="demo-recordings"><Video {lang}/><Video {lang} mobile/></div>
+  </section>
+  <section class="demo-frames" aria-labelledby="demo-frames-title">
+   <div class="demo-media-heading"><div><p class="eyebrow"><span>03</span> {t('EXPLORE THE SCREENS','ПОСМОТРИ ЭКРАНЫ')}</p><h2 id="demo-frames-title">{t('The investigation, step by step','Разбор шаг за шагом')}</h2></div></div>
   <Viewer id="demo-steps" label={t('Key moments','Ключевые моменты')} note={t('Sample data','Демоданные')} frames={[
    {label:t('Service','Сервис'),file:'custom-service',height:810,text:t('Identify the service with a failing HTTP check.','Найди сервис, который не проходит HTTP-проверку.')},
    {label:t('Logs','Логи'),file:'docker-logs',height:810,text:t('Review the Docker Compose logs.','Посмотри логи Docker Compose.')},
    {label:t('Analysis','Анализ'),file:'agent-diagnosis',height:810,text:t('Read the linked agent diagnosis.','Открой разбор в связанном чате агента.')}
   ]}/>
-  <div class="prose" id="mobile"><h2>{t('Vertical short · 16 seconds','Вертикальный ролик · 16 секунд')}</h2><p>{t('A quick look at the same demo incident, from the failing checkout to the connection-pool bottleneck. English captions are on screen.','Тот же учебный сбой в коротком формате: от ошибки Checkout до очереди на подключение к базе. Английские субтитры в кадре.')}</p></div>
-  <Video {lang} mobile/>
+  </section>
   <div class="actions"><a class="button primary" href={href('docs')+'#install'} data-umami-event="get_started_click">{t('Try it yourself','Попробовать самому')} <Icon /></a><a class="button secondary" href={demoDoc}>{t('Source recording and notes','Исходная запись и описание')} <Icon /></a></div>
  </>}
  {media && <figure class="prose"><Shot file={media[0]} width={slug==='features'?1600:1440} height={media[1]} alt={t(media[2],media[3])}/><figcaption class="meta">{t('Real MayPlane interface · sample data','Реальный интерфейс MayPlane · демоданные')}</figcaption></figure>}
@@ -109,3 +112,14 @@ for(const wrap of document.querySelectorAll<HTMLElement>('[data-article]')){
 }
 </script>
 </Shell>
+
+<style>
+ .demo-watch,.demo-frames{margin-block:clamp(36px,6vw,76px)}
+ .demo-media-heading{display:flex;align-items:end;justify-content:space-between;gap:14px 28px;margin-bottom:20px}
+ .demo-media-heading h2{margin:0;max-width:22ch;line-height:1.12;font-size:clamp(25px,4vw,47px);letter-spacing:-.045em}
+ .demo-media-heading .eyebrow{margin:0 0 10px}
+ .demo-media-heading > p{max-width:32ch;margin:0;color:var(--muted,#a9b5b3);font-size:14px;line-height:1.55}
+ .demo-recordings{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:14px}
+ @media(max-width:810px){.demo-media-heading{align-items:start;flex-direction:column}}
+ @media(max-width:680px){.demo-recordings{grid-template-columns:minmax(0,1fr)}}
+</style>
