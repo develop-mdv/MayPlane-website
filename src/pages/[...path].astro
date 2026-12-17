@@ -51,11 +51,12 @@ const nextRoutes: Record<string,string[]> = {
  'integrations/claude-code': ['use-cases/remote-development','use-cases/self-hosted-ai'],
  'integrations/opencode': ['use-cases/remote-development','use-cases/self-hosted-ai'],
  'use-cases/self-hosted-ai': ['integrations','use-cases/remote-development'],
- 'use-cases/remote-development': ['integrations/codex','use-cases/homelab'],
+ 'use-cases/remote-development': ['integrations/codex','use-cases/homelab','blog/deploy-ai-built-app-to-vps'],
  'use-cases/homelab': ['use-cases/remote-development','use-cases/server-monitoring'],
  'use-cases/server-monitoring': ['use-cases/docker-management','blog/investigate-docker-service-failures'],
- 'use-cases/docker-management': ['blog/investigate-docker-service-failures','use-cases/server-monitoring'],
+ 'use-cases/docker-management': ['blog/investigate-docker-service-failures','use-cases/server-monitoring','blog/deploy-ai-built-app-to-vps'],
  'blog/investigate-docker-service-failures': ['use-cases/docker-management','use-cases/server-monitoring'],
+ 'blog/deploy-ai-built-app-to-vps': ['use-cases/docker-management','blog/investigate-docker-service-failures'],
 };
 const nextReading=(nextRoutes[slug]??[]).flatMap(route=>{
  const localGuide=guides.find(g=>g.slug===route)?.[lang];
