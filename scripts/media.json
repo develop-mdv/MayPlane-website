@@ -36,13 +36,8 @@
   },
   {
     "file": "mobile.mp4",
-    "url": "https://github.com/develop-mdv/MayPlane/releases/download/v0.2.0/mayplane-mobile-voiced-en.mp4",
-    "sha256": "2c9184a3676b3bf0989748e7415c0b1f79386c61e2dabcd9f50fc11cbd09ebcc"
-  },
-  {
-    "file": "mobile.vtt",
-    "url": "https://github.com/develop-mdv/MayPlane/releases/download/v0.2.0/mayplane-mobile-voiced-en.vtt",
-    "sha256": "3cd9b92d3df5e73ba0676d43dc0832598e715dbf4557cb4c896b892d12a580f4"
+    "url": "https://raw.githubusercontent.com/develop-mdv/MayPlane/bcda3f55fbc9cd39ba659bcd0fb9f2b6bc294cb0/docs/media/mayplane-short.mp4",
+    "sha256": "2f33471ab2ac5a366976f51fd62b3dcb4a394df622089d6fa5aabea41769a1c3"
   },
   {
     "file": "server-overview.webp",
@@ -56,13 +51,8 @@
   },
   {
     "file": "walkthrough.mp4",
-    "url": "https://github.com/develop-mdv/MayPlane/releases/download/v0.2.0/mayplane-walkthrough-voiced-en.mp4",
-    "sha256": "336bdd85e066afdbfc8ffbb818086be2eed64139ab407140a630a42cdbc8610f"
-  },
-  {
-    "file": "walkthrough.vtt",
-    "url": "https://github.com/develop-mdv/MayPlane/releases/download/v0.2.0/mayplane-walkthrough-voiced-en.vtt",
-    "sha256": "bddf5fa405dff33aa4cf571b5dd7441c904811185b5a5ab1ff0ac6560314aaaf"
+    "url": "https://raw.githubusercontent.com/develop-mdv/MayPlane/bcda3f55fbc9cd39ba659bcd0fb9f2b6bc294cb0/docs/media/mayplane-demo.mp4",
+    "sha256": "789d9243b0c24afb4ec1516b2367c44dc70fb5cc65a2e9b8c7de94c21f48a63f"
   },
   {
     "file": "workspace-agent-approval.webp",

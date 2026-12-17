@@ -2,12 +2,11 @@
 import {asset,pick,type Lang} from '../data/site';
 const {lang, mobile=false}=Astro.props as {lang:Lang;mobile?:boolean};
 const name=mobile?'mobile':'walkthrough';
-const label=mobile?pick(lang,'Mobile walkthrough','Демо на телефоне'):pick(lang,'Desktop walkthrough','Демо на компьютере');
+const label=mobile?pick(lang,'Vertical short','Короткое вертикальное видео'):pick(lang,'Desktop walkthrough','Демо на компьютере');
 ---
 <div class:list={['video-frame',mobile&&'vertical-video']}>
 <video controls playsinline preload="none" poster={asset('media/'+(mobile?'mobile-service':'workspace-overview')+'.webp')} aria-label={label} data-demo-video>
  <source src={asset('media/'+name+'.mp4')} type="video/mp4"/>
- <track kind="captions" label="English" srclang="en" src={asset('media/'+name+'.vtt')}/>
  <a href={asset('media/'+name+'.mp4')}>{label}</a>
 </video>
 </div>

@@ -56,14 +56,14 @@ const schema=article?{'@context':'https://schema.org','@type':'Article',headline
  {changelog&&<p class="actions"><a class="button primary" href={latestRelease?.url??product+'/releases'}>{latestRelease ? t('Latest published: ','Последний релиз: ')+latestRelease.tag : t('GitHub Releases','Релизы на GitHub')} <Icon /></a>{latestRelease && <span class="meta">{longDate(new Date(latestRelease.date))}</span>}</p>}
  {demo&&<>
   <PanelSandbox {lang}/>
-  <div class="prose"><h2>{t('Desktop · Orbit Store','Компьютер · Orbit Store')}</h2><p>{t('This is a recording of the real panel using a fictional service. The investigation ends with a proposed read-only follow-up, not a repair.','Это запись настоящей панели с вымышленным сервисом. В конце агент предлагает проверку без изменений, а не исправляет сбой.')}</p></div>
+  <div class="prose"><h2>{t('Full demo · 40 seconds','Полное демо · 40 секунд')}</h2><p>{t('This is a recording of the real panel using a fictional service. The investigation ends with a proposed read-only follow-up, not a repair.','Это запись настоящей панели с вымышленным сервисом. В конце агент предлагает проверку без изменений, а не исправляет сбой.')}</p></div>
   <Video {lang}/>
   <Viewer id="demo-steps" label={t('Key moments','Ключевые моменты')} note={t('Sample data','Демоданные')} frames={[
    {label:t('Service','Сервис'),file:'custom-service',height:810,text:t('Identify the service with a failing HTTP check.','Найди сервис, который не проходит HTTP-проверку.')},
    {label:t('Logs','Логи'),file:'docker-logs',height:810,text:t('Review the Docker Compose logs.','Посмотри логи Docker Compose.')},
    {label:t('Analysis','Анализ'),file:'agent-diagnosis',height:810,text:t('Read the linked agent diagnosis.','Открой разбор в связанном чате агента.')}
   ]}/>
-  <div class="prose" id="mobile"><h2>{t('Mobile browser','Мобильный браузер')}</h2><p>{t('Open the same panel in your mobile browser. This clip shows the actual service view.','Открой ту же панель в браузере телефона. На видео реальная карточка сервиса.')}</p></div>
+  <div class="prose" id="mobile"><h2>{t('Vertical short · 16 seconds','Вертикальный ролик · 16 секунд')}</h2><p>{t('A quick look at the same demo incident, from the failing checkout to the connection-pool bottleneck. English captions are on screen.','Тот же учебный сбой в коротком формате: от ошибки Checkout до очереди на подключение к базе. Английские субтитры в кадре.')}</p></div>
   <Video {lang} mobile/>
   <div class="actions"><a class="button primary" href={href('docs')+'#install'} data-umami-event="get_started_click">{t('Try it yourself','Попробовать самому')} <Icon /></a><a class="button secondary" href={demoDoc}>{t('Source recording and notes','Исходная запись и описание')} <Icon /></a></div>
  </>}
