@@ -40,8 +40,8 @@ export const guides: Guide[] = [
     ],
   }),
   guide('integrations', {
-    title: 'Use the agent you already work with',
-    description: 'Select Codex, Claude Code, or OpenCode based on your machine, project and provider account.',
+    title: 'Web UI for Codex, Claude Code and OpenCode',
+    description: 'Use three AI coding agents from one self-hosted dashboard. Run each agent on your own machine and choose its account and working directory.',
     sections: [
       s('Codex', 'Connect the native Codex app-server flow. Use a device sign-in, API key, or the machine’s profile according to the agent guide.'),
       s('Claude Code', 'Run through the Claude Code ACP adapter, with an Anthropic API key or the native sign-in on the selected machine.'),
@@ -49,8 +49,8 @@ export const guides: Guide[] = [
       s('No bundled model subscription', 'MayPlane is MIT-licensed. Model use depends on your own account, provider terms and configuration.'),
     ],
   }, {
-    title: 'Работайте с агентом, которого уже используете',
-    description: 'Codex, Claude Code и OpenCode: как выбрать агент под нужную машину, проект и аккаунт.',
+    title: 'Веб-панель для Codex, Claude Code и OpenCode',
+    description: 'Запускайте ИИ-агентов для разработки в одной панели на своём сервере. Для каждого чата можно выбрать агента, рабочую папку и аккаунт.',
     sections: [
       s('Codex', 'Нативная интеграция через Codex app-server. Используйте вход по коду устройства, API-ключ или профиль Codex на машине.'),
       s('Claude Code', 'Подключение через ACP-адаптер Claude Code. Используйте ключ Anthropic API или штатный вход на этой машине.'),
@@ -59,33 +59,35 @@ export const guides: Guide[] = [
     ],
   }),
   guide('integrations/codex', {
-    title: 'Self-hosted Codex web interface',
-    description: 'Use the Codex CLI app-server from a browser and keep the work in your chosen project folder.',
+    title: 'Codex web UI on your own server',
+    description: 'Use Codex CLI from a desktop or mobile browser. MayPlane runs Codex on your connected machine and lets you review files, Git changes and approvals.',
     sections: [
       s('Connect Codex on a machine', 'Open the machine in Servers, check the installed CLI, and select the account in Settings → Agent accounts. The v0.2.0 agent guide lists ChatGPT device sign-in, an OpenAI API key, and the machine’s Codex profile.'),
       s('Verify the project and access mode', 'Create a chat from the project, choose Codex and an available model, and start with read-only when the task does not need edits. Ask for the entry point of a test in a sample repository. Compare the answer with the file tree.'),
+      s('Use Codex from a phone', 'Open your own MayPlane URL in your phone’s browser. Select the same project and chat you use on desktop to read the response or review an approval request. The Codex process stays on the project machine, which needs to remain reachable. No mobile app is required.'),
       s('Review approval requests', 'If an action needs approval, review the exact request and its target independently of the model’s explanation. Review Git changes after an edit. Changing the panel’s machine default does not change the account of an existing chat.'),
     ],
   }, {
     title: 'Веб-интерфейс Codex на своём сервере',
-    description: 'Запустите Codex через app-server на нужной машине и работайте с проектом из браузера.',
+    description: 'Откройте Codex CLI из браузера компьютера или телефона. Код остаётся в рабочей папке, а файлы, изменения Git и разрешения видны рядом с чатом.',
     sections: [
       s('Подключите Codex на машине', 'Проверьте CLI в разделе «Серверы» и выберите аккаунт в «Настройки → Аккаунты агентов». В v0.2.0 описаны вход по коду устройства ChatGPT, ключ OpenAI API и существующий профиль Codex.'),
       s('Проверьте проект и режим доступа', 'Создайте чат в проекте, выберите Codex и доступную модель. Если правки не нужны, начните с чтения: попросите найти точку входа теста в демонстрационном репозитории и сверьте ответ с деревом файлов.'),
+      s('Войдите с телефона', 'Откройте свою панель MayPlane в браузере телефона. Выберите тот же проект и чат, что на компьютере: можно прочитать ответ Codex или проверить запрос на разрешение. Агент продолжает работать на машине проекта; она должна оставаться доступной. Отдельное приложение не нужно.'),
       s('Разрешайте только нужные действия', 'Смотрите точное действие и цель запроса, а не только объяснение модели. После правок проверьте Git. Смена аккаунта по умолчанию для машины не переключает аккаунт уже созданного чата.'),
     ],
   }),
   guide('integrations/claude-code', {
-    title: 'Claude Code web interface on your server',
-    description: 'Use Claude Code on the machine that holds your checkout, through MayPlane’s ACP integration.',
+    title: 'Claude Code web UI on your own server',
+    description: 'Run Claude Code from a browser on the machine that holds your repository. Review files and approvals without moving your checkout into a cloud IDE.',
     sections: [
       s('Choose the machine’s sign-in or an API key', 'Check Claude Code in the machine card. The v0.2.0 guide documents Anthropic API keys and native Claude Code sign-in. Native sign-in stays in that operating-system profile; another machine does not inherit it.'),
       s('Confirm the working folder', 'Add the existing checkout as a project, start a Claude Code chat there, and select an available model. Ask the agent to list the planned files before changing anything.'),
       s('Keep provider and OS permissions in view', 'ACP is not an operating-system sandbox. Review tool requests and keep the working account’s OS access narrow. MayPlane does not include Anthropic usage.'),
     ],
   }, {
-    title: 'Claude Code в браузере',
-    description: 'Запускайте Claude Code через ACP на машине, где лежит рабочая копия проекта.',
+    title: 'Веб-интерфейс Claude Code на своём сервере',
+    description: 'Работайте с Claude Code в браузере, в том числе с телефона. Агент запускается на машине, где лежит ваша рабочая копия проекта.',
     sections: [
       s('Выберите вход на машине или API-ключ', 'Проверьте Claude Code в карточке машины. Для v0.2.0 описаны ключ Anthropic API и штатный вход. Штатный вход остаётся в профиле пользователя ОС и не переносится на другие машины.'),
       s('Проверьте рабочую папку', 'Добавьте папку проекта, создайте в ней чат Claude Code и выберите доступную модель. Перед правками попросите перечислить файлы, которые планируется менять.'),
@@ -93,8 +95,8 @@ export const guides: Guide[] = [
     ],
   }),
   guide('integrations/opencode', {
-    title: 'Self-hosted OpenCode web interface',
-    description: 'Connect the OpenCode CLI via ACP and use the models your chosen profile actually exposes.',
+    title: 'Self-hosted OpenCode web UI',
+    description: 'Use OpenCode CLI from your browser on a connected machine. Choose the models available in your OpenCode profile and review changes beside the chat.',
     sections: [
       s('Start with a working OpenCode profile', 'Check the CLI on the machine owning the project. Use its existing profile or a provider sign-in available in the installed OpenCode version.'),
       s('Select a model in a new project chat', 'The model list follows the CLI, folder and account. A local model may be usable if your installed agent and provider configuration support it; MayPlane does not host model inference.'),
@@ -102,7 +104,7 @@ export const guides: Guide[] = [
     ],
   }, {
     title: 'Веб-интерфейс OpenCode на своём сервере',
-    description: 'Подключите CLI через ACP и используйте модели, которые доступны вашему профилю.',
+    description: 'Запускайте OpenCode из браузера на подключённой машине. Используйте модели из своего профиля CLI и проверяйте изменения в Git рядом с чатом.',
     sections: [
       s('Начните с рабочего профиля OpenCode', 'Проверьте CLI на машине проекта. Используйте существующий профиль или вход у провайдера, доступный в вашей версии OpenCode.'),
       s('Выберите модель в новом чате', 'Список моделей зависит от CLI, папки и аккаунта. Локальная модель возможна, если её поддерживает настроенный агент или провайдер. MayPlane сам не запускает инференс.'),
@@ -129,33 +131,35 @@ export const guides: Guide[] = [
     ],
   }),
   guide('use-cases/remote-development', {
-    title: 'Remote development without moving your checkout',
-    description: 'Connect a VPS or computer and run your coding agent in the project’s actual working directory.',
+    title: 'Remote AI coding from your phone or browser',
+    description: 'Use Codex, Claude Code or OpenCode from a mobile or desktop browser. The agent runs in the project folder on your own VPS or computer.',
     sections: [
       s('Use the connection that matches the machine', 'For a Linux VPS you administer, add it over SSH with an account that has only the required access. For your own Windows, macOS or Linux computer behind NAT, pair the outbound connector.'),
       s('Add your existing project folder', 'Confirm which machine and folder hold the work. Start a chat with that machine’s CLI and selected account. Ask it to read the README before granting edit access.'),
+      s('Open an existing chat from your phone', 'Open the securely reachable HTTPS panel in a mobile browser and sign in as the owner. Pick your project and resume its chat. To check that you have the right machine and working folder, ask the agent to read the repository README and name the documented test command without running it.'),
       s('Review before leaving the desk', 'Check Git changes and pending tool requests. The mobile browser shows the workspace but does not make an offline machine reachable or turn MayPlane into a native mobile IDE.'),
     ],
   }, {
-    title: 'Удалённая разработка без копирования проекта',
-    description: 'Подключите VPS или компьютер и запускайте агента именно там, где лежит рабочая копия.',
+    title: 'Codex, Claude Code и OpenCode с телефона',
+    description: 'Запускайте ИИ-агентов с телефона через браузер. Код и рабочие инструменты остаются на вашем VPS или компьютере.',
     sections: [
       s('Подключите машину подходящим способом', 'Добавьте свой Linux VPS по SSH под пользователем с необходимыми правами. Для Windows, macOS или Linux за NAT используйте исходящий коннектор.'),
       s('Добавьте существующую папку', 'Сверьте машину и путь. Начните чат с CLI и аккаунтом этой машины. Прежде чем разрешать правки, попросите прочитать README.'),
+      s('Откройте чат с телефона', 'Откройте защищённый HTTPS-адрес своей панели и войдите как владелец. Выберите проект и продолжите чат. Чтобы проверить, что выбраны правильная машина и папка, попросите агента найти в README команду тестов, но не выполнять её.'),
       s('Проверьте изменения перед уходом', 'Посмотрите Git и ожидающие запросы инструментов. Интерфейс работает в мобильном браузере, но не делает выключенную машину доступной и не заменяет нативную IDE.'),
     ],
   }),
   guide('use-cases/self-hosted-ai', {
-    title: 'Self-host the workspace around your AI agents',
-    description: 'Separate where the panel runs, where the CLI executes and where model requests are processed.',
+    title: 'Self-hosted dashboard for AI coding agents',
+    description: 'Run Codex, Claude Code and OpenCode on your own machines. Learn what MayPlane hosts, where the agent runs, and what your AI provider may receive.',
     sections: [
       s('Keep the panel under your control', 'Install MayPlane on your own machine and add the project host. The selected CLI runs on the machine that owns the project or chat.'),
       s('Choose the model path explicitly', 'Use an existing provider account or CLI profile. There is no bundled subscription. Local inference depends on whether the selected agent and its provider setup support a local backend; MayPlane is not a model server.'),
       s('Decide what can leave the machine', 'A hosted provider may receive prompts and relevant context. Review your provider terms and do not share real secrets for a first test. Operations are bounded by the chosen account, machine and access mode.'),
     ],
   }, {
-    title: 'Self-hosted пространство для AI-агентов',
-    description: 'Разделите три вещи: где работает панель, где запускается CLI и где модель обрабатывает запрос.',
+    title: 'Панель для ИИ-агентов на своём сервере',
+    description: 'Разместите панель для Codex, Claude Code и OpenCode у себя. Узнайте, где запускается агент, где лежат файлы и куда отправляются запросы к моделям.',
     sections: [
       s('Разместите панель у себя', 'Установите MayPlane на своей машине и подключите хост проекта. CLI выполняется на машине, которой принадлежит проект или чат.'),
       s('Выберите модель и провайдера', 'Используйте свой аккаунт или профиль CLI. Подписка в MayPlane не входит. Локальная модель возможна, если её умеет использовать выбранный агент; сама панель не сервер инференса.'),
@@ -180,36 +184,40 @@ export const guides: Guide[] = [
     ],
   }),
   guide('use-cases/server-monitoring', {
-    title: 'Check the machine before investigating the app',
-    description: 'Use real resource measurements for context, then verify the affected service and its logs.',
+    title: 'Self-hosted VPS monitoring for developers',
+    description: 'Monitor CPU, memory and disk usage on a VPS. Check the affected service, inspect Docker or systemd logs and investigate from the linked project chat.',
     sections: [
       s('Collect a baseline', 'Connect a Linux server over SSH or pair a supported connector computer. Record what normal CPU, RAM and disk usage look like while your service is healthy. Available metrics depend on the machine and transport.'),
       s('Correlate time, not just peaks', 'When users report errors, compare timestamps against available machine metrics and service checks, then read the component logs. A coincident peak is a clue, not proof.'),
+      s('Distinguish a host problem from a service problem', 'A reachable VPS can still serve HTTP 503. If one service fails while resource graphs stay near baseline, open its status and component logs before changing the host. Distinguish a successful machine connection from an application health check.'),
       s('Keep specialized monitoring where you need it', 'MayPlane brings working context into a single-owner workspace. Keep your existing alerts, long-term retention or observability stack if you rely on them.'),
     ],
   }, {
-    title: 'От графиков машины к журналу сервиса',
-    description: 'Используйте реальные метрики для контекста, а причину ищите в состоянии и логах нужного компонента.',
+    title: 'Мониторинг VPS: нагрузка и логи сервисов',
+    description: 'Смотрите загрузку CPU, память и диск, проверяйте состояние сервисов и читайте логи Docker или systemd в панели на своём сервере.',
     sections: [
       s('Посмотрите обычную нагрузку', 'Подключите Linux-сервер по SSH или компьютер через коннектор. Зафиксируйте нормальные значения CPU, RAM и диска: позже будет с чем сравнить. Набор метрик зависит от машины и способа подключения.'),
       s('Сопоставьте время событий', 'При ошибках пользователей сверьте время с метриками машины и состоянием сервиса, затем откройте журнал компонента. Одновременный рост нагрузки сам по себе не доказывает причину.'),
+      s('Отделите сбой сервиса от сбоя сервера', 'Доступный VPS может при этом возвращать HTTP 503 для одного приложения. Если сбой затронул только сервис, а графики близки к обычным, сначала откройте статус и логи его компонента. Доступность сервера и состояние приложения показывают разные вещи.'),
       s('Не отказывайтесь от нужных инструментов', 'MayPlane собирает рабочий контекст владельца. Если у вас настроены оповещения, долгое хранение метрик или отдельная система наблюдаемости, сохраняйте её там, где она нужна.'),
     ],
   }),
   guide('use-cases/docker-management', {
-    title: 'Investigate Docker and Compose services in context',
-    description: 'Link a running container or Compose component to its code and move from an error to an evidence-based next step.',
+    title: 'Docker monitoring and log analysis with AI',
+    description: 'Check a Docker Compose service, read its logs and use a linked AI agent to investigate an HTTP 503. Try the MayPlane example before installing.',
     sections: [
       s('Discover an existing workload', 'In Services, add a card from an existing Docker container or Compose component on the machine you administer. Add a check only if the service has an endpoint the machine can reach.'),
       s('Inspect the relevant component', 'Use the card’s logs and status. For a multi-component service, start with the component that produced the error instead of assuming something visible in a neighboring container caused it.'),
+      s('Practice with an HTTP 503', 'Open the interactive demo and select Services → Checkout API → Logs. The sample service reports HTTP 503 and its Compose logs show connection-pool timeouts. Open the linked chat to see how to formulate the next check. These are sample data and a scripted demo response, not an actual incident or a live AI call.'),
       s('Start a bounded investigation', 'Link the card to its project and start a chat. Ask the agent to separate evidence from hypotheses and suggest one read-only next check. Review the exact command and target before approving actions. MayPlane does not replace a container deployment platform.'),
     ],
   }, {
-    title: 'Диагностика Docker и Compose рядом с кодом',
-    description: 'Свяжите существующий контейнер или компонент Compose с проектом и переходите от ошибки к проверке по фактам.',
+    title: 'Мониторинг Docker и разбор логов с ИИ',
+    description: 'Проверьте сервис Docker Compose, откройте логи и разберите HTTP 503 с ИИ-агентом в чате проекта. Сценарий можно пройти в интерактивном демо.',
     sections: [
       s('Найдите запущенный компонент', 'В разделе «Сервисы» добавьте карточку существующего контейнера Docker или компонента Compose на своей машине. HTTP-проверку указывайте только для адреса, доступного с неё.'),
       s('Выберите нужный журнал', 'Проверьте статус и логи карточки. Если у сервиса несколько компонентов, начните с того, который выдал ошибку, а не с первого заметного сообщения в соседнем контейнере.'),
+      s('Попробуйте на примере HTTP 503', 'В интерактивном демо откройте «Сервисы → Checkout API → Логи». Учебный сервис возвращает HTTP 503, а в логах Compose видны тайм-ауты пула соединений. Откройте связанный чат и посмотрите, как сформулировать следующую проверку. В демо используются тестовые данные и заранее подготовленный ответ, без запроса к модели.'),
       s('Ограничьте первый запрос к агенту', 'Свяжите карточку с проектом и откройте чат. Попросите отделить факты от догадок и предложить одну проверку без изменений. Перед разрешением действия сверьте команду и цель. MayPlane не заменяет платформу развёртывания контейнеров.'),
     ],
   }),

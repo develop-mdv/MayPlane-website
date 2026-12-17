@@ -17,6 +17,7 @@ const tagAttr=(tag,key)=>new RegExp('(?:^|\\s)'+key+'="([^"]*)"','i').exec(tag)?
 const urlSet=new Set(urls);
 const locales=['en','ru','x-default'];
 const checked=new Map();
+const titles=new Map();
 for(const href of urls){
   const u=new URL(href);
   assert(u.origin===origin&&u.pathname.startsWith(base+'/')&&u.pathname.endsWith('/')&&!u.search&&!u.hash,'Noncanonical sitemap URL: '+href);
@@ -34,7 +35,11 @@ for(const href of urls){
   assert.equal(alt['x-default'],alt.en,href+' x-default must point to English');
   assert(html.includes('<html lang="'+locale+'"'),href+' language mismatch');
   assert(!/<meta[^>]*name="(?:robots|googlebot)"[^>]*content="[^"]*noindex/i.test(html),href+' is not indexable');
-  assert(/<title>[^<]+<\/title>/.test(html)&&/<meta name="description" content="[^"]+"/.test(html),href+' needs searchable metadata');
+  const title=/<title>([^<]+)<\/title>/.exec(html)?.[1].trim();
+  assert(title&&/<meta name="description" content="[^"]+"/.test(html),href+' needs searchable metadata');
+  const titleKey=locale+':'+title.toLowerCase();
+  assert(!titles.has(titleKey),href+' shares its search title with '+titles.get(titleKey));
+  titles.set(titleKey,href);
   checked.set(href,alt);
 }
 for(const [href,alt] of checked){
