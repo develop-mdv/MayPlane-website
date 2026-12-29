@@ -1,0 +1,66 @@
+---
+import {asset,link,pick,type Lang} from '../data/site';
+import Icon from './Icon.astro';
+const {lang}=Astro.props as {lang:Lang};
+const t=<T,>(en:T,ru:T)=>pick(lang,en,ru);
+---
+<section class="shell section mcp-scenario" id="mcp-scenario" aria-labelledby="mcp-scenario-title">
+  <p class="eyebrow"><span>MCP</span> {t('FROM CHAT TO PROJECT','ИЗ ЧАТА В ПРОЕКТ')}</p>
+  <h2 id="mcp-scenario-title">{t('From a service check to an approved task','От проверки сервиса до подтверждённой задачи')}</h2>
+  <p class="scenario-intro">{t('Illustrative workflow · fictional machines, service and metrics. No live requests are made here.','Демонстрационный сценарий · вымышленные машины, сервис и показатели. Здесь не выполняются реальные запросы.')}</p>
+  <ol class="scenario-grid">
+    <li>
+      <span class="step-index">01 · {t('AI client','AI-клиент')}</span>
+      <h3>{t('Look before changing anything','Сначала проверьте состояние')}</h3>
+      <blockquote>{t('Show me the servers and Checkout on staging. Do not change anything.','Покажи серверы и статус сервиса Checkout на staging. Ничего не меняй.')}</blockquote>
+      <div class="sample-card"><div class="sample-head"><strong>Atlas · staging</strong><span class="status-on">{t('Online','В сети')}</span></div><div class="sample-head"><strong>Checkout</strong><span class="status-warn">HTTP 503</span></div><dl><div><dt>CPU</dt><dd>35%</dd></div><div><dt>RAM</dt><dd>67%</dd></div><div><dt>{t('Disk','Диск')}</dt><dd>50%</dd></div></dl><span class="sample-link">{t('Open in MayPlane ↗ (example)','Открыть в MayPlane ↗ (пример)')}</span></div>
+      <p>{t('MCP Apps clients can display a card; other compatible clients receive text and structured data, including the service link.','Клиенты с MCP Apps могут показать карточку; остальные совместимые клиенты получают текст и структурированные данные, включая ссылку на сервис.')}</p>
+    </li>
+    <li>
+      <span class="step-index">02 · {t('Owner approval','Подтверждение владельца')}</span>
+      <h3>{t('Delegate a read-only investigation','Поручите разбор без изменений')}</h3>
+      <blockquote>{t('Ask Codex to investigate errors in the Checkout project. Prepare a report without changes.','Поручи Codex изучить причины ошибок в проекте Checkout. Подготовь отчёт без изменений.')}</blockquote>
+      <div class="sample-card approval"><div class="sample-head"><strong>{t('New agent task','Новая задача агенту')}</strong><span class="status-warn">{t('Pending','Ожидает решения')}</span></div><dl><div><dt>{t('Machine','Машина')}</dt><dd>Atlas · staging</dd></div><div><dt>{t('Project','Проект')}</dt><dd>Checkout</dd></div><div><dt>{t('Agent','Агент')}</dt><dd>Codex</dd></div><div><dt>{t('Mode','Режим')}</dt><dd>{t('Read-only','Только чтение')}</dd></div></dl><span class="sample-link">{t('Owner reviews in Approvals','Владелец проверяет в «Подтверждениях»')}</span></div>
+      <p>{t('The owner has selected this machine and Require approval beforehand. The external client cannot approve itself.','Владелец заранее выбрал эту машину и режим «Запрашивать подтверждение». Внешний клиент не может одобрить запрос сам.')}</p>
+    </li>
+    <li>
+      <span class="step-index">03 · {t('Project chat','Чат проекта')}</span>
+      <h3>{t('Follow the agent on your machine','Следите за работой на своей машине')}</h3>
+      <div class="sample-card"><div class="sample-head"><strong>Checkout · Codex</strong><span class="status-on">{t('Approved','Одобрено')}</span></div><p>{t('After approval, the task becomes a regular project chat, with history, steps and the agent’s result.','После одобрения задача становится обычным чатом проекта с историей, шагами и результатом агента.')}</p><p class="sample-link">{t('No changes requested','Изменения не запрошены')}</p></div>
+      <p>{t('Whether the external client can read the reply depends on its chat-reading permissions.','Доступ внешнего клиента к ответу зависит от настроек чтения чатов.')}</p>
+    </li>
+  </ol>
+  <div class="scenario-shots">
+    <figure><img src={asset('media/mcp-cards.png')} alt={t('Sample server and service cards in an MCP Apps browser simulation','Демонстрационные карточки сервера и сервиса в браузерной имитации MCP Apps')} loading="lazy"/><figcaption>{t('Actual browser simulation of MCP Apps cards using sample data (production example).','Браузерная имитация карточек MCP Apps на демоданных (пример production).')}</figcaption></figure>
+    <figure><img src={asset('media/mcp-approval-mobile.png')} alt={t('Mobile Approvals showing a request to register an example project','Мобильные Подтверждения: запрос регистрации демонстрационного проекта')} loading="lazy"/><figcaption>{t('Actual test-screen example: approval to register a project, not the agent task above.','Реальный тестовый экран: подтверждение регистрации проекта, не запуск агента из сценария выше.')}</figcaption></figure>
+    <figure><img src={asset('media/agent-diagnosis.webp')} alt={t('MayPlane Codex project chat in a sample incident','Чат Codex в MayPlane при разборе демонстрационного сбоя')} loading="lazy"/><figcaption>{t('Existing sample project chat: an agent investigates an HTTP 503.','Существующий демонстрационный чат проекта: агент разбирает HTTP 503.')}</figcaption><a class="text-link" href={link(lang,'demo')+'#sandbox'}>{t('Explore the separate demo','Открыть отдельное демо')} <Icon /></a></figure>
+  </div>
+  <a class="button secondary" href={link(lang,'docs/mcp')}>{t('Connect MCP to your panel','Подключить MCP к своей панели')} <Icon /></a>
+</section>
+<style>
+.mcp-scenario h2{font-size:clamp(28px,4vw,47px);line-height:1.12;letter-spacing:-.04em;margin:10px 0}
+.scenario-intro{color:var(--muted);max-width:70ch;margin:0 0 24px}
+.scenario-grid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0}
+.scenario-grid li{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:20px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.step-index{font:12px var(--mono);color:var(--green)}
+.scenario-grid h3{font-size:21px;line-height:1.25;letter-spacing:-.02em}
+.scenario-grid p,.scenario-grid blockquote{color:#bac7bc;font-size:14px;margin:0}
+.scenario-grid blockquote{background:#242d26;border-radius:8px;padding:12px;color:var(--text);border-left:2px solid var(--green)}
+.sample-card{background:#111713;border:1px solid #3b4a40;border-radius:10px;padding:13px;font-size:13px;overflow-wrap:anywhere}
+.sample-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.sample-head+.sample-head{margin-top:12px}
+.status-on,.status-warn{font:11px var(--mono);padding:4px 7px;border-radius:12px;background:#284139;color:var(--green)}
+.status-warn{color:#f5d69c;background:#493b25}
+.sample-card dl{margin:12px 0;display:grid;gap:6px}
+.sample-card dl>div{display:flex;justify-content:space-between;gap:8px}
+.sample-card dt{color:var(--muted)}
+.sample-card dd{margin:0;text-align:right}
+.sample-link{display:block;color:var(--green);font-size:12px;margin-top:8px}
+.approval{border-color:#6b573c}
+.scenario-shots{display:grid;grid-template-columns:1fr 1fr 2fr;gap:20px;margin-block:22px;align-items:start}
+.scenario-shots figure{min-width:0}
+.scenario-shots img{border:1px solid var(--line);border-radius:10px;width:100%;height:auto;max-height:430px;object-fit:contain;background:#151b17}
+.scenario-shots figcaption{font-size:12px;color:var(--muted);margin:7px 0}
+@media(max-width:850px){.scenario-grid{grid-template-columns:1fr}.scenario-shots{grid-template-columns:1fr 1fr}.scenario-shots figure:last-child{grid-column:span 2}}
+@media(max-width:420px){.scenario-grid li{padding:16px}.scenario-shots{gap:10px}}
+</style>
