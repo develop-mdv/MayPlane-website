@@ -8,8 +8,9 @@ import PanelSandbox from '../components/PanelSandbox.astro';
 import Install from '../components/Install.astro';
 import Viewer from '../components/Viewer.astro';
 import Shot from '../components/Shot.astro';
+import McpGuide from '../components/McpGuide.astro';
 import {guides} from '../data/guides';
-import {asset,link,pick,product,demoDoc,latestRelease,languages,type Lang} from '../data/site';
+import {asset,link,pick,product,demoDoc,latestRelease,languages,stable,type Lang} from '../data/site';
 export async function getStaticPaths(){
  const blog=await getCollection('blog');
  return languages.flatMap(lang=>{
@@ -73,7 +74,8 @@ const schema=article?{'@context':'https://schema.org','@type':'Article',headline
 <div class="shell inner">
  <nav class="crumbs" aria-label={t('Breadcrumb','Навигационная цепочка')}><a href={href()}>{t('Home','Главная')}</a> / {article&&<><a href={href('blog')}>{t('Blog','Блог')}</a> / </>}<span>{title}</span></nav>
  <h1>{title}</h1><p class="lede">{description}</p>
- {docs&&<Install {lang}/>}
+ {docs&&<><Install {lang}/><p class="actions"><a class="button secondary" href={href('docs/mcp')}>{t('Connect MCP','Подключить MCP')} <Icon /></a></p></>}
+ {slug==='docs/mcp'&&<McpGuide {lang}/>}
  {changelog&&<p class="actions"><a class="button primary" href={latestRelease?.url??product+'/releases'}>{latestRelease ? t('Latest published: ','Последний релиз: ')+latestRelease.tag : t('GitHub Releases','Релизы на GitHub')} <Icon /></a>{latestRelease && <span class="meta">{longDate(new Date(latestRelease.date))}</span>}</p>}
  {demo&&<>
   <PanelSandbox {lang}/>
@@ -94,10 +96,13 @@ const schema=article?{'@context':'https://schema.org','@type':'Article',headline
  {media && <figure class="prose"><Shot file={media[0]} width={slug==='features'?1600:1440} height={media[1]} alt={t(media[2],media[3])}/><figcaption class="meta">{t('Real MayPlane interface · sample data','Реальный интерфейс MayPlane · демоданные')}</figcaption></figure>}
  {guide&&<>
   <div class="prose">
-   {guide.sections.map(x=><section><h2>{x.title}</h2><p>{x.body}</p>{x.code&&<Code code={x.code} ru={lang==='ru'}/>}</section>)}
+   {guide.sections.map(x=><section id={x.title.startsWith('v0.3.0')?'v030':undefined}><h2>{x.title}</h2><p>{x.body}</p>{x.code&&<Code code={x.code} ru={lang==='ru'}/>}</section>)}
+   {changelog&&<p><a href={product+'/releases/tag/v0.3.0'}>{t('Published v0.3.0 release notes','Опубликованные заметки к v0.3.0')}</a> · <a href={product+'/compare/v0.2.2...v0.3.0'}>{t('Full changes since v0.2.2','Все изменения со времени v0.2.2')}</a></p>}
+   {docs&&<p><a href={product+'/blob/v0.3.0/docs/'+t('self-hosting.md','self-hosting.ru.md')}>{t('Separate guide for Git installations and upgrades','Отдельная инструкция для установки из Git и обновления')}</a></p>}
+   {slug==='integrations'&&<p><a href={href('docs/mcp')}>{t('Connect an external MCP client','Подключить внешний MCP-клиент')}</a></p>}
   </div>
   {guideLinks.length>0&&<div class="card-list">{guideLinks.map(g=><a href={href(g.slug)}><h3>{g[lang].title}</h3><p>{g[lang].description}</p></a>)}</div>}
-  <p class="actions" style="margin-top:24px">{slug==='use-cases/docker-management'&&<a class="button secondary" href={href('demo')+'#sandbox'}>{t('Try the 503 demo','Попробовать демо с HTTP 503')} <Icon /></a>}<a class="button primary" href={href('docs')+'#install'} data-umami-event="get_started_click">{t('Get started','Начать')} <Icon /></a><a class="text-link" href={changelog?product+'/releases':product+(docs?'/tree/v0.2.0/docs':'/tree/main/docs')} data-umami-event="docs_click">{changelog?t('All releases','Все релизы'):t('Upstream documentation','Документация проекта')} <Icon /></a></p>
+  <p class="actions" style="margin-top:24px">{slug==='use-cases/docker-management'&&<a class="button secondary" href={href('demo')+'#sandbox'}>{t('Try the 503 demo','Попробовать демо с HTTP 503')} <Icon /></a>}<a class="button primary" href={href('docs')+'#install'} data-umami-event="get_started_click">{t('Get started','Начать')} <Icon /></a><a class="text-link" href={changelog?product+'/releases':product+(docs?'/tree/'+stable+'/docs':'/tree/main/docs')} data-umami-event="docs_click">{changelog?t('All releases','Все релизы'):t('Upstream documentation','Документация проекта')} <Icon /></a></p>
  </>}
  {blog&&<div class="card-list">{sorted.map(a=><a href={href(slugOf(a))}><div class="meta">{a.data.category} · {longDate(a.data.date)}</div><h3>{a.data.title}</h3><p>{a.data.description}</p></a>)}</div>}
  {article && Article && <article>

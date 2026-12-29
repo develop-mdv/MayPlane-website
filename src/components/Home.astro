@@ -4,12 +4,13 @@ import Shell from '../layouts/Shell.astro';
 import Viewer from './Viewer.astro';
 import Shot from './Shot.astro';
 import Install from './Install.astro';
+import McpScenario from './McpScenario.astro';
 import {asset,link,pick,product,main,discussion,latestRelease,type Lang} from '../data/site';
 const {lang}=Astro.props as {lang:Lang};
 const t=<T,>(en:T,ru:T)=>pick(lang,en,ru);
 const href=(slug='')=>link(lang,slug);
-const title=t('MayPlane: Self-hosted web UI for AI coding agents','MayPlane: панель для ИИ-агентов и мониторинга VPS');
-const description=t('Run Codex, Claude Code and OpenCode on your own machines. Work on projects, monitor services, and investigate issues in one open-source workspace.','Запускай Codex, Claude Code и OpenCode в браузере на своих машинах. Следи за серверами, смотри Docker-логи и разбирай сбои. Открытый исходный код.');
+const title=t('MayPlane: MCP for AI agents and self-hosted server monitoring','MayPlane: MCP для ИИ-агентов и мониторинга VPS');
+const description=t('Connect ChatGPT or a compatible MCP client to your own MayPlane panel. Monitor services, delegate to Codex, Claude Code or OpenCode, and approve actions. Free optional Relay.','Подключите ChatGPT или совместимый MCP-клиент к своей панели MayPlane. Проверяйте сервисы, поручайте задачи Codex, Claude Code или OpenCode и подтверждайте действия. Бесплатный опциональный Relay.');
 const tabs=[
  {label:t('Workspace','Пространство'),file:'workspace-overview',width:1600,height:846,text:t('Projects, agent sessions and your infrastructure in the MayPlane workspace.','Проекты, сессии агентов и инфраструктура в одном пространстве.')},
  {label:t('AI agents','AI-агенты'),file:'workspace-agent-chat',text:t('Talk to an agent with the project and files in view.','Общайся с агентом и держи файлы проекта под рукой.')},
@@ -34,7 +35,7 @@ const faq=[
  [t('Can I connect a VPS or home computer?','Можно подключить VPS или домашний компьютер?'),t('Yes. The panel installer targets Ubuntu/Debian with systemd. Connect remote machines via SSH or the outbound connector for Windows, macOS or Linux.','Да. Установщик самой панели предназначен для Ubuntu/Debian с systemd. Другие машины подключаются через SSH или исходящий коннектор для Windows, macOS или Linux.')],
  [t('Can I use it from my phone?','Можно пользоваться с телефона?'),t('Yes. Open your securely reachable panel in a mobile web browser. There is no separate native mobile app.','Да. Открой свою панель в браузере телефона через защищённое подключение. Отдельного мобильного приложения нет.')],
  [t('Does it support local models?','Поддерживаются локальные модели?'),t('Use a compatible local endpoint via the agent’s own configuration, where the agent supports it. MayPlane does not host models.','Можно настроить совместимый локальный адрес в самом агенте, если он это поддерживает. MayPlane не размещает модели.')],
- [t('Where is my data stored?','Где хранятся данные?'),t('The panel stores its state on your host; project files live on their machines. External AI providers may receive the context needed for requests.','Данные панели хранятся на твоём хосте, файлы проектов остаются на их машинах. Контекст запросов может передаваться внешнему AI-провайдеру.')],
+ [t('Where is my data stored?','Где хранятся данные?'),t('The panel stores its state on your host. External AI clients and model providers receive the context you permit. Optional Relay terminates TLS and its operator can see MCP traffic and OAuth tokens. See the MCP guide for alternatives.','Данные панели хранятся на вашем хосте. Внешний клиент и провайдер моделей получают разрешённый контекст. Опциональный Relay завершает TLS; оператор может видеть трафик MCP и токены OAuth. Альтернативы описаны в инструкции MCP.')],
  [t('How do I install and update it?','Как установить и обновить?'),t('On an Ubuntu or Debian VPS, start with the one-command installer. It installs the latest stable release. The new updater follows your saved version selection; legacy installs without one still follow main.','На VPS с Ubuntu или Debian начни с установки одной командой. Она ставит последний стабильный релиз. Новый установщик при обновлении сохраняет ранее выбранный канал или тег. Старые установки без сохранённого выбора продолжают обновляться из main.')],
  [t('How can I contribute?','Как помочь проекту?'),t('Open an issue for a bug, share a workflow in Discussions, or read the contributing guide before sending a pull request.','Опиши ошибку в Issues, поделись своим сценарием в Discussions или прочитай правила участия перед отправкой pull request.')]
 ];
@@ -43,14 +44,16 @@ const faq=[
 <section class="hero">
   <div class="hero-grid" aria-hidden="true"></div>
   <div class="shell hero-body">
-    <a class="hero-pill" href={latestRelease?.url ?? product+'/releases/latest'}><span class="live-dot"></span>{t('Open source · Self-hosted','Открытый код · На своём сервере')} {latestRelease && <b>{latestRelease.tag}</b>}<span aria-hidden="true"><Icon /></span></a>
-    <h1><span>{t('Your agents.','Твои агенты.')}</span>{' '}<span>{t('Your machines.','Твои машины.')}</span><br/><em>{t('One control plane.','Одна панель.')}</em></h1>
-    <p>{t('Build with AI agents, monitor your servers, and investigate failing services from one workspace you host yourself.','Запускай Codex, Claude Code и OpenCode через браузер. Следи за серверами и разбирай сбои по логам Docker в одной панели на своём сервере.')}</p>
-    <div class="actions centered"><a class="button primary" href={href('docs')+'#install'} data-umami-event="get_started_click">{t('Get started','Начать')} <span aria-hidden="true"><Icon /></span></a><a class="button secondary" href={product} data-umami-event="github_click">GitHub <span aria-hidden="true"><Icon /></span></a><a class="quiet-action" href={href('demo')+'#sandbox'}>{t('Try the demo','Попробовать демо')} <span aria-hidden="true"><Icon name="play" /></span></a></div>
+    <a class="hero-pill" href={latestRelease.url}><span class="live-dot"></span>MayPlane {latestRelease.tag} · {t('MCP & free MayPlane Relay','MCP и бесплатный MayPlane Relay')}<span aria-hidden="true"><Icon /></span></a>
+    <h1><span>{t('Check your servers and','Проверьте серверы и')}</span>{' '}<em>{t('delegate to an agent from chat.','поручите работу агенту прямо из чата.')}</em></h1>
+    <p>{t('Connect ChatGPT or another compatible MCP client to your own panel. Ask how a service is doing, inspect its metrics and delegate an investigation. You select accessible machines and approve actions in MayPlane. The agent works in a project chat with visible steps and a reply.','Подключите ChatGPT или другой совместимый MCP-клиент к своей панели. Спросите, как работает сервис, посмотрите его показатели и поручите агенту разобраться в проблеме. Вы выбираете доступные машины и подтверждаете действия в MayPlane. Агент работает в чате проекта, где видны его шаги и ответ.')}</p>
+    <div class="actions centered"><a class="button primary" href={href('docs')+'#install'} data-umami-event="get_started_click">{t('Install MayPlane','Установить MayPlane')} <Icon /></a><a class="button secondary" href={href('docs/mcp')}>{t('Connect MCP','Подключить MCP')} <Icon /></a><a class="quiet-action" href={href('changelog')+'#v030'}>{t('What changed in v0.3.0','Что изменилось в v0.3.0')} <Icon /></a></div>
+    <div class="actions centered"><a class="quiet-action" href={href('demo')+'#sandbox'}>{t('Try the demo','Попробовать демо')} <Icon name="play" /></a></div>
     <div class="agents"><span>{t('WORKS WITH','ПОДДЕРЖКА')}</span><a href={href('integrations/codex')}><img src={asset('agents/codex.svg')} alt="" width="14" height="14" />Codex</a><a href={href('integrations/claude-code')}><img src={asset('agents/claude.svg')} alt="" width="14" height="14" />Claude Code</a><a href={href('integrations/opencode')}><img src={asset('agents/opencode.svg')} alt="" width="14" height="14" />OpenCode</a></div>
     <Viewer id="workspace" frames={tabs} hero label={t('MayPlane workspace','Рабочее пространство MayPlane')} note={t('CURRENT UI · SAMPLE DATA','ТЕКУЩИЙ ИНТЕРФЕЙС · ДЕМОДАННЫЕ')}/>
   </div>
 </section>
+<McpScenario {lang}/>
 <section class="shell section problem">
  <div data-reveal><p class="eyebrow"><span>01</span> {t('THE WORKSPACE','РАБОЧЕЕ ПРОСТРАНСТВО')}</p><h2>{t('Less switching. More context.','Меньше переключений. Больше контекста.')}</h2></div>
  <p>{t('A chat on your laptop. An SSH session on a VPS. Service logs in another tab. MayPlane gives them a shared workspace without asking you to replace your editor or monitoring stack.','Чат на ноутбуке, SSH на VPS, логи в другой вкладке. MayPlane собирает их вместе, не заставляя тебя менять редактор или систему мониторинга.')}</p>

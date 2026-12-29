@@ -13,6 +13,7 @@ playwright-report/
 public/media/*.mp4
 public/media/*.vtt
 public/media/*.webp
+public/media/mcp-*.png
 !public/media/workspace-overview-760.webp
 public/media/*.part
 

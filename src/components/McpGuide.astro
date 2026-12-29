@@ -1,0 +1,55 @@
+---
+import {asset,link,pick,product,type Lang} from '../data/site';
+const {lang}=Astro.props as {lang:Lang};
+const t=<T,>(en:T,ru:T)=>pick(lang,en,ru);
+const releaseDoc=product+'/blob/v0.3.0/docs/';
+---
+<div class="prose mcp-guide">
+<section>
+<h2>{t('Choose the connection','Выберите способ подключения')}</h2>
+<div class="connection-options">
+<div><h3>{t('Direct · HTTPS','Напрямую · HTTPS')}</h3><p>{t('If the client can reach your panel over HTTPS, open Settings → MCP and copy your own panel’s direct URL. A client on the same machine can also use its local connection (or stdio if supported).','Если клиент видит вашу панель по HTTPS, откройте «Настройки → MCP» и скопируйте прямой адрес своей панели. Клиент на том же компьютере может работать локально (или через stdio при поддержке).')}</p><code>https://panel.example.com/mcp</code></div>
+<div><h3>{t('Free MayPlane Relay · behind NAT','Бесплатный MayPlane Relay · за NAT')}</h3><p>{t('For a home installation or closed network, the panel opens an outbound connection itself. No inbound port, public IP, domain or MayPlane cloud registration is needed. The tunnel is off by default; rate and capacity limits apply.','Для домашней установки или закрытой сети панель сама открывает исходящее соединение. Входящие порты, публичный IP, домен и регистрация в облаке MayPlane не нужны. Туннель выключен по умолчанию; действуют ограничения нагрузки и ёмкости.')}</p><code>https://relay.pages.mayplane.com/&lt;id&gt;/mcp</code><p class="meta">{t('Example format only. Every installation has its own URL.','Только пример формата. У каждой установки собственный URL.')}</p></div>
+</div>
+<aside class="privacy-notice"><strong>{t('Who can see your data?','Кто может увидеть мои данные?')}</strong><p>{t('TLS protects both connections but terminates at the Relay server. The operator can technically see OAuth tokens, MCP requests and responses. There is no end-to-end encryption between client and panel. The client and model provider receive the data you permit. For sensitive data, choose a direct connection or your own Relay.','TLS защищает оба соединения, но завершается на сервере Relay. Оператор технически может видеть токены OAuth, запросы и ответы MCP. Сквозного шифрования между клиентом и панелью нет. Клиент и провайдер модели получают данные, которые владелец разрешил передать. Для чувствительных данных выберите прямое подключение или собственный Relay.')}</p><a href={releaseDoc+'mcp-tunnel.md'}>{t('Relay setup, limits and private Relay','Настройка, ограничения и собственный Relay')}</a></aside>
+</section>
+<section>
+<h2>{t('Connect in four steps','Подключите за четыре шага')}</h2>
+<ol>
+<li>{t('For Relay, go to Settings → MCP → MayPlane Relay, select Enable tunnel, read the data-transfer notice and confirm. Copy the individual URL once connected. Direct users copy their own direct address instead.','Для Relay откройте «Настройки → MCP → MayPlane Relay», нажмите «Включить туннель», ознакомьтесь с условиями передачи данных и подтвердите включение. После соединения скопируйте индивидуальный URL. Для прямого доступа скопируйте адрес своей панели.')}</li>
+<li>{t('In the compatible AI client, add an MCP server with Streamable HTTP and OAuth using dynamic public client registration (DCR) and PKCE S256. Built-in Relay requires OAuth. Do not copy your panel password, permanent connection token or SSH key into chat. Custom MCP availability in ChatGPT depends on account and workspace settings.','В совместимом AI-клиенте добавьте MCP-сервер с транспортом Streamable HTTP и OAuth с динамической регистрацией публичного клиента (DCR) и PKCE S256. Для встроенного Relay нужен OAuth. Не копируйте пароль панели, постоянный токен или SSH-ключ в чат. Доступность пользовательских MCP-серверов в ChatGPT зависит от настроек аккаунта и рабочего пространства.')}</li>
+<li>{t('Before logging in through Relay, check your panel address and click Continue to panel only if you recognize it. Enter your password only on your own panel. The browser must be able to reach it. Review the return URL in the panel, select permissions and an expiry. Start with one machine and Read-only.','Перед входом через Relay сверьте адрес своей панели и нажмите Continue to panel, только если узнаёте его. Вводите пароль только в своей панели. Браузер должен иметь к ней доступ. В панели проверьте адрес возврата, выберите разрешения и срок. Для начала достаточно одной машины и режима «Только чтение».')}</li>
+<li>{t('Ask: “Show the available servers and service status. Do not change anything.” Verify that only the chosen machines appear. To delegate an agent task, select Require approval and review each request in Approvals.','Спросите: «Покажи доступные серверы и статусы сервисов. Ничего не меняй». Проверьте, что видны только выбранные машины. Чтобы поручить задачу агенту, выберите «Запрашивать подтверждение» и проверьте запрос в «Подтверждениях».')}</li>
+</ol>
+<div class="setup-shots">
+<figure><img src={asset('media/mcp-settings.png')} alt={t('MCP settings with direct local URL and disabled free Relay','Настройки MCP: прямой локальный адрес и выключенный бесплатный Relay')} loading="lazy"/><figcaption>{t('MCP settings on the release test stand; direct URL and Enable tunnel.','Настройки MCP на тестовом стенде релиза: прямой адрес и включение туннеля.')}</figcaption></figure>
+<figure><img src={asset('media/mcp-relay-consent-mobile.png')} alt={t('Relay consent and data transfer warning on mobile','Согласие на Relay и предупреждение о передаче данных на телефоне')} loading="lazy"/><figcaption>{t('Mobile: confirmation before enabling Relay, with its privacy notice.','Телефон: подтверждение включения Relay с предупреждением о конфиденциальности.')}</figcaption></figure>
+</div>
+<p><a href="https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt">{t('Add a custom MCP server in ChatGPT','Добавление пользовательского MCP-сервера в ChatGPT')}</a> · <a href={releaseDoc+'mcp-oauth.md'}>{t('OAuth sign-in','Вход через OAuth')}</a></p>
+</section>
+<section>
+<h2>{t('Permissions and approvals','Права и подтверждения')}</h2>
+<p>{t('Select machines, expiry and separate rules for logs, chats, projects, services, commands and agent tasks. New machines are not automatically included. The owner can revoke a connection. Direct SSH commands and delegated tasks require explicit approval when enabled. Configured Codex, Claude Code and OpenCode agents run in the chosen machine’s project chat. External and native requests share the Approvals section.','Выбирайте машины, срок и отдельные правила для логов, чатов, проектов, сервисов, команд и задач. Новые машины не добавляются автоматически. Владелец может отозвать подключение. Прямые SSH-команды и делегирование требуют явного подтверждения, если эти операции разрешены. Настроенные Codex, Claude Code и OpenCode работают в чате проекта на выбранной машине. Запросы внешних клиентов и нативных агентов собраны в разделе «Подтверждения».')}</p>
+<p>{t('The Relay forwards only MCP and OAuth, not the panel interface. Owner sign-in and approvals use the normal panel access. Service cards may be created or edited from chat; private service pages on SSH hosts require a separately configured HTTPS zone.','Через Relay проходят только MCP и OAuth, не интерфейс панели. Вход владельца и подтверждения используют обычный доступ к панели. Карточки сервиса можно создавать и редактировать из чата; приватные страницы сервисов на SSH-машинах требуют отдельной HTTPS-зоны.')}</p>
+<p><a href={releaseDoc+'mcp.md'}>{t('MCP tools and permissions','Инструменты MCP и права')}</a> · <a href={releaseDoc+t('services.md','services.ru.md')}>{t('Service cards and pages','Карточки и страницы сервисов')}</a></p>
+</section>
+<section>
+<h2>{t('Restart or disconnect','Перезапуск и отключение')}</h2>
+<p>{t('The built-in Relay URL survives panel restarts and temporary network interruptions. Manually disabling the built-in Relay retires the URL and revokes its associated OAuth grants. Enabling again creates a new URL; connect the client again. Direct connections are unchanged unless separately revoked. Disabling the tunnel does not undo actions already performed.','Адрес встроенного Relay сохраняется после перезапуска панели и временного разрыва связи. При ручном отключении прежний URL перестаёт работать, его разрешения OAuth отзываются. При повторном включении будет новый адрес; подключите клиент заново. Прямые подключения сохраняются, пока их отдельно не отозвать. Отключение туннеля не отменяет выполненных действий.')}</p>
+<p><a href={link(lang,'docs')+'#install'}>{t('Installation and upgrade','Установка и обновление')}</a></p>
+</section>
+</div>
+<style>
+.mcp-guide{max-width:1000px}
+.connection-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.connection-options>div{background:var(--surface);border:1px solid var(--line);padding:16px;border-radius:10px;overflow-wrap:anywhere}
+.connection-options h3{margin:0 0 8px}
+.connection-options code{font:13px var(--mono);color:var(--green2);overflow-wrap:anywhere}
+.privacy-notice{margin:14px 0;padding:16px 18px;border:1px solid #6b573c;border-radius:10px;background:#252017}
+.privacy-notice strong{color:#f5d69c}
+.setup-shots{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px;align-items:start}
+.setup-shots img{width:100%;height:auto;margin:8px 0}
+.setup-shots figcaption{font-size:12px;color:var(--muted)}
+.mcp-guide ol{padding-left:22px}
+@media(max-width:760px){.connection-options,.setup-shots{grid-template-columns:1fr}.setup-shots figure:last-child{max-width:320px;margin:auto}}
+</style>

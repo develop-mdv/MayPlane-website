@@ -78,5 +78,25 @@
     "file": "workspace-service-dashboard.webp",
     "url": "https://raw.githubusercontent.com/develop-mdv/MayPlane/afe479d0147aec2c4deb452f8ccfd29f86a38f40/docs/media/workspace-service-dashboard.webp",
     "sha256": "bd681b91fc118a18929a966fc38a7fde095e96226951691773984e7b220646c7"
+  },
+  {
+    "file": "mcp-settings.png",
+    "url": "https://raw.githubusercontent.com/develop-mdv/MayPlane/v0.3.0/docs/media/mcp-settings.png",
+    "sha256": "37ab7b2920a694ec65a2d819524752cd4c58f2b44dc2eeb3fba518c8d4d9afad"
+  },
+  {
+    "file": "mcp-relay-consent-mobile.png",
+    "url": "https://raw.githubusercontent.com/develop-mdv/MayPlane/v0.3.0/docs/media/mcp-relay-consent-mobile.png",
+    "sha256": "7a9f36cb627e1b32b7801062c97a7a2c0ca61fea85c398be3033487cc4441983"
+  },
+  {
+    "file": "mcp-approval-mobile.png",
+    "url": "https://raw.githubusercontent.com/develop-mdv/MayPlane/v0.3.0/docs/media/mcp-approval-mobile.png",
+    "sha256": "fe113c58bdc47df46e5ac359ef43eeeaf6541dfda9af14d0f79429db922268bf"
+  },
+  {
+    "file": "mcp-cards.png",
+    "url": "https://raw.githubusercontent.com/develop-mdv/MayPlane/v0.3.0/docs/media/mcp-cards.png",
+    "sha256": "7e053b21ef592bfc6c48b5bcca1008f86e9b2fae06e488de28f74bed80c2cfa9"
   }
 ]
