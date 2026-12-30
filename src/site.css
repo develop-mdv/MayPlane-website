@@ -202,3 +202,30 @@ summary{cursor:pointer;font-weight:780}
 .sandbox-stage iframe{border:0;display:block;width:100%;height:min(78vh,810px);min-height:570px;background:var(--surface)}
 .sandbox-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;color:var(--muted);font-size:13px}
 @media(max-width:600px){.sandbox-stage iframe{height:76dvh;min-height:550px}.sandbox-tools{align-items:flex-start}}
+
+/* Product-first homepage: use cases remain visible before technical details. */
+.hero .hero-kicker{display:inline-flex;align-items:center;gap:8px;font:500 12px/1.5 var(--mono);color:var(--green);background:#1b2b21;border:1px solid #3c5746;border-radius:30px;padding:6px 12px}
+.hero .product-headline{max-width:1100px;font-size:clamp(38px,4.55vw,64px);margin:18px auto 14px;letter-spacing:-.061em;line-height:1.04}
+.product-headline em{display:block}
+.hero-body>p:not(.hero-setup){max-width:730px;margin-bottom:19px}
+.hero-body>.hero-setup{font-size:12px;color:#aab8ad;margin:12px auto 0;max-width:660px}
+.use-case-first{margin-top:30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;text-align:left}
+.use-case-card{display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:17px 18px 13px;border:1px solid #35443a;background:linear-gradient(135deg,#1d2820,#171d19);border-radius:13px;min-width:0}
+.use-case-top{display:flex;align-items:center;gap:9px;color:var(--green)}
+.use-case-symbol{display:grid;place-items:center;width:35px;height:35px;border-radius:8px;background:#283f31;color:var(--green2);flex:none}
+.use-case-symbol svg{width:21px;height:21px}
+.use-case-label{font:500 10px/1.4 var(--mono);letter-spacing:.03em}
+.use-case-card h2{font-size:clamp(18px,2vw,24px);letter-spacing:-.035em;line-height:1.18}
+.use-case-card p{color:#bac7bc;font-size:14px;line-height:1.5}
+.use-case-card .text-link{font-size:13px;margin-top:auto;padding-block:6px}
+.product-proof{padding-bottom:10px}
+.product-proof .section-heading{margin-bottom:10px}
+.product-proof .section-heading>p:not(.eyebrow){color:var(--muted)}
+.product-proof .agents{justify-content:flex-start}
+.release-note{border:1px solid #34463a;background:#17201b;display:grid;gap:12px;justify-items:start;padding:22px;border-radius:12px;margin-top:45px}
+.release-note h2{font-size:clamp(23px,3vw,34px);letter-spacing:-.04em}
+.release-note p{color:var(--muted);font-size:15px;margin-top:5px}
+@media(min-width:761px){.hero-body{padding-top:38px}}
+@media(max-width:760px){.hero .product-headline{font-size:clamp(35px,8.35vw,62px);margin-top:17px}.hero-body>p:not(.hero-setup){max-width:46ch}.use-case-first{grid-template-columns:1fr;gap:8px;margin-top:24px}.use-case-card{padding:13px 15px 10px;gap:6px}.use-case-card h2{font-size:20px}.use-case-symbol{width:30px;height:30px}.use-case-symbol svg{width:18px;height:18px}.use-case-card p{font-size:14px}.product-proof .agents{justify-content:flex-start}}
+/* Keep the immediate product presentation in the real layout for anchor links. */
+main:has(>.hero)> .presentation{content-visibility:visible;contain-intrinsic-size:none}
