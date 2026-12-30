@@ -229,3 +229,10 @@ summary{cursor:pointer;font-weight:780}
 @media(max-width:760px){.hero .product-headline{font-size:clamp(35px,8.35vw,62px);margin-top:17px}.hero-body>p:not(.hero-setup){max-width:46ch}.use-case-first{grid-template-columns:1fr;gap:8px;margin-top:24px}.use-case-card{padding:13px 15px 10px;gap:6px}.use-case-card h2{font-size:20px}.use-case-symbol{width:30px;height:30px}.use-case-symbol svg{width:18px;height:18px}.use-case-card p{font-size:14px}.product-proof .agents{justify-content:flex-start}}
 /* Keep the immediate product presentation in the real layout for anchor links. */
 main:has(>.hero)> .presentation{content-visibility:visible;contain-intrinsic-size:none}
+
+/* MCP is a first-screen integration, not the entire product. */
+.hero-badges{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}
+.hero-mcp-badge{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:32px;padding:5px 11px;background:#213a2b;color:#d4f4e0;border:1px solid #57876c;border-radius:30px;font:500 12px/1.5 var(--mono);max-width:100%}
+.hero-mcp-badge strong{font-weight:650;color:var(--green2)}
+.hero-mcp-badge:hover{background:#2c4a37;border-color:var(--green2)}
+.hero-mcp-badge:focus-visible{outline-offset:3px}

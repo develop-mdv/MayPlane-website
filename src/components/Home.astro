@@ -10,12 +10,12 @@ import {asset,link,pick,product,main,discussion,latestRelease,type Lang} from '.
 const {lang}=Astro.props as {lang:Lang};
 const t=<T,>(en:T,ru:T)=>pick(lang,en,ru);
 const href=(slug='')=>link(lang,slug);
-const title=t('MayPlane — AI coding agents, projects and VPS monitoring in one panel','MayPlane — панель для ИИ-агентов, проектов и мониторинга VPS');
-const description=t('A free, open-source, self-hosted workspace for Codex, Claude Code and OpenCode. Manage your projects, monitor VPS and Docker services, and delegate work from ChatGPT via MCP.','Бесплатная self-hosted панель с открытым кодом для Codex, Claude Code и OpenCode. Управляйте проектами, следите за VPS и Docker-сервисами, поручайте задачи из ChatGPT через MCP.');
+const title=t('MayPlane — AI coding agents, MCP and VPS monitoring in one panel','MayPlane — ИИ-агенты, MCP и мониторинг VPS в одной панели');
+const description=t('A free, open-source, self-hosted workspace for Codex, Claude Code and OpenCode. Manage your projects, monitor VPS and Docker services, and delegate work from ChatGPT and compatible MCP clients.','Бесплатная self-hosted панель с открытым кодом для Codex, Claude Code и OpenCode. Управляйте проектами, следите за VPS и Docker-сервисами, поручайте задачи из ChatGPT и других совместимых MCP-клиентов.');
 const useCases=[
  {number:'01',kind:t('BUILD WITH AI','РАЗРАБОТКА С ИИ'),title:t('Building a project with AI?','Разрабатываете проект с ИИ?'),body:t('Run Codex, Claude Code or OpenCode on your machine. Follow tasks, review changes and approve actions, even from your phone.','Запускайте Codex, Claude Code или OpenCode на нужной машине. Следите за задачами и подтверждайте действия даже с телефона.'),target:'#agents',label:t('See how it works','Как это работает'),icon:'code'},
  {number:'02',kind:t('KEEP IT RUNNING','РАБОТА СЕРВИСОВ'),title:t('Already launched your app?','Выложили проект в интернет?'),body:t('See whether your service is online, check resource usage, read logs and ask an agent to investigate errors.','Смотрите, работает ли сервис, сколько ресурсов потребляет, читайте логи и поручайте агенту разобраться в ошибках.'),target:'#workflow',label:t('Explore an incident','Посмотреть разбор сбоя'),icon:'status'},
- {number:'03',kind:t('WORK FROM CHAT','УПРАВЛЕНИЕ ИЗ ЧАТА'),title:t('Want to work from ChatGPT?','Хотите управлять из ChatGPT?'),body:t('Connect MayPlane through MCP, choose which servers it can access and delegate tasks directly from your chat. You stay in control of approvals.','Подключите MayPlane через MCP, выберите доступные серверы и поручайте задачи прямо из чата. Подтверждения остаются за вами.'),target:'#mcp-scenario',label:t('See the MCP scenario','Посмотреть сценарий MCP'),icon:'chat'}
+ {number:'03',kind:t('MCP · WORK FROM CHAT','MCP · УПРАВЛЕНИЕ ИЗ ЧАТА'),title:t('Want to work from ChatGPT?','Хотите управлять из ChatGPT?'),body:t('Connect ChatGPT or another compatible MCP client to MayPlane. Check service status, read permitted logs and delegate tasks on selected servers. Approvals stay with you.','Подключите ChatGPT или другой совместимый MCP-клиент. Проверяйте сервисы, читайте разрешённые логи и поручайте задачи на выбранных серверах. Подтверждения остаются за вами.'),target:'#mcp-scenario',label:t('See the MCP scenario','Посмотреть сценарий MCP'),icon:'chat'}
 ];
 const tabs=[
  {label:t('Workspace','Пространство'),file:'workspace-overview',width:1600,height:846,text:t('Projects, agent sessions and your infrastructure in the MayPlane workspace.','Проекты, сессии агентов и инфраструктура в одном пространстве.')},
@@ -35,6 +35,7 @@ const features=[
 ];
 const faq=[
  [t('What is MayPlane?','Что такое MayPlane?'),t('An open-source workspace for operating your own AI agents, projects, machines and running services from one web interface.','Открытая веб-панель для работы со своими AI-агентами, проектами, машинами и запущенными сервисами.')],
+ [t('What can I do with MCP?','Что даёт подключение через MCP?'),t('Connect ChatGPT or a compatible Model Context Protocol client to your own MayPlane panel. Read service status, metrics and permitted logs, and delegate work to configured agents within your selected permissions. The optional free Relay helps connect a local installation behind NAT.','MCP (Model Context Protocol) позволяет подключить ChatGPT или другой совместимый AI-клиент к своей панели: проверять сервисы и метрики, читать разрешённые логи и поручать задачи настроенным агентам в рамках выданных прав. Бесплатный опциональный Relay помогает подключить локальную установку за NAT.')],
  [t('Is it free?','Это бесплатно?'),t('Yes. MayPlane is MIT-licensed. Hosting and any third-party model usage are separate.','Да. MayPlane распространяется под MIT. Хостинг и обращение к сторонним моделям оплачиваются отдельно, если их поставщики взимают плату.')],
  [t('Which agents can I use?','Какие агенты поддерживаются?'),t('Codex, Claude Code and OpenCode. Configure the relevant agent and its account or API credentials on the machine where it runs.','Codex, Claude Code и OpenCode. Настрой агента и его аккаунт или ключ на той машине, где он запускается.')],
  [t('Do I need a subscription or API key?','Нужна подписка или API-ключ?'),t('Not for MayPlane. It uses the subscriptions, API keys or model endpoints configured in your chosen agent.','Для MayPlane нет. Подписка, API-ключ или адрес модели зависят от настроек выбранного агента.')],
@@ -50,9 +51,12 @@ const faq=[
 <section class="hero">
   <div class="hero-grid" aria-hidden="true"></div>
   <div class="shell hero-body">
-    <div class="hero-kicker"><span class="live-dot"></span>{t('Free · Open source · Self-hosted','Бесплатно · Открытый код · На своём сервере')}</div>
+    <div class="hero-badges">
+      <div class="hero-kicker"><span class="live-dot"></span>{t('Free · Open source · Self-hosted','Бесплатно · Открытый код · На своём сервере')}</div>
+      <a class="hero-mcp-badge" href={href('docs/mcp')} aria-label={t('Connect via MCP with optional free MayPlane Relay','Подключение через MCP и бесплатный опциональный Relay')}><strong>MCP</strong><span>·</span>{t('Free optional Relay','Бесплатный Relay')} <Icon /></a>
+    </div>
     <h1 class="product-headline"><span>{t('Your AI agents, projects and servers.','Ваши AI-агенты, проекты и серверы.')}</span>{' '}<em>{t('One panel.','В одной панели.')}</em></h1>
-    <p>{t('Work on code with AI, monitor services and investigate errors without switching between chats and SSH. From your computer, phone or ChatGPT.','Разрабатывайте с ИИ, следите за сервисами и разбирайтесь со сбоями без переключений между чатами и SSH. С компьютера, телефона или из ChatGPT.')}</p>
+    <p>{t('Work on code with AI, monitor services and investigate errors without switching between chats and SSH. From your computer, phone or a compatible AI chat via MCP.','Разрабатывайте с ИИ, следите за сервисами и разбирайтесь со сбоями без переключений между чатами и SSH. С компьютера, телефона или из ChatGPT через MCP.')}</p>
     <div class="actions centered"><a class="button primary" href={href('docs')+'#install'} data-umami-event="get_started_click">{t('Install for free','Установить бесплатно')} <Icon /></a><a class="button secondary" href={href('demo')+'#sandbox'}>{t('Try the demo','Попробовать демо')} <Icon name="play" /></a></div>
     <p class="hero-setup">{t('Panel on Ubuntu/Debian · Access in your browser · No MayPlane subscription','Панель на Ubuntu/Debian · Доступ в браузере · Без подписки MayPlane')}</p>
     <section class="use-case-first" aria-label={t('Three ways to use MayPlane','Три сценария использования MayPlane')}>
@@ -71,6 +75,7 @@ const faq=[
     <div class="agents"><span>{t('WORKS WITH','ПОДДЕРЖКА')}</span><a href={href('integrations/codex')}><img src={asset('agents/codex.svg')} alt="" width="14" height="14" />Codex</a><a href={href('integrations/claude-code')}><img src={asset('agents/claude.svg')} alt="" width="14" height="14" />Claude Code</a><a href={href('integrations/opencode')}><img src={asset('agents/opencode.svg')} alt="" width="14" height="14" />OpenCode</a></div>
     <Viewer id="workspace" frames={tabs} hero label={t('MayPlane workspace','Рабочее пространство MayPlane')} note={t('CURRENT UI · SAMPLE DATA','ТЕКУЩИЙ ИНТЕРФЕЙС · ДЕМОДАННЫЕ')}/>
 </section>
+<McpScenario {lang}/>
 <section class="shell section problem">
  <div data-reveal><p class="eyebrow"><span>01</span> {t('THE WORKSPACE','РАБОЧЕЕ ПРОСТРАНСТВО')}</p><h2>{t('Less switching. More context.','Меньше переключений. Больше контекста.')}</h2></div>
  <p>{t('A chat on your laptop. An SSH session on a VPS. Service logs in another tab. MayPlane gives them a shared workspace without asking you to replace your editor or monitoring stack.','Чат на ноутбуке, SSH на VPS, логи в другой вкладке. MayPlane собирает их вместе, не заставляя тебя менять редактор или систему мониторинга.')}</p>
@@ -88,7 +93,6 @@ const faq=[
   <Viewer id="incident" frames={steps} label={t('Orbit Store · incident walkthrough','Orbit Store · разбор сбоя')} note={t('SAMPLE DATA','ДЕМОДАННЫЕ')}/>
   <div class="under-action"><a class="button secondary" href={href('demo')}>{t('Watch the full walkthrough','Смотреть полное демо')} <span aria-hidden="true"><Icon name="play" /></span></a></div>
 </div></section>
-<McpScenario {lang}/>
 <section class="shell section mobile-feature">
   <div data-reveal><p class="eyebrow"><span>03</span> {t('IN YOUR BROWSER','В БРАУЗЕРЕ')}</p><h2>{t('Keep your workspace close.','Рабочая панель всегда под рукой.')}</h2><p>{t('Check a service or follow an agent session from your phone’s browser. It’s the same self-hosted panel, not another app to install.','Проверяй сервис или следи за чатом агента прямо в браузере телефона. Это та же панель на твоём сервере, ничего дополнительно устанавливать не нужно.')}</p><a class="text-link" href={href('use-cases/remote-development')}>{t('Use Codex or Claude Code from your phone','Как запустить Codex или Claude Code с телефона')} <Icon /></a></div>
   <figure data-reveal="media"><Shot file="mobile-service" alt={t('Real mobile MayPlane service details','Реальная карточка сервиса в мобильной версии MayPlane')} width={500} height={1044}/></figure>
