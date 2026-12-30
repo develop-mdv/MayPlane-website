@@ -1,11 +1,51 @@
 ---
 import {asset,link,pick,product,type Lang} from '../data/site';
+import Icon from './Icon.astro';
 const {lang}=Astro.props as {lang:Lang};
 const t=<T,>(en:T,ru:T)=>pick(lang,en,ru);
 const releaseDoc=product+'/blob/v0.3.0/docs/';
 ---
 <div class="prose mcp-guide">
-<section>
+<section class="mcp-overview" aria-labelledby="what-mcp-does">
+ <p class="eyebrow"><span>MCP</span> {t('MODEL CONTEXT PROTOCOL','MODEL CONTEXT PROTOCOL')}</p>
+ <h2 id="what-mcp-does">{t('From your AI chat to your own machines.','От AI-чата к вашим машинам.')}</h2>
+ <p>{t('MCP is a standard for AI clients to discover and call tools. MayPlane connects the chat you already use to your own panel and connected machines. You choose the boundaries of that access.','MCP — стандарт доступа AI-клиентов к инструментам. MayPlane связывает привычный чат с вашей панелью и подключёнными машинами. Вы определяете границы этого доступа.')}</p>
+ <div class="mcp-flow" aria-label={t('AI client connects through MayPlane to your machines','AI-клиент подключается через MayPlane к вашим машинам')}>
+  <div><strong>ChatGPT · Claude</strong><small>{t('or other compatible MCP clients','или другие совместимые MCP-клиенты')}</small></div>
+  <span aria-hidden="true">→</span>
+  <div class="mcp-flow-center"><img src={asset('brand.svg')} alt="" width="34" height="34"/><strong>MayPlane</strong><small>{t('Permissions & approvals','Права и подтверждения')}</small></div>
+  <span aria-hidden="true">→</span>
+  <div><strong>{t('Your machines','Ваши машины')}</strong><small>{t('Services · projects · agents','Сервисы · проекты · агенты')}</small></div>
+ </div>
+ <div class="actions"><a class="button primary" href="#connect-mcp">{t('How to connect','Как подключить')} <Icon /></a><a class="button secondary" href="#mcp-examples">{t('What to ask','Примеры запросов')} <Icon /></a></div>
+</section>
+<section class="mcp-client-options" aria-labelledby="mcp-client-title">
+ <h2 id="mcp-client-title">{t('Use the AI client you prefer.','Выбирайте привычный AI-клиент.')}</h2>
+ <p>{t('MCP is an open standard, not an integration tied to a single AI provider. These widely used clients have their own MCP support and setup guides.','MCP — открытый стандарт, а не интеграция, привязанная к одному AI-провайдеру. Популярные клиенты ниже поддерживают MCP и имеют свои инструкции по подключению.')}</p>
+ <div class="mcp-client-links" aria-label={t('Official client MCP documentation','Официальные инструкции MCP для клиентов')}>
+  <a href="https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt">ChatGPT <Icon /></a>
+  <a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp">Claude <Icon /></a>
+  <a href="https://developers.openai.com/codex/mcp">Codex <Icon /></a>
+  <a href="https://code.claude.com/docs/en/mcp">Claude Code <Icon /></a>
+  <a href="https://opencode.ai/docs/mcp-servers/">OpenCode <Icon /></a>
+  <a href="https://cursor.com/guides/coding-agent-mcp">Cursor <Icon /></a>
+  <a href="https://code.visualstudio.com/docs/agent-customization/mcp-servers">VS Code / Copilot <Icon /></a>
+ </div>
+ <p class="mcp-client-note">{t('Connection to MayPlane requires a compatible transport and authentication. For the built-in Relay use Streamable HTTP and OAuth with DCR and PKCE. Availability of custom MCP connections and visual cards depends on the client version, account and workspace.','Для подключения к MayPlane нужны совместимый транспорт и авторизация. Для встроенного Relay используйте Streamable HTTP и OAuth с DCR и PKCE. Доступность пользовательских MCP-подключений и визуальных карточек зависит от версии клиента, аккаунта и рабочего пространства.')}</p>
+</section>
+<section id="mcp-examples">
+ <h2>{t('What you can ask for','Что можно поручить через MCP')}</h2>
+ <p>{t('Start with inspection. Here are sample requests for fictional services and machines. No real servers are accessed from this page.','Начните с проверки состояния. Вот примеры запросов для вымышленных сервисов и машин. Эта страница не обращается к реальным серверам.')}</p>
+ <div class="mcp-prompt-grid">
+  <article><span class="meta">{t('01 · MONITOR','01 · МОНИТОРИНГ')}</span><h3>{t('Find out if things are healthy','Узнать, всё ли работает')}</h3><blockquote>{t('Show my available servers, their CPU and memory usage, and the status of Checkout on staging. Do not change anything.','Покажи доступные серверы, нагрузку CPU и памяти и статус Checkout на staging. Ничего не меняй.')}</blockquote><p>{t('The client receives the permitted metrics and service state without you opening each machine.','Клиент получает разрешённые метрики и статусы сервисов без переходов на каждую машину.')}</p></article>
+  <article><span class="meta">{t('02 · INVESTIGATE','02 · ДИАГНОСТИКА')}</span><h3>{t('Diagnose a service issue','Разобраться со сбоем')}</h3><blockquote>{t('Read the last 50 permitted lines of Checkout logs. Summarize the errors and suggest checks without changing the service.','Прочитай последние 50 разрешённых строк логов Checkout. Объясни ошибки и предложи проверки без изменения сервиса.')}</blockquote><p>{t('Read status and logs in the same conversation. You decide which logs the connection can access.','Статус и логи в одном разговоре. Вы определяете, какие логи доступны подключению.')}</p></article>
+  <article><span class="meta">{t('03 · DELEGATE','03 · ДЕЛЕГИРОВАНИЕ')}</span><h3>{t('Hand work to an agent','Поручить задачу агенту')}</h3><blockquote>{t('Ask Codex on Atlas to investigate the Checkout project. Prepare a report without editing files.','Поручи Codex на Atlas разобраться в проекте Checkout. Подготовь отчёт без редактирования файлов.')}</blockquote><p>{t('If enabled, a task request appears in Approvals. After your confirmation the configured agent works in a project chat on the chosen machine.','Если делегирование разрешено, запрос появится в «Подтверждениях». После вашего согласия настроенный агент работает в чате проекта на выбранной машине.')}</p></article>
+ </div>
+ <figure class="mcp-guide-example"><img src={asset('media/mcp-cards.png')} alt={t('Illustrative MCP Apps cards for a server and service','Демонстрационные карточки сервера и сервиса MCP Apps')} loading="lazy"/><figcaption>{t('Sample MCP Apps browser simulation; other compatible clients can display text and structured data instead.','Браузерная имитация карточек MCP Apps на демоданных; другие совместимые клиенты могут показывать текст и структурированные данные.')}</figcaption></figure>
+ <p class="mcp-guide-note">{t('You can also manage permitted services or request commands when allowed and confirmed in MayPlane. For a first connection, select one machine, read-only access and an expiry.','Можно также управлять разрешёнными сервисами или запрашивать команды с подтверждением в MayPlane. Для первого подключения выберите одну машину, доступ только на чтение и срок действия.')}</p>
+ <a href={link(lang)+'#mcp-scenario'}>{t('See the full ChatGPT-to-agent example','Посмотреть полный пример: от ChatGPT до агента')} <Icon /></a>
+</section>
+<section id="connect-mcp">
 <h2>{t('Choose the connection','Выберите способ подключения')}</h2>
 <div class="connection-options">
 <div><h3>{t('Direct · HTTPS','Напрямую · HTTPS')}</h3><p>{t('If the client can reach your panel over HTTPS, open Settings → MCP and copy your own panel’s direct URL. A client on the same machine can also use its local connection (or stdio if supported).','Если клиент видит вашу панель по HTTPS, откройте «Настройки → MCP» и скопируйте прямой адрес своей панели. Клиент на том же компьютере может работать локально (или через stdio при поддержке).')}</p><code>https://panel.example.com/mcp</code></div>
@@ -41,6 +81,35 @@ const releaseDoc=product+'/blob/v0.3.0/docs/';
 </div>
 <style>
 .mcp-guide{max-width:1000px}
+.mcp-guide section[id]{scroll-margin-top:96px}
+.mcp-client-options{margin-block:28px 36px}
+.mcp-client-links{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0}
+.mcp-client-links a{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:8px 13px;border:1px solid var(--line);border-radius:8px;background:var(--surface);text-decoration:none;font-size:14px;font-weight:750}
+.mcp-client-links a:hover{border-color:var(--green2);background:#263a2d}
+.mcp-guide .mcp-client-note{font-size:13px;color:var(--muted);max-width:85ch}
+.mcp-overview{margin-bottom:36px}
+.mcp-overview .eyebrow{margin-bottom:6px;color:var(--green2)}
+.mcp-overview h2{margin-top:0}
+.mcp-flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;gap:12px;margin:22px 0}
+.mcp-flow>div{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:7px;min-width:0;padding:16px 12px;border:1px solid var(--line);border-radius:11px;background:var(--surface)}
+.mcp-flow>span{display:grid;place-items:center;color:var(--green2);font-size:23px}
+.mcp-flow .mcp-flow-center{background:#1b2c21;border-color:#528263}
+.mcp-flow img{margin:0;border:0;border-radius:6px}
+.mcp-flow small{color:var(--muted);font-size:12px;line-height:1.35;overflow-wrap:anywhere}
+.mcp-overview .actions a{text-decoration:none}
+.mcp-overview .actions .primary{color:#11251a}
+.mcp-overview .actions .secondary{color:var(--text)}
+.mcp-prompt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.mcp-prompt-grid article{min-width:0;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.mcp-prompt-grid h3{margin:6px 0 12px;font-size:20px;letter-spacing:-.03em}
+.mcp-prompt-grid blockquote{margin:0 0 12px;padding:12px;background:#232f26;border-radius:8px;font-size:14px;color:var(--text)}
+.mcp-prompt-grid article>p{font-size:14px}
+.mcp-prompt-grid .meta{font-size:10px;color:var(--green2);letter-spacing:.04em}
+.mcp-guide-example{max-width:770px;margin-block:18px}
+.mcp-guide-example img{margin:0;max-height:410px;object-fit:contain;background:#151c17;width:auto;max-width:100%}
+.mcp-guide-example figcaption{font-size:12px;color:var(--muted);margin:7px 0}
+.mcp-guide-note{border-left:2px solid var(--green);padding-left:12px}
+@media(max-width:760px){.mcp-prompt-grid{grid-template-columns:1fr}.mcp-flow{grid-template-columns:1fr;gap:7px}.mcp-flow>span{transform:rotate(90deg);height:24px}.mcp-flow>div{padding:10px 12px}.mcp-flow img{width:26px;height:26px}}
 .connection-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
 .connection-options>div{background:var(--surface);border:1px solid var(--line);padding:16px;border-radius:10px;overflow-wrap:anywhere}
 .connection-options h3{margin:0 0 8px}
