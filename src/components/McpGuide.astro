@@ -11,13 +11,27 @@ const releaseDoc=product+'/blob/v0.3.0/docs/';
  <h2 id="what-mcp-does">{t('From your AI chat to your own machines.','От AI-чата к вашим машинам.')}</h2>
  <p>{t('MCP is a standard for AI clients to discover and call tools. MayPlane connects the chat you already use to your own panel and connected machines. You choose the boundaries of that access.','MCP — стандарт доступа AI-клиентов к инструментам. MayPlane связывает привычный чат с вашей панелью и подключёнными машинами. Вы определяете границы этого доступа.')}</p>
  <div class="mcp-flow" aria-label={t('AI client connects through MayPlane to your machines','AI-клиент подключается через MayPlane к вашим машинам')}>
-  <div><strong>ChatGPT</strong><small>{t('or compatible MCP client','или совместимый MCP-клиент')}</small></div>
+  <div><strong>ChatGPT · Claude</strong><small>{t('or other compatible MCP clients','или другие совместимые MCP-клиенты')}</small></div>
   <span aria-hidden="true">→</span>
   <div class="mcp-flow-center"><img src={asset('brand.svg')} alt="" width="34" height="34"/><strong>MayPlane</strong><small>{t('Permissions & approvals','Права и подтверждения')}</small></div>
   <span aria-hidden="true">→</span>
   <div><strong>{t('Your machines','Ваши машины')}</strong><small>{t('Services · projects · agents','Сервисы · проекты · агенты')}</small></div>
  </div>
  <div class="actions"><a class="button primary" href="#connect-mcp">{t('How to connect','Как подключить')} <Icon /></a><a class="button secondary" href="#mcp-examples">{t('What to ask','Примеры запросов')} <Icon /></a></div>
+</section>
+<section class="mcp-client-options" aria-labelledby="mcp-client-title">
+ <h2 id="mcp-client-title">{t('Use the AI client you prefer.','Выбирайте привычный AI-клиент.')}</h2>
+ <p>{t('MCP is an open standard, not an integration tied to a single AI provider. These widely used clients have their own MCP support and setup guides.','MCP — открытый стандарт, а не интеграция, привязанная к одному AI-провайдеру. Популярные клиенты ниже поддерживают MCP и имеют свои инструкции по подключению.')}</p>
+ <div class="mcp-client-links" aria-label={t('Official client MCP documentation','Официальные инструкции MCP для клиентов')}>
+  <a href="https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt">ChatGPT <Icon /></a>
+  <a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp">Claude <Icon /></a>
+  <a href="https://developers.openai.com/codex/mcp">Codex <Icon /></a>
+  <a href="https://code.claude.com/docs/en/mcp">Claude Code <Icon /></a>
+  <a href="https://opencode.ai/docs/mcp-servers/">OpenCode <Icon /></a>
+  <a href="https://cursor.com/guides/coding-agent-mcp">Cursor <Icon /></a>
+  <a href="https://code.visualstudio.com/docs/agent-customization/mcp-servers">VS Code / Copilot <Icon /></a>
+ </div>
+ <p class="mcp-client-note">{t('Connection to MayPlane requires a compatible transport and authentication. For the built-in Relay use Streamable HTTP and OAuth with DCR and PKCE. Availability of custom MCP connections and visual cards depends on the client version, account and workspace.','Для подключения к MayPlane нужны совместимый транспорт и авторизация. Для встроенного Relay используйте Streamable HTTP и OAuth с DCR и PKCE. Доступность пользовательских MCP-подключений и визуальных карточек зависит от версии клиента, аккаунта и рабочего пространства.')}</p>
 </section>
 <section id="mcp-examples">
  <h2>{t('What you can ask for','Что можно поручить через MCP')}</h2>
@@ -68,6 +82,11 @@ const releaseDoc=product+'/blob/v0.3.0/docs/';
 <style>
 .mcp-guide{max-width:1000px}
 .mcp-guide section[id]{scroll-margin-top:96px}
+.mcp-client-options{margin-block:28px 36px}
+.mcp-client-links{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0}
+.mcp-client-links a{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:8px 13px;border:1px solid var(--line);border-radius:8px;background:var(--surface);text-decoration:none;font-size:14px;font-weight:750}
+.mcp-client-links a:hover{border-color:var(--green2);background:#263a2d}
+.mcp-guide .mcp-client-note{font-size:13px;color:var(--muted);max-width:85ch}
 .mcp-overview{margin-bottom:36px}
 .mcp-overview .eyebrow{margin-bottom:6px;color:var(--green2)}
 .mcp-overview h2{margin-top:0}

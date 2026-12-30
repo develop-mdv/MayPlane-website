@@ -242,11 +242,11 @@ export const guides: Guide[] = [
   }),
   guide('docs/mcp', {
     title: 'MCP: manage your servers from an AI chat',
-    description: 'Connect ChatGPT or another compatible MCP client to MayPlane. Check services, inspect logs and delegate tasks to your own agents. Learn how to connect with direct HTTPS or free Relay, with access and approvals under your control.',
+    description: 'Connect ChatGPT, Claude or another compatible MCP client to MayPlane. Check services, inspect logs and delegate tasks to your own agents. Learn how to connect with direct HTTPS or free Relay, with access and approvals under your control.',
     sections: [],
   }, {
     title: 'MCP: управление серверами прямо из AI-чата',
-    description: 'Подключите ChatGPT или другой совместимый MCP-клиент к MayPlane. Проверяйте сервисы, читайте логи и поручайте задачи своим агентам. Узнайте, как подключиться напрямую или через бесплатный Relay и управлять правами доступа.',
+    description: 'Подключите ChatGPT, Claude или другой совместимый MCP-клиент к MayPlane. Проверяйте сервисы, читайте логи и поручайте задачи своим агентам. Узнайте, как подключиться напрямую или через бесплатный Relay и управлять правами доступа.',
     sections: [],
   }),
   guide('changelog', {
