@@ -8,8 +8,8 @@ const releaseDoc=product+'/blob/v0.3.0/docs/';
 <div class="prose mcp-guide">
 <section class="mcp-overview" aria-labelledby="what-mcp-does">
  <p class="eyebrow"><span>MCP</span> {t('MODEL CONTEXT PROTOCOL','MODEL CONTEXT PROTOCOL')}</p>
- <h2 id="what-mcp-does">{t('Your AI chat becomes a window into your infrastructure.','Ваш AI-чат становится окном в вашу инфраструктуру.')}</h2>
- <p>{t('MCP is a standard way for AI clients to discover and call external tools. Instead of moving between SSH, monitoring and separate agent chats, ask a question in the AI client you already use. MayPlane connects that client to your own panel and its configured machines, within the permissions you choose.','MCP — стандарт, через который AI-клиенты получают доступ к внешним инструментам. Вместо переключений между SSH, мониторингом и чатами агентов задайте вопрос в привычном AI-клиенте. MayPlane связывает его с вашей панелью и подключёнными машинами в рамках выбранных вами прав.')}</p>
+ <h2 id="what-mcp-does">{t('From your AI chat to your own machines.','От AI-чата к вашим машинам.')}</h2>
+ <p>{t('MCP is a standard for AI clients to discover and call tools. MayPlane connects the chat you already use to your own panel and connected machines. You choose the boundaries of that access.','MCP — стандарт доступа AI-клиентов к инструментам. MayPlane связывает привычный чат с вашей панелью и подключёнными машинами. Вы определяете границы этого доступа.')}</p>
  <div class="mcp-flow" aria-label={t('AI client connects through MayPlane to your machines','AI-клиент подключается через MayPlane к вашим машинам')}>
   <div><strong>ChatGPT</strong><small>{t('or compatible MCP client','или совместимый MCP-клиент')}</small></div>
   <span aria-hidden="true">→</span>
@@ -87,7 +87,7 @@ const releaseDoc=product+'/blob/v0.3.0/docs/';
 .mcp-prompt-grid article>p{font-size:14px}
 .mcp-prompt-grid .meta{font-size:10px;color:var(--green2);letter-spacing:.04em}
 .mcp-guide-example{max-width:770px;margin-block:18px}
-.mcp-guide-example img{margin:0;max-height:410px;object-fit:contain;background:#151c17;width:100%}
+.mcp-guide-example img{margin:0;max-height:410px;object-fit:contain;background:#151c17;width:auto;max-width:100%}
 .mcp-guide-example figcaption{font-size:12px;color:var(--muted);margin:7px 0}
 .mcp-guide-note{border-left:2px solid var(--green);padding-left:12px}
 @media(max-width:760px){.mcp-prompt-grid{grid-template-columns:1fr}.mcp-flow{grid-template-columns:1fr;gap:7px}.mcp-flow>span{transform:rotate(90deg);height:24px}.mcp-flow>div{padding:10px 12px}.mcp-flow img{width:26px;height:26px}}
