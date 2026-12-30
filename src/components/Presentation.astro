@@ -1,42 +1,57 @@
 ---
 import Icon from './Icon.astro';
 import {asset,link,pick,type Lang} from '../data/site';
-const {lang, compact=false}=Astro.props as {lang:Lang;compact?:boolean};
+const {lang, compact=false, kind='product'}=Astro.props as {lang:Lang;compact?:boolean;kind?:'product'|'mcp'};
 const t=<T,>(en:T,ru:T)=>pick(lang,en,ru);
+const mcp=kind==='mcp';
+const id=mcp?'mcp-presentation':'presentation';
+const media=mcp?'mcp':'mayplane';
+const runtime=mcp?'0:28':'0:40';
 const variants=[
  {name:'desktop',label:t('Landscape presentation','Горизонтальная презентация'),w:1280,h:720},
  {name:'mobile',label:t('Vertical presentation','Вертикальная презентация'),w:720,h:1280}
 ];
 ---
-<section class:list={['presentation',!compact&&'shell',compact&&'presentation-compact']} id="presentation" aria-labelledby="presentation-title">
+<section class:list={['presentation',!compact&&'shell',compact&&'presentation-compact',mcp&&'presentation-mcp']} id={id} aria-labelledby={id+'-title'}>
  <div class="presentation-heading">
-  <div><p class="eyebrow">{t('SEE IT IN ACTION · 40 SEC','ПОСМОТРИТЕ В ДЕЙСТВИИ · 40 СЕК')}</p><h2 id="presentation-title">{t('From an idea to a running service.','От идеи до работающего сервиса.')}</h2></div>
-  <p>{t('Watch a sample project: connect machines, launch an agent, review changes, approve a service action and check its health from a phone.','Посмотрите на примере проекта: подключение машин, работа агента, проверка изменений, подтверждение запуска сервиса и мониторинг с телефона.')}</p>
+  <div><p class="eyebrow">{mcp?t('SEE MCP IN ACTION · 28 SEC','MCP В ДЕЙСТВИИ · 28 СЕК'):t('SEE IT IN ACTION · 40 SEC','ПОСМОТРИТЕ В ДЕЙСТВИИ · 40 СЕК')}</p><h2 id={id+"-title"}>{mcp?t('Bring a service back online from your AI chat.','Верните сервис в работу прямо из AI-чата.'):t('From an idea to a running service.','От идеи до работающего сервиса.')}</h2></div>
+  <p>{mcp?t('A radio service goes offline. Ask your AI to check the status, review the proposed start in MayPlane and approve it yourself. See the service return to the air.','Радиостанция перестаёт вещать. Спросите AI о статусе сервиса, проверьте запрос на запуск в MayPlane и подтвердите его самостоятельно. Радио снова в эфире.'):t('Watch a sample project: connect machines, launch an agent, review changes, approve a service action and check its health from a phone.','Посмотрите на примере проекта: подключение машин, работа агента, проверка изменений, подтверждение запуска сервиса и мониторинг с телефона.')}</p>
  </div>
  <div class="presentation-player">
   {variants.map(v=><div class:list={['presentation-format','presentation-'+v.name]} data-presentation-format>
    <div class="presentation-stage">
-    <video controls playsinline preload="none" poster={asset('presentation/mayplane-'+v.name+'.webp')} aria-label={v.label} data-presentation-video>
-     <source src={asset('presentation/mayplane-'+v.name+'.mp4')} type="video/mp4"/>
-     <a href={asset('presentation/mayplane-'+v.name+'.mp4')}>{v.label}</a>
+    <video controls playsinline preload="none" poster={asset('presentation/'+media+'-'+v.name+'.webp')} aria-label={v.label} data-presentation-video data-presentation-event={mcp?'mcp_presentation_play':'presentation_play'}>
+     <source src={asset('presentation/'+media+'-'+v.name+'.mp4')} type="video/mp4"/>
+     <a href={asset('presentation/'+media+'-'+v.name+'.mp4')}>{v.label}</a>
     </video>
     <button class="presentation-launch" type="button" aria-label={t('Play: ','Смотреть: ')+v.label} data-presentation-launch hidden>
-     <img src={asset('presentation/mayplane-'+v.name+'.webp')} alt="" loading="lazy" decoding="async" width={v.w} height={v.h}/>
+     <img src={asset('presentation/'+media+'-'+v.name+'.webp')} alt="" loading="lazy" decoding="async" width={v.w} height={v.h}/>
      <span class="presentation-play" aria-hidden="true"><Icon name="play"/></span>
-     <span class="presentation-time" aria-hidden="true">0:40</span>
+     <span class="presentation-time" aria-hidden="true">{runtime}</span>
     </button>
    </div>
   </div>)}
-  <p class="presentation-caption">{t('MayPlane presentation · illustrative workflow · English on-screen text','Презентация MayPlane · демонстрационный сценарий · текст в видео на английском')}</p>
+  <p class="presentation-caption">{mcp?t('MCP presentation · illustrative service recovery · English on-screen text','Презентация MCP · демонстрация восстановления сервиса · текст в видео на английском'):t('MayPlane presentation · illustrative workflow · English on-screen text','Презентация MayPlane · демонстрационный сценарий · текст в видео на английском')}</p>
  </div>
- <div class="presentation-next">
+ {mcp?<div class="presentation-next">
+   <div><strong>{t("Try MCP with your own setup.","Попробуйте MCP на своей установке.")}</strong><p>{t("Choose a compatible client, set access permissions and start with read-only checks.","Выберите совместимый клиент, настройте права доступа и начните с проверок без изменений.")}</p></div>
+   <div class="actions"><a class="button primary" href="#connect-mcp">{t("Connect MCP","Подключить MCP")} <Icon /></a></div>
+ </div>:<div class="presentation-next">
    <div><strong>{t('Try it yourself. No server needed for the demo.','Попробуйте сами. Для демо сервер не нужен.')}</strong><p>{t('Explore the interactive sample or install MayPlane on your own Ubuntu/Debian host. Hosting and AI provider costs are separate.','Откройте интерактивный пример или установите MayPlane на Ubuntu/Debian. Хостинг и услуги AI-провайдеров оплачиваются отдельно.')}</p></div>
    <div class="actions"><a class="button primary" href={link(lang,'docs')+'#install'} data-umami-event="get_started_click">{t('Install for free','Установить бесплатно')} <Icon /></a><a class="button secondary" href={link(lang,'demo')+'#sandbox'}>{t('Try the demo','Попробовать демо')} <Icon name="play"/></a></div>
- </div>
+ </div>}
 </section>
 <style>
  .presentation{padding-block:clamp(34px,6vw,72px);scroll-margin-top:82px}
- .presentation-compact{padding-block:34px}
+ .presentation-compact{padding-block:20px}
+ .presentation-mcp .presentation-heading h2{margin:0;font-size:clamp(26px,3.5vw,40px);max-width:29ch}
+ .presentation-mcp .presentation-heading .eyebrow{color:var(--green2);margin:0 0 7px}
+ .presentation-mcp .presentation-launch img{margin:0;border:0;border-radius:0}
+ .presentation-mcp .presentation-play{position:absolute;right:18px;bottom:18px;width:54px;height:54px}
+ .presentation-mcp .presentation-play :global(svg){width:23px;height:23px}
+ .presentation-mcp .presentation-next .primary{color:#11251a;text-decoration:none}
+ .presentation-mcp .presentation-caption{margin:0}
+ .presentation-mcp .presentation-next p{margin-bottom:0}
  .presentation-heading{display:grid;grid-template-columns: minmax(0,1.15fr) minmax(0,.85fr);gap:20px;align-items:end;margin-bottom:20px}
  .presentation-heading h2{max-width:23ch;font-size:clamp(30px,4vw,48px)}
  .presentation-heading>p{color:var(--muted);max-width:54ch;font-size:15px}
@@ -90,7 +105,7 @@ const variants=[
      for(const other of formats) if(other!==format)other.querySelector('video')?.pause();
    });
    video.addEventListener('play',()=>{
-     (window as Window & {umami?:{track:(e:string)=>void}}).umami?.track('presentation_play');
+     (window as Window & {umami?:{track:(e:string)=>void}}).umami?.track(video.dataset.presentationEvent??'presentation_play');
    },{once:true});
  }
 </script>
