@@ -57,7 +57,7 @@ const faq=[
     </div>
     <h1 class="product-headline"><span>{t('Your AI agents, projects and servers.','Ваши AI-агенты, проекты и серверы.')}</span>{' '}<em>{t('One panel.','В одной панели.')}</em></h1>
     <p>{t('Work on code with AI, monitor services and investigate errors without switching between chats and SSH. From your computer, phone or a compatible AI chat via MCP.','Разрабатывайте с ИИ, следите за сервисами и разбирайтесь со сбоями без переключений между чатами и SSH. С компьютера, телефона или из ChatGPT через MCP.')}</p>
-    <div class="actions centered"><a class="button primary" href={href('docs')+'#install'} data-umami-event="get_started_click">{t('Install for free','Установить бесплатно')} <Icon /></a><a class="button secondary" href={href('demo')+'#sandbox'}>{t('Try the demo','Попробовать демо')} <Icon name="play" /></a></div>
+    <div class="actions centered"><a class="button primary" href={href('docs')+'#install'} data-umami-event="get_started_click">{t('Install for free','Установить бесплатно')} <Icon /></a><a class="button secondary" href={href('demo')+'#sandbox'}>{t('Try the demo','Попробовать демо')} <Icon name="play" /></a><a class="button secondary mcp-home-button" href={href('docs/mcp')} aria-label={t('Explore MCP','Как пользоваться MCP')}>MCP <Icon /></a></div>
     <p class="hero-setup">{t('Panel on Ubuntu/Debian · Access in your browser · No MayPlane subscription','Панель на Ubuntu/Debian · Доступ в браузере · Без подписки MayPlane')}</p>
     <section class="use-case-first" aria-label={t('Three ways to use MayPlane','Три сценария использования MayPlane')}>
       {useCases.map(c=><article class="use-case-card">
