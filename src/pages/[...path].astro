@@ -4,6 +4,7 @@ import {getCollection,render,type CollectionEntry} from 'astro:content';
 import Shell from '../layouts/Shell.astro';
 import Code from '../components/Code.astro';
 import Video from '../components/Video.astro';
+import Presentation from '../components/Presentation.astro';
 import PanelSandbox from '../components/PanelSandbox.astro';
 import Install from '../components/Install.astro';
 import Viewer from '../components/Viewer.astro';
@@ -79,6 +80,7 @@ const schema=article?{'@context':'https://schema.org','@type':'Article',headline
  {changelog&&<p class="actions"><a class="button primary" href={latestRelease?.url??product+'/releases'}>{latestRelease ? t('Latest published: ','Последний релиз: ')+latestRelease.tag : t('GitHub Releases','Релизы на GitHub')} <Icon /></a>{latestRelease && <span class="meta">{longDate(new Date(latestRelease.date))}</span>}</p>}
  {demo&&<>
   <PanelSandbox {lang}/>
+  <Presentation {lang} compact/>
   <section class="demo-watch" aria-labelledby="demo-watch-title">
    <div class="demo-media-heading"><div><p class="eyebrow"><span>02</span> {t('WATCH THE DEMO','ПОСМОТРИ ДЕМО')}</p><h2 id="demo-watch-title">{t('The server is online. Checkout is down.','Сервер работает. Checkout не отвечает.')}</h2></div><p>{t('A sample incident with English captions on screen.','Учебный сбой с английскими субтитрами в кадре.')}</p></div>
    <div class="demo-recordings" id="mobile"><Video {lang}/><Video {lang} mobile/></div>

@@ -58,6 +58,8 @@ For an optional external dead-link pass, run `CHECK_EXTERNAL=1 npm run check:lin
 
 `scripts/media.json` pins the desktop and mobile WebP captures to MayPlane commit `afe479d0147aec2c4deb452f8ccfd29f86a38f40`, and the two MP4s and English subtitle tracks to release `v0.2.0`. The build downloads missing originals and checks every SHA-256; it reuses valid local copies. The browser does not need to fetch product media from GitHub after publication. The hero thumbnail and social preview are resized or framed versions of the authentic product capture. The logo and agent marks come from the same commit, with the original [icon notices](public/agents/NOTICE.txt). The product screens show sample data. The site's prose distinguishes current UI imagery from the stable installation instructions. No competitor imagery is included.
 
+The homepage and demo page also use the project owner’s December 30, 2026 presentation, committed separately under `public/presentation/` (landscape 1280×720 and portrait 720×1280, both 40 seconds, H.264/AAC with fast-start MP4 and poster frames). It illustrates a sample workflow with English on-screen text. The player shows the matching format at the 768 px breakpoint, loads video only on demand, and preserves the older incident walkthrough on the demo page. Keep future replacements in both aspect ratios, with demo-only data and matching poster frames.
+
 ## Published routes and planned comparisons
 
 Each page below has an English version and a `/ru/` counterpart. The release instructions are on `/docs/#install`.
